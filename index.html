@@ -372,6 +372,7 @@ try{
       cleanup();
       cleanup = null;
     }
+    talkFail = 0;
     app.innerHTML = '<div class="top"><button class="x" id="quit" aria-label="Thoát">×</button>\n  <div class="bar"><small>'.concat(U.name, " · ").concat(idx + 1, "/").concat(steps.length, '</small><div class="track"><div class="fill" style="width:').concat(idx / steps.length * 100, '%"></div></div></div>\n  <div class="star">').concat(combo > 1 ? '<span class="cmb">🔥x'.concat(combo, "</span> ") : "", "⭐ ").concat(stars, '</div><span class="avt" id="avt">').concat(avatarSVG2(48), '</span></div>\n  <div class="stg">').concat((() => {
       const sg = stageOf(steps[idx][0]);
       return STAGES.map((x, i) => '<span class="'.concat(i < sg ? "d" : i === sg ? "c" : "", '">').concat(x[0], "</span>")).join("") + "<b>".concat(STAGES[sg][1], "</b>");
@@ -699,14 +700,35 @@ try{
       for (let j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j;
     }
     return d[a.length][b.length];
+  }, phon2 = function(w) {
+    let s = String(w).toLowerCase().replace(/[^a-z]/g, "");
+    if (!s) return "";
+    s = s.replace(/^kn/, "n").replace(/^wr/, "r").replace(/^wh/, "w").replace(/tch/g, "C").replace(/ch/g, "C").replace(/sh/g, "S").replace(/th/g, "T").replace(/ph/g, "f").replace(/gh/g, "").replace(/dge/g, "j").replace(/ck/g, "k").replace(/c(?=[eiy])/g, "s").replace(/c/g, "k").replace(/q/g, "k").replace(/x/g, "ks").replace(/z/g, "s").replace(/(.)\1+/g, "$1");
+    return s[0] + s.slice(1).replace(/[aeiouyw]/g, "");
+  }, cands2 = function(ws) {
+    const out = ws.slice();
+    for (let i = 0; i < ws.length - 1; i++) {
+      out.push(ws[i] + ws[i + 1]);
+      if (i < ws.length - 2) out.push(ws[i] + ws[i + 1] + ws[i + 2]);
+    }
+    out.push(ws.join(""));
+    return out;
+  }, wordMatch2 = function(h, x) {
+    if (!h || !x) return 0;
+    if (same(h, x)) return 1;
+    const ph = phon2(h), px = phon2(x);
+    if (x.length >= 5 && h.length >= 3 && (ph === px || ph.replace(/r$/, "") === px || px.replace(/r$/, "") === ph)) return 0.9;
+    const r = sim(h, x);
+    if (h.length >= 4 && (h.includes(x) || x.includes(h)) && Math.min(h.length, x.length) / Math.max(h.length, x.length) >= 0.7) return 0.85;
+    return r >= 0.8 ? 0.82 : r >= 0.65 && x.length >= 6 ? 0.72 : r * 0.7;
   }, scoreWord2 = function(target, alts) {
     const t = target.toLowerCase();
     let best = 0, heard = "";
     alts.forEach((a, i) => {
-      const ws = norm(a.t);
-      ws.concat([ws.join("")]).forEach((h) => {
-        let s = same(h, t) ? a.c > 0 ? 75 + 25 * a.c : 92 : sim(h, t) * 70;
-        s -= i * 8;
+      cands2(norm(a.t)).forEach((h) => {
+        const m = wordMatch2(h, t);
+        let s = m === 1 ? a.c > 0 ? 80 + 20 * a.c : 92 : m >= 0.9 ? 84 : m >= 0.82 ? 78 : m >= 0.72 ? 72 : m * 75;
+        s -= i * 5;
         if (s > best) {
           best = s;
           heard = h;
@@ -718,7 +740,7 @@ try{
     const want = norm(target);
     let best = -1, miss = want;
     alts.forEach((a, i) => {
-      const hw = norm(a.t), m = want.filter((x) => !hw.some((h) => same(h, x) || sim(h, x) >= 0.8));
+      const hw = cands2(norm(a.t)), m = want.filter((x) => !hw.some((h) => wordMatch2(h, x) >= 0.72));
       let s = (1 - m.length / want.length) * 100 * (a.c > 0 ? 0.85 + 0.15 * a.c : 1) - i * 5;
       if (s > best) {
         best = s;
@@ -726,6 +748,14 @@ try{
       }
     });
     return { score: Math.max(0, Math.round(best)), miss };
+  }, addOverride2 = function(fn) {
+    if ($("ovr") || !$("heard")) return;
+    $("heard").insertAdjacentHTML("afterend", '<div class="row" id="ovrw"><button class="big gr" id="ovr">👍 Bố mẹ nghe con đọc đúng rồi</button></div>');
+    $("ovr").onclick = () => {
+      const w = $("ovrw");
+      if (w) w.remove();
+      fn();
+    };
   }, hear2 = function(isSentence, cb) {
     if (dict) {
       let got = "";
@@ -742,7 +772,7 @@ try{
         });
       };
       dict.start().then(() => {
-        timer = setTimeout(stop, isSentence ? 6e3 : 3500);
+        timer = setTimeout(stop, isSentence ? 8e3 : 5e3);
       }).catch((e) => {
         sink = null;
         if (e && e.code === "not_granted") dict = null;
@@ -775,13 +805,15 @@ try{
           cb(null, "fatal");
         } else cb(alts);
       };
+      const LIM = isSentence ? 9e3 : 6e3;
+      let early = null;
       const timer = setTimeout(() => {
         try {
           r.stop();
         } catch (e) {
         }
-      }, isSentence ? 7e3 : 4e3);
-      const guard = setTimeout(fin, (isSentence ? 7e3 : 4e3) + 2500);
+      }, LIM);
+      const guard = setTimeout(fin, LIM + 2500);
       try {
         r = new SR();
         r.lang = "en-US";
@@ -800,6 +832,13 @@ try{
             }
           }
           alts.forEach((x) => x.c = x.n ? x.c / x.n : 0);
+          const lr = e.results[e.results.length - 1];
+          if (lr && lr.isFinal && !early) early = setTimeout(() => {
+            try {
+              r.stop();
+            } catch (err2) {
+            }
+          }, isSentence ? 900 : 400);
         };
         r.onerror = (e) => {
           err = e.error || "error";
@@ -873,9 +912,17 @@ try{
       }
       tries++;
       const any = alts && alts.some((a) => a.t.trim());
+      const ovr = () => addOverride2(() => {
+        record2(label, 80);
+        showScore2(80);
+        grade2(false);
+        tries = 0;
+        done2("Bố mẹ xác nhận con đọc đúng! 👍");
+      });
       if (!any) {
         $("heard").textContent = "";
-        oops2("Máy chưa nghe thấy. Con nói to, gần máy hơn nhé!");
+        oops2("Máy chưa nghe thấy. Con chạm 🎤 rồi nói to, rõ ngay nhé!");
+        if (tries >= 2) ovr();
         return;
       }
       let sc, tip = "";
@@ -901,12 +948,13 @@ try{
         grade2(tries === 1);
         tries = 0;
         done2(sc >= 85 ? "Phát âm chuẩn! 🌟" : "Khá tốt! Lần sau đọc rõ hơn nữa nhé");
-      } else if (tries >= 3) {
+      } else if (tries >= 4) {
         tries = 0;
         done2("Mình học tiếp, lát luyện lại từ này nhé", true);
       } else {
         oops2("Chưa chuẩn, nghe chậm rồi thử lại!");
         say2(target, true);
+        if (tries >= 2) ovr();
       }
     });
   }, speak2 = function(w) {
@@ -1193,13 +1241,23 @@ try{
         else oops2("Chưa nghe được, con chạm nói lại nhé");
         return;
       }
+      const ovr = () => {
+        if (++talkFail >= 2) addOverride2(() => {
+          talkFail = 0;
+          showScore2(85);
+          onScore(85, alts || []);
+        });
+      };
       if (!alts || !alts.some((a) => a.t.trim())) {
-        oops2("Máy chưa nghe thấy. Con nói to, gần máy hơn nhé!");
+        oops2("Máy chưa nghe thấy. Con chạm 🎤 rồi nói to, rõ ngay nhé!");
+        ovr();
         return;
       }
       $("heard").textContent = "Máy nghe được: “" + alts[0].t.trim() + "”";
       const sc = judge(alts);
       showScore2(sc);
+      if (sc >= 70) talkFail = 0;
+      else ovr();
       onScore(sc, alts);
     });
   }, pairs2 = function() {
@@ -2755,7 +2813,7 @@ try{
     $("home").onclick = home2;
     say2("Great job!");
   };
-  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, scoreWord = scoreWord2, scoreSent = scoreSent2, hear = hear2, record = record2, showScore = showScore2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, putOn = putOn2, bindShop = bindShop2, finish = finish2;
+  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, hear = hear2, record = record2, showScore = showScore2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, putOn = putOn2, bindShop = bindShop2, finish = finish2;
   const RAW = [
     { lv: 0, name: "Đồ chơi của bé", d: ["ball|⚽|bɔːl|quả bóng|ball|0|I can kick the ball.", "bike|🚲|baɪk|xe đạp|bike|0|I ride my bike to school.", "book|📖|bʊk|quyển sách|book|0|This is my book.", "kite|🪁|kaɪt|con diều|kite|0|I fly a kite in the park."] },
     { lv: 0, name: "Con vật", d: ["cat|🐱|kæt|con mèo|cat|0|The cat is sleeping.", "dog|🐶|dɔːɡ|con chó|dog|0|My dog can run fast.", "fish|🐟|fɪʃ|con cá|fish|0|The fish can swim.", "duck|🦆|dʌk|con vịt|duck|0|The duck is in the pond."] },
@@ -2863,6 +2921,7 @@ try{
   })();
   const sim = (a, b) => 1 - lev2(a, b) / Math.max(a.length, b.length, 1);
   const same = (h, x) => h === x || h.replace(/s$/, "") === x.replace(/s$/, "");
+  let talkFail = 0;
   let tries = 0;
   let ac = null;
   document.addEventListener("pointerdown", () => {
