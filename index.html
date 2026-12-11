@@ -161,6 +161,9 @@ svg[data-av] .tails{transform-box:view-box;transform-origin:30px 24px;animation:
 .mw.av .w-hand{animation:wand 1.6s ease-in-out infinite}@keyframes wand{0%,100%{transform:translate(-50%,-50%) rotate(-20deg)}50%{transform:translate(-50%,-50%) rotate(5deg)}}
 .mw.av .w-hat,.mw.av .w-ctl,.mw.av .w-ctr{animation:twk 3s ease-in-out infinite}@keyframes twk{0%,100%{transform:translate(-50%,-50%) rotate(0)}50%{transform:translate(-50%,-50%) rotate(-5deg)}}
 .avt{cursor:pointer}
+.zbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.zbtn{border:3px solid var(--line);border-radius:18px;padding:12px 6px;font-size:18px;font-weight:800;line-height:1.15;box-shadow:0 5px 0 var(--line);background:var(--yel);color:#13254d}.zbtn+.zbtn{background:#bfe0ff}.zbtn span{display:block;font-size:40px}.zbtn small{display:block;font-size:13px;font-weight:600;opacity:.8}
+.zl{display:grid;gap:10px}.zi{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 14px;box-shadow:0 4px 0 var(--line)}.ze{font-size:38px}.zn{flex:1;line-height:1.2}.zn small{display:block;font-size:14px;opacity:.75}.zc{font-size:12px;opacity:.7;white-space:nowrap}
+.fire2{font-size:26px;font-weight:800;color:var(--org)}.pic.sel2{border-color:var(--yelD);background:#fff6d6;box-shadow:0 0 0 4px var(--yel)}
 .note{font-size:15px;opacity:.8;text-align:center;margin-top:8px}
 .lvl{font-size:24px;margin:22px 0 4px;text-align:left}
 .unit{display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 10px;padding:10px 16px}
@@ -256,6 +259,7 @@ try{
     }
     review = null;
     play = null;
+    lastZone = null;
     const xp = store.get("bhxp"), L = lvOf(xp), st = streak2(), place = store.get("bhplace"), q = quest2(), nDue = dueWords2().length;
     const LV = [["🏡", "Làng Cơ bản"], ["🌳", "Rừng Nâng cao · lớp 4"], ["🏝️", "Đảo Thử thách · lớp 5"], ["🏰", "Lâu đài Phiêu lưu · MỚI"]];
     const order = [3].concat(place === 1 ? [0, 1, 2] : place === 2 ? [1, 2, 0] : [2, 1, 0]);
@@ -271,7 +275,7 @@ try{
     };
     const known = (lv) => place >= 2 && lv === 0 || place >= 3 && lv === 1;
     const badges = UNITS.map((u, i) => store.get("bhbadge" + i) ? '<span title="'.concat(u.name, '">🏅').concat(u.words[0].e, "</span>") : "").join(""), stk = lsJ("bhstk", []);
-    app.innerHTML = '<div class="hud"><button class="avt big" id="avh" aria-label="Avatar">'.concat(avatarSVG2(70), '</button><div class="hx"><b>Cấp ').concat(L, " · ").concat(RANKS[Math.min(L - 1, RANKS.length - 1)], '</b><div class="track"><div class="fill" style="width:').concat(xp % 300 / 3, '%;background:var(--org)"></div></div><small>').concat(xp, " XP · còn ").concat(300 - xp % 300, ' XP lên cấp · <b style="color:var(--org)">🪙 ').concat(store.get("bhcoin"), ' xu</b></small></div><div class="fire">🔥 ').concat(st, '<small>ngày liên tiếp</small></div></div>\n  <div class="say">').concat(MASCOT, '<div class="bub"><span>').concat(nDue ? "Hello! Hôm nay mình ôn ".concat(nDue, " từ con hay quên trước nhé!") : place ? "Hello! Sẵn sàng phiêu lưu tiếp chưa nào?" : "Hello! Mình là Mo. Làm bài kiểm tra nhỏ để Mo biết trình độ của con nhé!", '</span><button class="spk" id="hi">🔊</button></div></div>\n  <div class="card2"><b>🎯 Nhiệm vụ hôm nay</b>').concat(QUESTS.map(([k, n, l]) => '<div class="qrow"><span>'.concat(l, "</span><b>").concat(Math.min(q[k] || 0, n), "/").concat(n, " ").concat((q[k] || 0) >= n ? "✅" : "", "</b></div>")).join(""), "\n   ").concat(questDone(q) && !q.claimed ? '<button class="big gr" id="qc" style="width:100%;margin-top:8px">🎁 Mở rương nhiệm vụ</button>' : q.claimed ? '<p class="note" style="margin:6px 0 0">Đã nhận rương hôm nay. Mai quay lại nhé!</p>' : "", '</div>\n  <div class="row" style="margin-top:12px">').concat(nDue ? '<button class="big or" id="rv">🔁 Ôn từ khó ('.concat(nDue, ")</button>") : "").concat(place ? "" : '<button class="big" id="pt">📝 Kiểm tra đầu vào</button>', '</div>\n  <div class="card2"><b>🎪 Khu vui chơi</b> <small class="note">dùng từ con đã học</small><div class="pg">').concat(PLAYS.map(([g, e, n]) => '<button data-g="'.concat(g, '"><span>').concat(e, "</span>").concat(n, "</button>")).join(""), "</div></div>\n  ").concat(order.map((lv) => known(lv) ? '<details class="card2"><summary>'.concat(LV[lv][0], " ").concat(LV[lv][1], ' · <b style="color:var(--ok)">Con đã biết ✓</b> (chạm để ôn)</summary>').concat(path(lv), "</details>") : '<h2 class="lvl">'.concat(LV[lv][0], " ").concat(LV[lv][1], "</h2>").concat(path(lv))).join(""), '\n  <details class="card2" id="shopd"><summary>🛍️ Cửa hàng của Mo · 🪙 ').concat(store.get("bhcoin"), " xu</summary>").concat(shopHTML2(), '</details>\n  <details class="card2"><summary>🏆 Bộ sưu tập: ').concat(badges ? badges.split("🏅").length - 1 : 0, " huy hiệu · ").concat(stk.length, ' sticker</summary><div class="coll">').concat(badges || '<span class="note">Hạ trùm cuối bài để nhận huy hiệu</span>', '</div><div class="coll">').concat(stk.join(" ") || "", '</div></details>\n  <details class="card2"><summary>⚙️ Âm thanh & micro</summary><div class="row" style="margin-top:10px"><button class="big" id="test">🔊 Thử loa</button><button class="big lt" id="vc"></button><button class="big lt" id="rs"></button></div><div class="row"><button class="big or" id="mt">🎤 Kiểm tra micro</button></div><div class="note" id="mtr"></div>').concat(place ? '<div class="row"><button class="big lt" id="pt">📝 Làm lại kiểm tra đầu vào</button></div>' : "", '</details>\n  <p class="note">Học mỗi ngày để giữ chuỗi 🔥. Hạ trùm cuối bài để nhận rương kho báu và huy hiệu.</p>');
+    app.innerHTML = '<div class="hud"><button class="avt big" id="avh" aria-label="Avatar">'.concat(avatarSVG2(70), '</button><div class="hx"><b>Cấp ').concat(L, " · ").concat(RANKS[Math.min(L - 1, RANKS.length - 1)], '</b><div class="track"><div class="fill" style="width:').concat(xp % 300 / 3, '%;background:var(--org)"></div></div><small>').concat(xp, " XP · còn ").concat(300 - xp % 300, ' XP lên cấp · <b style="color:var(--org)">🪙 ').concat(store.get("bhcoin"), ' xu</b></small></div><div class="fire">🔥 ').concat(st, '<small>ngày liên tiếp</small></div></div>\n  <div class="say">').concat(MASCOT, '<div class="bub"><span>').concat(nDue ? "Hello! Hôm nay mình ôn ".concat(nDue, " từ con hay quên trước nhé!") : place ? "Hello! Sẵn sàng phiêu lưu tiếp chưa nào?" : "Hello! Mình là Mo. Làm bài kiểm tra nhỏ để Mo biết trình độ của con nhé!", '</span><button class="spk" id="hi">🔊</button></div></div>\n  <div class="card2"><b>🎯 Nhiệm vụ hôm nay</b>').concat(QUESTS.map(([k, n, l]) => '<div class="qrow"><span>'.concat(l, "</span><b>").concat(Math.min(q[k] || 0, n), "/").concat(n, " ").concat((q[k] || 0) >= n ? "✅" : "", "</b></div>")).join(""), "\n   ").concat(questDone(q) && !q.claimed ? '<button class="big gr" id="qc" style="width:100%;margin-top:8px">🎁 Mở rương nhiệm vụ</button>' : q.claimed ? '<p class="note" style="margin:6px 0 0">Đã nhận rương hôm nay. Mai quay lại nhé!</p>' : "", '</div>\n  <div class="row" style="margin-top:12px">').concat(nDue ? '<button class="big or" id="rv">🔁 Ôn từ khó ('.concat(nDue, ")</button>") : "").concat(place ? "" : '<button class="big" id="pt">📝 Kiểm tra đầu vào</button>', '</div>\n  <div class="card2"><b>🎪 Khu vui chơi</b> <small class="note">dùng từ con đã học</small><div class="zbtns"><button class="zbtn" data-z="speak"><span>🗣️</span>Khu luyện nói<small>8 trò nói</small></button><button class="zbtn" data-z="listen"><span>👂</span>Khu luyện nghe<small>9 trò nghe</small></button></div><div class="pg">').concat(PLAYS.map(([g, e, n]) => '<button data-g="'.concat(g, '"><span>').concat(e, "</span>").concat(n, "</button>")).join(""), "</div></div>\n  ").concat(order.map((lv) => known(lv) ? '<details class="card2"><summary>'.concat(LV[lv][0], " ").concat(LV[lv][1], ' · <b style="color:var(--ok)">Con đã biết ✓</b> (chạm để ôn)</summary>').concat(path(lv), "</details>") : '<h2 class="lvl">'.concat(LV[lv][0], " ").concat(LV[lv][1], "</h2>").concat(path(lv))).join(""), '\n  <details class="card2" id="shopd"><summary>🛍️ Cửa hàng của Mo · 🪙 ').concat(store.get("bhcoin"), " xu</summary>").concat(shopHTML2(), '</details>\n  <details class="card2"><summary>🏆 Bộ sưu tập: ').concat(badges ? badges.split("🏅").length - 1 : 0, " huy hiệu · ").concat(stk.length, ' sticker</summary><div class="coll">').concat(badges || '<span class="note">Hạ trùm cuối bài để nhận huy hiệu</span>', '</div><div class="coll">').concat(stk.join(" ") || "", '</div></details>\n  <details class="card2"><summary>⚙️ Âm thanh & micro</summary><div class="row" style="margin-top:10px"><button class="big" id="test">🔊 Thử loa</button><button class="big lt" id="vc"></button><button class="big lt" id="rs"></button></div><div class="row"><button class="big or" id="mt">🎤 Kiểm tra micro</button></div><div class="note" id="mtr"></div>').concat(place ? '<div class="row"><button class="big lt" id="pt">📝 Làm lại kiểm tra đầu vào</button></div>' : "", '</details>\n  <p class="note">Học mỗi ngày để giữ chuỗi 🔥. Hạ trùm cuối bài để nhận rương kho báu và huy hiệu.</p>');
     app.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => {
       if (b.dataset.lock) {
         shake2(b);
@@ -298,6 +302,7 @@ try{
       d.scrollIntoView({ behavior: "smooth", block: "start" });
     };
     app.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => startPlay2(b.dataset.g));
+    app.querySelectorAll("[data-z]").forEach((b) => b.onclick = () => zone2(b.dataset.z));
     bindShop2();
     app.querySelectorAll("#pt").forEach((b) => b.onclick = placement2);
     $("test").onclick = () => say2("Hello! Let's learn English.");
@@ -430,7 +435,7 @@ try{
     if (first) firstOk++;
   }, show2 = function() {
     const [k, w] = steps[idx];
-    ({ learn: learn2, listen: listen2, match: match2, drag: drag2, missing: missing2, arrange: arrange2, search: search2, speak: speak2, speakS: speakS2, spell: spell2, stress: stress2, sentence: sentence2, balloon: balloon2, trap: trap2, tf: tf2, build: build2, speed: speed2, pairs: pairs2, spellListen: spellListen2, story: story2, race: race2, sayIt: sayIt2, interview: interview2, dialog: dialog2, tale: tale2, buddy: buddy2, situation: situation2, boss: boss2, chant: chant2, bingo: bingo2, whack: whack2, rescue: rescue2, riddle: riddle2, quiz: quiz2, board: board2 })[k](w);
+    ({ learn: learn2, listen: listen2, match: match2, drag: drag2, missing: missing2, arrange: arrange2, search: search2, speak: speak2, speakS: speakS2, spell: spell2, stress: stress2, sentence: sentence2, balloon: balloon2, trap: trap2, tf: tf2, build: build2, speed: speed2, pairs: pairs2, spellListen: spellListen2, story: story2, race: race2, sayIt: sayIt2, interview: interview2, dialog: dialog2, tale: tale2, buddy: buddy2, situation: situation2, boss: boss2, chant: chant2, bingo: bingo2, whack: whack2, rescue: rescue2, riddle: riddle2, quiz: quiz2, board: board2, chain: chain2, shadow: shadow2, minpair: minpair2, twister: twister2, qa: qa2, simon: simon2, numbers: numbers2, dictation: dictation2 })[k](w);
     if (w) app.querySelectorAll(".hero").forEach((h) => {
       h.style.cursor = "pointer";
       h.onclick = () => say2(w.w);
@@ -2781,11 +2786,413 @@ try{
       setWearing2([]);
       reopenShop2();
     };
+  }, zone2 = function(z) {
+    if (cleanup) {
+      cleanup();
+      cleanup = null;
+    }
+    lastZone = z;
+    play = null;
+    review = null;
+    const Z = ZONES[z];
+    app.innerHTML = '<div class="top"><button class="x" id="quit" aria-label="Về bản đồ">←</button><div class="bar"><b style="font-size:22px">'.concat(Z.t, '</b></div><span class="avt">').concat(avatarSVG2(48), '</span></div>\n  <div class="say">').concat(MASCOT, '<div class="bub"><span>').concat(Z.say, '</span><button class="spk" id="spk">🔊</button></div></div>\n  <div class="zl">').concat(Z.list.map(([g, e, n, d]) => '<button class="zi" data-g="'.concat(g, '"><span class="ze">').concat(e, '</span><span class="zn"><b>').concat(n, "</b><small>").concat(d, '</small></span><span class="zc">').concat(store.get("bhpc_" + g) ? "Đã chơi " + store.get("bhpc_" + g) + " lần" : "Mới!", "</span></button>")).join(""), '</div>\n  <div class="row" style="margin-top:14px"><button class="big lt" id="zo">').concat(z === "speak" ? "👂 Sang khu luyện nghe" : "🗣️ Sang khu luyện nói", "</button></div>");
+    $("quit").onclick = home2;
+    $("spk").onclick = () => say2(z === "speak" ? "Let's practice speaking!" : "Let's practice listening!");
+    $("zo").onclick = () => zone2(z === "speak" ? "listen" : "speak");
+    app.querySelectorAll(".zi").forEach((b) => b.onclick = () => {
+      store.set("bhpc_" + b.dataset.g, store.get("bhpc_" + b.dataset.g) + 1);
+      startPlay2(b.dataset.g);
+    });
+    window.scrollTo(0, 0);
+  }, chain2 = function() {
+    const pool = shuf(UNITS.filter((u, i2) => store.get("bhta" + i2) > 0).flatMap((u) => u.words)), ws = (pool.length >= 10 ? pool : shuf(U.words.concat(U.words))).slice(0, 10);
+    let i = 0, streak3 = 0, best = 0, lives = 3, tries2 = 0;
+    frame2("🔥 Chuỗi phát âm: nói đúng liền 10 từ! Con có 3 ❤️", '<div class="bhud"><div class="fire2" id="cs">🔥 0</div><div style="flex:1;text-align:center"><b id="cn">Từ 1/10</b></div><div class="hearts" id="cl">❤️❤️❤️</div></div>\n   <div class="hero" id="ce"></div><div class="word" id="cw"></div><div class="ipa-l ipa" id="ci"></div><div class="row"><button class="big lt" id="pN">🔊 Nghe mẫu</button><button class="big or" id="mic">🎤 Nói</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>');
+    const show3 = () => {
+      if (!$("ce")) return;
+      if (i >= ws.length || lives <= 0) {
+        grade2(lives > 0);
+        store.set("bhchain", Math.max(store.get("bhchain"), best));
+        return done2(lives > 0 ? "Hoàn thành! Chuỗi dài nhất ".concat(best, " từ 🔥") : "Hết tim rồi! Chuỗi dài nhất ".concat(best, " từ. Thử lại nhé!"), lives <= 0);
+      }
+      const w = ws[i];
+      tries2 = 0;
+      $("ce").textContent = w.e;
+      $("cw").textContent = w.w;
+      $("ci").textContent = w.ipa;
+      $("cn").textContent = "Từ ".concat(i + 1, "/").concat(ws.length);
+      $("score").textContent = "";
+      $("heard").textContent = "";
+      $("pN").onclick = () => say2(w.w);
+      $("spk").onclick = () => say2(w.w);
+      const m = $("mic");
+      if (m) m.style.display = "";
+      $("mic").onclick = () => talk2($("mic"), false, (al) => scoreWord2(w.w, al).score, (sc) => {
+        if (ws[i] !== w) return;
+        record2(w.w, sc);
+        if (sc >= 70) {
+          streak3++;
+          best = Math.max(best, streak3);
+          $("cs").textContent = "🔥 " + streak3;
+          sfx2("ok");
+          emote2(streak3 >= 5 ? "🔥" : "👍");
+          i++;
+          setTimeout(show3, 700);
+        } else if (++tries2 >= 2) {
+          streak3 = 0;
+          lives--;
+          $("cs").textContent = "🔥 0";
+          $("cl").textContent = "❤️".repeat(lives) + "🤍".repeat(3 - lives);
+          missW2(w);
+          say2(w.w, true);
+          i++;
+          setTimeout(show3, 1500);
+        } else oops2("Nghe mẫu rồi nói lại nhé");
+      });
+    };
+    show3();
+  }, shadow2 = function() {
+    const S = shuf(U.words).slice(0, 5);
+    let i = 0, tot = 0, first = true, tries2 = 0;
+    frame2("🦜 Nhại theo Mo: nghe câu, rồi nói lại giống hệt Mo", '<div class="note" id="sn"></div><div class="hero" style="font-size:60px" id="se"></div><div class="sent" id="sent"></div>\n   <div class="row"><button class="big" id="pN">🔊 Nghe Mo</button><button class="big lt" id="pS">🐢 Chậm</button><button class="big or" id="mic">🎤 Nhại lại</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>');
+    const show3 = () => {
+      if (!$("sent")) return;
+      if (i >= S.length) {
+        grade2(first);
+        return done2("Con nhại giỏi quá! Điểm trung bình ".concat(Math.round(tot / S.length)));
+      }
+      const w = S[i];
+      tries2 = 0;
+      $("sn").textContent = "Câu ".concat(i + 1, "/").concat(S.length);
+      $("se").textContent = w.e;
+      $("sent").textContent = w.ex;
+      $("score").textContent = "";
+      $("heard").textContent = "";
+      $("pN").onclick = () => say2(w.ex);
+      $("pS").onclick = () => say2(w.ex, true);
+      $("spk").onclick = () => say2(w.ex);
+      say2(w.ex);
+      const m = $("mic");
+      if (m) m.style.display = "";
+      $("mic").onclick = () => talk2($("mic"), true, (al) => {
+        const r = scoreSent2(w.ex, al);
+        $("sent").innerHTML = w.ex.split(" ").map((x) => r.miss.includes(norm(x)[0]) ? "<u>".concat(esc(x), "</u>") : esc(x)).join(" ");
+        return r.score;
+      }, (sc) => {
+        if (S[i] !== w) return;
+        record2(w.ex, sc);
+        if (sc >= 60 || ++tries2 >= 3) {
+          if (sc < 60) first = false;
+          tot += sc;
+          sfx2("ok");
+          emote2("🦜");
+          i++;
+          setTimeout(show3, 1100);
+        } else {
+          first = false;
+          oops2("Từ gạch chân máy chưa nghe rõ, nhại lại nhé");
+          say2(w.ex, true);
+        }
+      });
+    };
+    show3();
+  }, minpair2 = function() {
+    const R = pick(PAIRS, 5).map((p) => {
+      const k = Math.random() * 2 | 0;
+      return { w: p[k], o: p[1 - k] };
+    });
+    let i = 0, right = 0, tries2 = 0;
+    frame2("🎯 Nói chuẩn cặp âm: đọc đúng từ có hình. Máy sẽ biết con nói từ nào!", '<div class="note" id="mn"></div><div class="grid two" id="mp"></div><div class="row"><button class="big lt" id="pN">🔊 Nghe mẫu</button><button class="big or" id="mic">🎤 Nói</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>');
+    const show3 = () => {
+      if (!$("mp")) return;
+      if (i >= R.length) {
+        grade2(right >= 4);
+        return done2("Con nói chuẩn ".concat(right, "/").concat(R.length, " từ!"), right < 3);
+      }
+      const { w, o } = R[i];
+      tries2 = 0;
+      $("mn").textContent = "Lượt ".concat(i + 1, "/").concat(R.length, " · Đọc từ có khung vàng");
+      $("score").textContent = "";
+      $("heard").textContent = "";
+      $("mp").innerHTML = shuf([w, o]).map((x) => '<div class="pic'.concat(x === w ? " sel2" : "", '">').concat(x.e, "<b>").concat(x.w, ' <span class="ipa">').concat(x.ipa, "</span></b></div>")).join("");
+      $("pN").onclick = () => say2(w.w, true);
+      $("spk").onclick = () => say2(w.w);
+      const m = $("mic");
+      if (m) m.style.display = "";
+      $("mic").onclick = () => talk2($("mic"), false, (al) => {
+        const a = scoreWord2(w.w, al).score, b = scoreWord2(o.w, al).score;
+        if (b > a && b >= 70) {
+          $("heard").textContent += " · Máy nghe thành “".concat(o.w, "”!");
+          return 30;
+        }
+        return a;
+      }, (sc) => {
+        if (R[i].w !== w) return;
+        record2(w.w, sc);
+        if (sc >= 70) {
+          right++;
+          sfx2("ok");
+          emote2("🎯");
+          i++;
+          setTimeout(show3, 900);
+        } else if (++tries2 >= 3) {
+          i++;
+          say2(w.w, true);
+          setTimeout(show3, 1500);
+        } else {
+          oops2("Nghe mẫu chậm, chú ý khẩu hình nhé");
+          say2(w.w, true);
+        }
+      });
+    };
+    show3();
+  }, twister2 = function() {
+    const T = pick(TWISTERS, 3);
+    let i = 0, first = true, tries2 = 0;
+    frame2("🌀 Câu líu lưỡi: nghe Mo đọc, rồi con đọc thật rõ!", '<div class="note" id="tn"></div><div class="sent" id="sent" style="font-size:22px"></div><div class="vi" id="tv"></div>\n   <div class="row"><button class="big" id="pN">🔊 Nghe</button><button class="big lt" id="pS">🐢 Chậm</button><button class="big or" id="mic">🎤 Con đọc</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>');
+    const show3 = () => {
+      if (!$("sent")) return;
+      if (i >= T.length) {
+        grade2(first);
+        return done2("Lưỡi con dẻo quá! 🌀");
+      }
+      const [t, v] = T[i];
+      tries2 = 0;
+      $("tn").textContent = "Câu ".concat(i + 1, "/").concat(T.length);
+      $("sent").textContent = t;
+      $("tv").textContent = v;
+      $("score").textContent = "";
+      $("heard").textContent = "";
+      $("pN").onclick = () => say2(t);
+      $("pS").onclick = () => say2(t, true);
+      $("spk").onclick = () => say2(t);
+      say2(t, true);
+      const m = $("mic");
+      if (m) m.style.display = "";
+      $("mic").onclick = () => talk2($("mic"), true, (al) => {
+        const r = scoreSent2(t, al);
+        $("sent").innerHTML = t.split(" ").map((x) => r.miss.includes(norm(x)[0]) ? "<u>".concat(esc(x), "</u>") : esc(x)).join(" ");
+        return r.score;
+      }, (sc) => {
+        if (T[i][0] !== t) return;
+        if (sc >= 60 || ++tries2 >= 3) {
+          if (sc < 60) first = false;
+          sfx2("ok");
+          emote2("🌀");
+          i++;
+          setTimeout(show3, 1100);
+        } else {
+          first = false;
+          oops2("Đọc chậm từng từ trước, rồi nhanh dần nhé");
+        }
+      });
+    };
+    show3();
+  }, qa2 = function() {
+    const ws = pick(U.words, 5);
+    let i = 0, first = true, tries2 = 0;
+    frame2("❓ Mo hỏi “What is it?”. Con trả lời cả câu: “It's …”", '<div class="note" id="qn"></div><div class="hero" id="qe"></div><div class="sent" id="qq">🗣 Look! What is it?</div>\n   <div class="row"><button class="big lt" id="qh">💡 Gợi ý</button><button class="big or" id="mic">🎤 Trả lời</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>');
+    const show3 = () => {
+      if (!$("qe")) return;
+      if (i >= ws.length) {
+        grade2(first);
+        return done2("Con trả lời nhanh và đủ câu!");
+      }
+      const w = ws[i];
+      tries2 = 0;
+      $("qn").textContent = "Câu ".concat(i + 1, "/").concat(ws.length);
+      $("qe").textContent = w.e;
+      $("score").textContent = "";
+      $("heard").textContent = "";
+      say2("Look! What is it?");
+      const ans = "It's ".concat(/s$/.test(w.w) && !/ss$/.test(w.w) ? "" : /^[aeiou]/i.test(w.w) ? "an " : "a ").concat(w.w, ".");
+      $("qh").onclick = () => {
+        $("heard").textContent = "💡 " + ans;
+        say2(ans, true);
+        first = false;
+      };
+      $("spk").onclick = () => say2("What is it?");
+      const m = $("mic");
+      if (m) m.style.display = "";
+      $("mic").onclick = () => talk2($("mic"), true, (al) => {
+        const hw = al.flatMap((a) => norm(a.t)), hit = cands2(hw).some((h) => wordMatch2(h, w.w.toLowerCase()) >= 0.72), full = hw.some((h) => /^(it's|it|its|this|that's|is)$/.test(h));
+        return hit ? full ? 95 : 75 : 25;
+      }, (sc) => {
+        if (ws[i] !== w) return;
+        record2(w.w, sc);
+        if (sc >= 70) {
+          if (sc < 90) {
+            $("heard").textContent += " · Lần sau nói cả câu: " + ans;
+          }
+          sfx2("ok");
+          emote2("😺");
+          i++;
+          setTimeout(show3, 1300);
+        } else if (++tries2 >= 3) {
+          $("heard").textContent = "Câu trả lời: " + ans;
+          say2(ans);
+          i++;
+          setTimeout(show3, 2e3);
+        } else oops2("Thử lại: " + ans);
+      });
+    };
+    show3();
+  }, simon2 = function() {
+    const C = [["red", "đỏ"], ["orange", "cam"], ["yellow", "vàng"], ["green", "xanh lá"], ["blue", "xanh dương"], ["purple", "tím"]], SH = { circle: ["🔴", "🟠", "🟡", "🟢", "🔵", "🟣"], square: ["🟥", "🟧", "🟨", "🟩", "🟦", "🟪"], heart: ["❤️", "🧡", "💛", "💚", "💙", "💜"] };
+    const R = 6;
+    let r = 0, right = 0, need = [], got = 0, lock = false;
+    frame2("🎧 Nghe Mo bảo rồi chạm đúng hình. Câu sau sẽ khó hơn!", '<div class="note" id="sn"></div><div class="bingo" id="sg"></div><div class="row" style="margin-top:12px"><button class="big" id="pN">🔊 Nghe lại</button><button class="big lt" id="pS">🐢 Chậm</button></div><div class="vi" id="sv" style="margin-top:8px"></div>');
+    const round = () => {
+      if (!$("sg")) return;
+      if (r >= R) {
+        grade2(right >= 5);
+        return done2("Con làm đúng ".concat(right, "/").concat(R, " lệnh!"), right < 4);
+      }
+      lock = false;
+      got = 0;
+      const items = shuf(Object.keys(SH).flatMap((s) => C.map((c, k) => ({ s, c: c[0], v: c[1], e: SH[s][k] })))).slice(0, 9);
+      const n = r >= 4 ? 2 : 1;
+      need = items.slice(0, n);
+      const txt = n === 1 ? "Tap the ".concat(need[0].c, " ").concat(need[0].s, ".") : "Tap the ".concat(need[0].c, " ").concat(need[0].s, ", then the ").concat(need[1].c, " ").concat(need[1].s, ".");
+      $("sn").textContent = "Lệnh ".concat(r + 1, "/").concat(R);
+      $("sv").textContent = "";
+      $("sg").innerHTML = items.map((x, k) => '<button class="bc" data-k="'.concat(k, '">').concat(x.e, "</button>")).join("");
+      $("pN").onclick = () => say2(txt);
+      $("pS").onclick = () => say2(txt, true);
+      $("spk").onclick = () => say2(txt);
+      say2(txt);
+      $("sg").querySelectorAll(".bc").forEach((b) => b.onclick = () => {
+        if (lock) return;
+        const x = items[b.dataset.k];
+        if (x === need[got]) {
+          b.classList.add("ok");
+          got++;
+          sfx2("ok");
+          if (got === need.length) {
+            lock = true;
+            right++;
+            emote2("🎧");
+            r++;
+            setTimeout(round, 900);
+          }
+        } else {
+          lock = true;
+          b.classList.add("no");
+          sfx2("bad");
+          combo = 0;
+          $("sv").textContent = "Mo nói: “".concat(txt, "” (").concat(need.map((z) => z.s === "circle" ? "hình tròn" : z.s === "square" ? "hình vuông" : "trái tim").map((s, k) => s + " " + need[k].v).join(", rồi "), ")");
+          $("sg").querySelectorAll(".bc").forEach((bb, k) => {
+            if (need.includes(items[k])) bb.classList.add("ok");
+          });
+          r++;
+          setTimeout(round, 2600);
+        }
+      });
+    };
+    round();
+  }, numbers2 = function() {
+    const R = 8;
+    let r = 0, right = 0, lock = false;
+    frame2("🔢 Nghe Mo đọc số rồi chọn đúng. Cẩn thận 13 và 30 nhé!", '<div class="note" id="nn"></div><div class="hero" id="nh">🔢</div><div class="opts" id="no"></div><div class="row" style="margin-top:12px"><button class="big" id="pN">🔊 Nghe lại</button><button class="big lt" id="pS">🐢 Chậm</button></div>');
+    const round = () => {
+      if (!$("no")) return;
+      if (r >= R) {
+        grade2(right >= 7);
+        return done2("Con nghe đúng ".concat(right, "/").concat(R, " số!"), right < 5);
+      }
+      lock = false;
+      let n, opts;
+      if (Math.random() < 0.6) {
+        const t = 13 + (Math.random() * 7 | 0), pair = [t, (t - 10) * 10];
+        n = pick(pair, 1)[0];
+        opts = shuf([...pair, ...pick([21, 25, 33, 44, 52, 61, 77, 88, 99].filter((x) => !pair.includes(x)), 2)]);
+      } else {
+        n = 21 + (Math.random() * 79 | 0);
+        const sw = Number(String(n).split("").reverse().join(""));
+        opts = shuf([.../* @__PURE__ */ new Set([n, sw === n ? n + 1 : sw, n + 10 > 99 ? n - 10 : n + 10, n - 1])]).slice(0, 4);
+        if (!opts.includes(n)) opts[0] = n;
+        opts = shuf(opts);
+      }
+      $("nn").textContent = "Số ".concat(r + 1, "/").concat(R);
+      $("nh").textContent = "🔢";
+      $("no").innerHTML = opts.map((o) => '<button class="opt" data-n="'.concat(o, '" style="font-size:30px">').concat(o, "</button>")).join("");
+      const s = String(n);
+      $("pN").onclick = () => say2(s);
+      $("pS").onclick = () => say2(s, true);
+      $("spk").onclick = () => say2(s);
+      say2(s);
+      $("no").querySelectorAll(".opt").forEach((b) => b.onclick = () => {
+        if (lock) return;
+        lock = true;
+        const ok = +b.dataset.n === n;
+        b.classList.add(ok ? "ok" : "bad");
+        $("nh").textContent = n;
+        if (ok) {
+          right++;
+          sfx2("ok");
+        } else {
+          sfx2("bad");
+          combo = 0;
+          $("no").querySelector('[data-n="'.concat(n, '"]')).classList.add("ok");
+        }
+        r++;
+        setTimeout(round, ok ? 800 : 1600);
+      });
+    };
+    round();
+  }, dictation2 = function() {
+    const S = pick(U.words, 4);
+    let i = 0, first = true;
+    frame2("✍️ Nghe câu rồi gõ từ còn thiếu", '<div class="note" id="dn"></div><div class="sent" id="ds"></div><input class="inp" id="di" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="gõ từ con nghe được">\n   <div class="row" style="margin-top:12px"><button class="big" id="pN">🔊 Nghe câu</button><button class="big lt" id="pS">🐢 Chậm</button><button class="big lt" id="dh">💡</button><button class="big gr" id="dc">✓ Xong</button></div>');
+    const show3 = () => {
+      if (!$("ds")) return;
+      if (i >= S.length) {
+        grade2(first);
+        return done2("Con nghe và viết rất chính xác!");
+      }
+      const w = S[i], re = new RegExp("\\b" + w.w + "\\w*", "i"), m = w.ex.match(re), ans = (m ? m[0] : w.w).toLowerCase();
+      let hint = 0;
+      $("dn").textContent = "Câu ".concat(i + 1, "/").concat(S.length);
+      $("ds").textContent = w.ex.replace(re, "_____");
+      $("di").value = "";
+      $("pN").onclick = () => say2(w.ex);
+      $("pS").onclick = () => say2(w.ex, true);
+      $("spk").onclick = () => say2(w.ex);
+      say2(w.ex);
+      $("dh").onclick = () => {
+        first = false;
+        hint = Math.min(hint + 1, ans.length - 1);
+        $("di").value = ans.slice(0, hint);
+        $("di").focus();
+      };
+      const chk = () => {
+        const v = $("di").value.trim().toLowerCase();
+        if (!v) return;
+        if (v === ans || same(v, ans)) {
+          $("ds").textContent = w.ex;
+          sfx2("ok");
+          emote2("✍️");
+          i++;
+          setTimeout(show3, 1100);
+        } else {
+          first = false;
+          shake2($("di"));
+          oops2("Chưa đúng, nghe lại nhé");
+          missW2(w);
+        }
+      };
+      $("dc").onclick = chk;
+      $("di").onkeydown = (e) => {
+        if (e.key === "Enter") chk();
+      };
+    };
+    show3();
   }, finish2 = function() {
     if (play) {
-      const g = play, P = PLAYS.find((x) => x[0] === g) || [g, "🎮", g];
+      const g = play, P = PLAYS.find((x) => x[0] === g) || ZONES.speak.list.concat(ZONES.listen.list).find((x) => x[0] === g) || [g, "🎮", g];
       play = null;
-      app.innerHTML = '<div class="stage" style="text-align:center;margin-top:20px">'.concat(MASCOT.replace(/58/g, "100")).concat(avatarSVG2(100), '<div style="font-size:60px">').concat(P[1], '</div><h2 style="font-size:30px;margin:4px 0">').concat(stars ? "Con chơi giỏi quá!" : "Cố lên, chơi lại nhé!", "</h2><p>").concat(P[2], " · chủ đề “").concat(U.name, '” · <b style="color:var(--org)">+').concat(gained, ' XP</b></p><button class="next" id="again">🔁 Chơi lại</button><button class="next" id="home" style="background:var(--soft);color:var(--ink)">Về bản đồ</button></div>');
+      app.innerHTML = '<div class="stage" style="text-align:center;margin-top:20px">'.concat(MASCOT.replace(/58/g, "100")).concat(avatarSVG2(100), '<div style="font-size:60px">').concat(P[1], '</div><h2 style="font-size:30px;margin:4px 0">').concat(stars ? "Con chơi giỏi quá!" : "Cố lên, chơi lại nhé!", "</h2><p>").concat(P[2], " · chủ đề “").concat(U.name, '” · <b style="color:var(--org)">+').concat(gained, ' XP</b></p><button class="next" id="again">🔁 Chơi lại</button>').concat(lastZone ? '<button class="next" id="zb">↩ Về '.concat(ZONES[lastZone].t, "</button>") : "", '<button class="next" id="home" style="background:var(--soft);color:var(--ink)">Về bản đồ</button></div>');
+      if ($("zb")) $("zb").onclick = () => zone2(lastZone);
       if (stars) confetti2();
       sfx2("win");
       $("again").onclick = () => startPlay2(g);
@@ -2813,7 +3220,7 @@ try{
     $("home").onclick = home2;
     say2("Great job!");
   };
-  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, hear = hear2, record = record2, showScore = showScore2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, putOn = putOn2, bindShop = bindShop2, finish = finish2;
+  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, hear = hear2, record = record2, showScore = showScore2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, putOn = putOn2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, finish = finish2;
   const RAW = [
     { lv: 0, name: "Đồ chơi của bé", d: ["ball|⚽|bɔːl|quả bóng|ball|0|I can kick the ball.", "bike|🚲|baɪk|xe đạp|bike|0|I ride my bike to school.", "book|📖|bʊk|quyển sách|book|0|This is my book.", "kite|🪁|kaɪt|con diều|kite|0|I fly a kite in the park."] },
     { lv: 0, name: "Con vật", d: ["cat|🐱|kæt|con mèo|cat|0|The cat is sleeping.", "dog|🐶|dɔːɡ|con chó|dog|0|My dog can run fast.", "fish|🐟|fɪʃ|con cá|fish|0|The fish can swim.", "duck|🦆|dʌk|con vịt|duck|0|The duck is in the pond."] },
@@ -3173,6 +3580,12 @@ try{
   const ITEMS = [["💖", "Kẹp tim", 20, "cl"], ["🌸", "Hoa cài tóc", 25, "cr"], ["🦋", "Kẹp bướm", 35, "ctl"], ["🎀", "Nơ xinh", 30, "ctr"], ["🎩", "Mũ ảo thuật", 40, "hat"], ["🧢", "Mũ lưỡi trai", 50, "hat"], ["🕶️", "Kính râm", 60, "eye"], ["🎧", "Tai nghe", 80, "hat"], ["🪄", "Đũa phép", 100, "hand"], ["👑", "Vương miện", 150, "hat"]];
   const SLOT_NAME = { hat: "Mũ", cl: "Kẹp tóc", cr: "Kẹp tóc", ctl: "Kẹp tóc", ctr: "Kẹp tóc", eye: "Kính", hand: "Cầm tay" };
   const AV_HS = ["Hai bím", "Búi tóc", "Tóc dài"], AV_HC = ["#3b2a20", "#7a4a2a", "#d9a441", "#e86aa6"], AV_DC = ["#ff6fae", "#8f7cf0", "#4fb3e8", "#ffc933", "#18a36b"];
+  let lastZone = null;
+  const TWISTERS = [["A big black bug bit a big black bear.", "Một con bọ đen to cắn một con gấu đen to."], ["Red lorry, yellow lorry.", "Xe tải đỏ, xe tải vàng."], ["Kitty caught the kitten in the kitchen.", "Kitty bắt được mèo con trong bếp."], ["Six sleek swans swam swiftly.", "Sáu con thiên nga bơi thật nhanh."], ["Fresh fish for Fred's fish shop.", "Cá tươi cho cửa hàng cá của Fred."], ["I scream, you scream, we all scream for ice cream!", "Tớ hét, cậu hét, tất cả cùng hét đòi kem!"], ["Peter's purple pen is in the pink pencil case.", "Cây bút tím của Peter nằm trong hộp bút hồng."], ["She sees the sea and the seashells.", "Cô ấy nhìn thấy biển và vỏ sò."]];
+  const ZONES = {
+    speak: { t: "🗣️ Khu luyện nói", say: "Hôm nay mình luyện nói thật to, thật rõ nhé!", list: [["chain", "🔥", "Chuỗi phát âm", "Nói liền 10 từ, giữ chuỗi lửa"], ["shadow", "🦜", "Nhại theo Mo", "Nghe câu rồi nói lại y hệt"], ["minpair", "🎯", "Nói chuẩn cặp âm", "ship hay sheep? Nói thật chuẩn"], ["twister", "🌀", "Câu líu lưỡi", "Đọc nhanh mà không líu lưỡi"], ["qa", "❓", "Hỏi nhanh đáp gọn", "Mo hỏi, con trả lời cả câu"], ["chant", "🎤", "Karaoke", "Hát vè cùng Mo"], ["race", "🏎️", "Đua xe giọng nói", "Nói đúng để xe chạy"], ["buddy", "🤖", "Trò chuyện với Mo", "Nói chuyện tự do theo chủ đề"]] },
+    listen: { t: "👂 Khu luyện nghe", say: "Dỏng tai lên nào! Nghe thật kỹ rồi trả lời nhé!", list: [["simon", "🎧", "Nghe và làm theo", "Mo bảo chạm hình nào, con chạm hình đó"], ["numbers", "🔢", "Nghe số", "13 hay 30? Nghe thật kỹ"], ["dictation", "✍️", "Nghe – điền từ", "Nghe câu, gõ từ còn thiếu"], ["pairs", "🕵️", "Thám tử âm thanh", "Phân biệt cặp từ gần giống"], ["spellListen", "🔤", "Nghe đánh vần", "Nghe từng chữ cái, đoán từ"], ["dialog", "💬", "Nghe hội thoại", "Nghe Mo và Lan nói chuyện"], ["story", "📖", "Nghe câu chọn hình", "Nghe cả câu, chọn hình đúng"], ["bingo", "🎱", "Bingo nghe", "Đủ 1 hàng là BINGO"], ["whack", "🔨", "Đập chuột", "Nghe từ, đập đúng chuột"]] }
+  };
   new MutationObserver(dress2).observe(app, { childList: true, subtree: true });
   home2();
 }
