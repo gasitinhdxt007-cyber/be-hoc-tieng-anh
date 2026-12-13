@@ -164,6 +164,18 @@ svg[data-av] .tails{transform-box:view-box;transform-origin:30px 24px;animation:
 .zbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.zbtn{border:3px solid var(--line);border-radius:18px;padding:12px 6px;font-size:18px;font-weight:800;line-height:1.15;box-shadow:0 5px 0 var(--line);background:var(--yel);color:#13254d}.zbtn+.zbtn{background:#bfe0ff}.zbtn span{display:block;font-size:40px}.zbtn small{display:block;font-size:13px;font-weight:600;opacity:.8}
 .zl{display:grid;gap:10px}.zi{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 14px;box-shadow:0 4px 0 var(--line)}.ze{font-size:38px}.zn{flex:1;line-height:1.2}.zn small{display:block;font-size:14px;opacity:.75}.zc{font-size:12px;opacity:.7;white-space:nowrap}
 .fire2{font-size:26px;font-weight:800;color:var(--org)}.pic.sel2{border-color:var(--yelD);background:#fff6d6;box-shadow:0 0 0 4px var(--yel)}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.hc{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 8px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:17px}.hc small{font-size:13px;opacity:.8}.big2{font-size:46px;line-height:1.1}.big2.spinme{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.petbox{position:relative;text-align:center;margin:14px 0 4px;background:radial-gradient(circle at 50% 70%,#fff6d6 0 45%,transparent 46%);min-height:200px}.pet{font-size:120px;line-height:1.3;cursor:pointer;display:inline-block;animation:avbob2 2.4s ease-in-out infinite}.pet.hop{animation:hop .6s}@keyframes avbob2{50%{transform:translateY(-8px) scale(1.03)}}
+.pbub{display:inline-block;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 14px;font-size:18px;max-width:90%;cursor:pointer}.pbub small{display:block;font-size:13px;opacity:.7}
+.pbar{flex:1;margin-left:10px;height:16px}.phrt{position:absolute;bottom:40%;font-size:28px;animation:phrt 1.5s ease-out forwards;pointer-events:none}@keyframes phrt{to{transform:translateY(-120px);opacity:0}}
+.pball{position:absolute;left:10%;top:40%;font-size:40px;animation:pball 1s ease-in-out forwards}@keyframes pball{50%{transform:translate(120px,-90px) rotate(360deg)}to{transform:translate(220px,0) rotate(720deg);opacity:.2}}
+.wheelbox{position:relative;width:min(86vw,360px);margin:20px auto 12px}.wheel{width:100%;display:block;filter:drop-shadow(0 6px 0 #13254d)}.wpin{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:36px;color:var(--org);z-index:2;text-shadow:0 2px 0 #13254d}
+.pz{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:0 auto 12px;border:4px solid var(--line);border-radius:20px;overflow:hidden;background:#fff6d6}.pzimg{position:absolute;inset:0;display:grid;place-items:center;font-size:min(46vw,170px)}
+.pzc{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}.pzc span{display:grid;place-items:center;background:linear-gradient(135deg,#8f7cf0,#4fb3e8);border:2px solid #fff;font-size:30px;font-weight:800;color:#fff;transition:transform .5s,opacity .5s}.pzc span.gone{transform:rotateY(90deg) scale(.6);opacity:0}
+.mem.m4{grid-template-columns:repeat(4,minmax(0,1fr))}.card.snd{background:#ffe27a}
+.shop{margin-top:6px}.wd b{display:block}
+.it-cat,.it-bun,.it-uni{transform-box:view-box;transform-origin:30px 14px;animation:earw 3.2s ease-in-out infinite}@keyframes earw{0%,100%{transform:rotate(0)}50%{transform:rotate(2.5deg)}}
+.it-wng{transform-box:view-box;transform-origin:30px 50px;animation:flap 1.2s ease-in-out infinite}@keyframes flap{50%{transform:scaleX(.9)}}
 .note{font-size:15px;opacity:.8;text-align:center;margin-top:8px}
 .lvl{font-size:24px;margin:22px 0 4px;text-align:left}
 .unit{display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 10px;padding:10px 16px}
@@ -261,8 +273,8 @@ try{
     play = null;
     lastZone = null;
     const xp = store.get("bhxp"), L = lvOf(xp), st = streak2(), place = store.get("bhplace"), q = quest2(), nDue = dueWords2().length;
-    const LV = [["🏡", "Làng Cơ bản"], ["🌳", "Rừng Nâng cao · lớp 4"], ["🏝️", "Đảo Thử thách · lớp 5"], ["🏰", "Lâu đài Phiêu lưu · MỚI"]];
-    const order = [3].concat(place === 1 ? [0, 1, 2] : place === 2 ? [1, 2, 0] : [2, 1, 0]);
+    const LV = [["🏡", "Làng Cơ bản"], ["🌳", "Rừng Nâng cao · lớp 4"], ["🏝️", "Đảo Thử thách · lớp 5"], ["🏰", "Lâu đài Phiêu lưu"], ["🌈", "Đảo Cầu vồng · MỚI"]];
+    const order = [4, 3].concat(place === 1 ? [0, 1, 2] : place === 2 ? [1, 2, 0] : [2, 1, 0]);
     const path = (lv) => {
       let cur = false;
       return '<div class="path">'.concat(UNITS.map((u, i) => {
@@ -275,7 +287,10 @@ try{
     };
     const known = (lv) => place >= 2 && lv === 0 || place >= 3 && lv === 1;
     const badges = UNITS.map((u, i) => store.get("bhbadge" + i) ? '<span title="'.concat(u.name, '">🏅').concat(u.words[0].e, "</span>") : "").join(""), stk = lsJ("bhstk", []);
-    app.innerHTML = '<div class="hud"><button class="avt big" id="avh" aria-label="Avatar">'.concat(avatarSVG2(70), '</button><div class="hx"><b>Cấp ').concat(L, " · ").concat(RANKS[Math.min(L - 1, RANKS.length - 1)], '</b><div class="track"><div class="fill" style="width:').concat(xp % 300 / 3, '%;background:var(--org)"></div></div><small>').concat(xp, " XP · còn ").concat(300 - xp % 300, ' XP lên cấp · <b style="color:var(--org)">🪙 ').concat(store.get("bhcoin"), ' xu</b></small></div><div class="fire">🔥 ').concat(st, '<small>ngày liên tiếp</small></div></div>\n  <div class="say">').concat(MASCOT, '<div class="bub"><span>').concat(nDue ? "Hello! Hôm nay mình ôn ".concat(nDue, " từ con hay quên trước nhé!") : place ? "Hello! Sẵn sàng phiêu lưu tiếp chưa nào?" : "Hello! Mình là Mo. Làm bài kiểm tra nhỏ để Mo biết trình độ của con nhé!", '</span><button class="spk" id="hi">🔊</button></div></div>\n  <div class="card2"><b>🎯 Nhiệm vụ hôm nay</b>').concat(QUESTS.map(([k, n, l]) => '<div class="qrow"><span>'.concat(l, "</span><b>").concat(Math.min(q[k] || 0, n), "/").concat(n, " ").concat((q[k] || 0) >= n ? "✅" : "", "</b></div>")).join(""), "\n   ").concat(questDone(q) && !q.claimed ? '<button class="big gr" id="qc" style="width:100%;margin-top:8px">🎁 Mở rương nhiệm vụ</button>' : q.claimed ? '<p class="note" style="margin:6px 0 0">Đã nhận rương hôm nay. Mai quay lại nhé!</p>' : "", '</div>\n  <div class="row" style="margin-top:12px">').concat(nDue ? '<button class="big or" id="rv">🔁 Ôn từ khó ('.concat(nDue, ")</button>") : "").concat(place ? "" : '<button class="big" id="pt">📝 Kiểm tra đầu vào</button>', '</div>\n  <div class="card2"><b>🎪 Khu vui chơi</b> <small class="note">dùng từ con đã học</small><div class="zbtns"><button class="zbtn" data-z="speak"><span>🗣️</span>Khu luyện nói<small>8 trò nói</small></button><button class="zbtn" data-z="listen"><span>👂</span>Khu luyện nghe<small>9 trò nghe</small></button></div><div class="pg">').concat(PLAYS.map(([g, e, n]) => '<button data-g="'.concat(g, '"><span>').concat(e, "</span>").concat(n, "</button>")).join(""), "</div></div>\n  ").concat(order.map((lv) => known(lv) ? '<details class="card2"><summary>'.concat(LV[lv][0], " ").concat(LV[lv][1], ' · <b style="color:var(--ok)">Con đã biết ✓</b> (chạm để ôn)</summary>').concat(path(lv), "</details>") : '<h2 class="lvl">'.concat(LV[lv][0], " ").concat(LV[lv][1], "</h2>").concat(path(lv))).join(""), '\n  <details class="card2" id="shopd"><summary>🛍️ Cửa hàng của Mo · 🪙 ').concat(store.get("bhcoin"), " xu</summary>").concat(shopHTML2(), '</details>\n  <details class="card2"><summary>🏆 Bộ sưu tập: ').concat(badges ? badges.split("🏅").length - 1 : 0, " huy hiệu · ").concat(stk.length, ' sticker</summary><div class="coll">').concat(badges || '<span class="note">Hạ trùm cuối bài để nhận huy hiệu</span>', '</div><div class="coll">').concat(stk.join(" ") || "", '</div></details>\n  <details class="card2"><summary>⚙️ Âm thanh & micro</summary><div class="row" style="margin-top:10px"><button class="big" id="test">🔊 Thử loa</button><button class="big lt" id="vc"></button><button class="big lt" id="rs"></button></div><div class="row"><button class="big or" id="mt">🎤 Kiểm tra micro</button></div><div class="note" id="mtr"></div>').concat(place ? '<div class="row"><button class="big lt" id="pt">📝 Làm lại kiểm tra đầu vào</button></div>' : "", '</details>\n  <p class="note">Học mỗi ngày để giữ chuỗi 🔥. Hạ trùm cuối bài để nhận rương kho báu và huy hiệu.</p>');
+    app.innerHTML = '<div class="hud"><button class="avt big" id="avh" aria-label="Avatar">'.concat(avatarSVG2(70), '</button><div class="hx"><b>Cấp ').concat(L, " · ").concat(RANKS[Math.min(L - 1, RANKS.length - 1)], '</b><div class="track"><div class="fill" style="width:').concat(xp % 300 / 3, '%;background:var(--org)"></div></div><small>').concat(xp, " XP · còn ").concat(300 - xp % 300, ' XP lên cấp · <b style="color:var(--org)">🪙 ').concat(store.get("bhcoin"), ' xu</b></small></div><div class="fire">🔥 ').concat(st, '<small>ngày liên tiếp</small></div></div>\n  <div class="say">').concat(MASCOT, '<div class="bub"><span>').concat(nDue ? "Hello! Hôm nay mình ôn ".concat(nDue, " từ con hay quên trước nhé!") : place ? "Hello! Sẵn sàng phiêu lưu tiếp chưa nào?" : "Hello! Mình là Mo. Làm bài kiểm tra nhỏ để Mo biết trình độ của con nhé!", '</span><button class="spk" id="hi">🔊</button></div></div>\n  <div class="card2"><b>🎯 Nhiệm vụ hôm nay</b>').concat(QUESTS.map(([k, n, l]) => '<div class="qrow"><span>'.concat(l, "</span><b>").concat(Math.min(q[k] || 0, n), "/").concat(n, " ").concat((q[k] || 0) >= n ? "✅" : "", "</b></div>")).join(""), "\n   ").concat(questDone(q) && !q.claimed ? '<button class="big gr" id="qc" style="width:100%;margin-top:8px">🎁 Mở rương nhiệm vụ</button>' : q.claimed ? '<p class="note" style="margin:6px 0 0">Đã nhận rương hôm nay. Mai quay lại nhé!</p>' : "", '</div>\n  <div class="row" style="margin-top:12px">').concat(nDue ? '<button class="big or" id="rv">🔁 Ôn từ khó ('.concat(nDue, ")</button>") : "").concat(place ? "" : '<button class="big" id="pt">📝 Kiểm tra đầu vào</button>', "</div>\n  ").concat((() => {
+      const pt = getPet2();
+      return '<div class="duo2"><button class="hc" id="hpet"><span class="big2">'.concat(pt ? petEmoji(pt) : "🥚", "</span><b>Thú cưng</b><small>").concat(pt ? pt.full < 40 ? "Đang đói! 🍖" : pt.hap < 40 ? "Muốn chơi! ⚽" : "Đang vui 💖" : "Nhận trứng thôi!", " · 🍎 ").concat(store.get("bhfood"), '</small></button><button class="hc" id="hwh"><span class="big2').concat(canSpin() ? " spinme" : "", '">🎡</span><b>Vòng quay</b><small>').concat(canSpin() ? "Có lượt quay!" : "Mai quay tiếp", "</small></button></div>");
+    })(), '\n  <div class="card2"><b>🎪 Khu vui chơi</b> <small class="note">dùng từ con đã học</small><div class="zbtns"><button class="zbtn" data-z="speak"><span>🗣️</span>Khu luyện nói<small>8 trò nói</small></button><button class="zbtn" data-z="listen"><span>👂</span>Khu luyện nghe<small>10 trò nghe</small></button></div><div class="pg">').concat(PLAYS.map(([g, e, n]) => '<button data-g="'.concat(g, '"><span>').concat(e, "</span>").concat(n, "</button>")).join(""), "</div></div>\n  ").concat(order.map((lv) => known(lv) ? '<details class="card2"><summary>'.concat(LV[lv][0], " ").concat(LV[lv][1], ' · <b style="color:var(--ok)">Con đã biết ✓</b> (chạm để ôn)</summary>').concat(path(lv), "</details>") : '<h2 class="lvl">'.concat(LV[lv][0], " ").concat(LV[lv][1], "</h2>").concat(path(lv))).join(""), '\n  <details class="card2" id="shopd"><summary>🛍️ Cửa hàng của Mo · 🪙 ').concat(store.get("bhcoin"), " xu</summary>").concat(shopHTML2(), '</details>\n  <details class="card2"><summary>🏆 Bộ sưu tập: ').concat(badges ? badges.split("🏅").length - 1 : 0, " huy hiệu · ").concat(stk.length, ' sticker</summary><div class="coll">').concat(badges || '<span class="note">Hạ trùm cuối bài để nhận huy hiệu</span>', '</div><div class="coll">').concat(stk.join(" ") || "", '</div></details>\n  <details class="card2"><summary>⚙️ Âm thanh & micro</summary><div class="row" style="margin-top:10px"><button class="big" id="test">🔊 Thử loa</button><button class="big lt" id="vc"></button><button class="big lt" id="rs"></button></div><div class="row"><button class="big or" id="mt">🎤 Kiểm tra micro</button></div><div class="note" id="mtr"></div>').concat(place ? '<div class="row"><button class="big lt" id="pt">📝 Làm lại kiểm tra đầu vào</button></div>' : "", '</details>\n  <p class="note">Học mỗi ngày để giữ chuỗi 🔥. Hạ trùm cuối bài để nhận rương kho báu và huy hiệu.</p>');
     app.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => {
       if (b.dataset.lock) {
         shake2(b);
@@ -290,12 +305,16 @@ try{
       qq.claimed = 1;
       setJ("bhq", qq);
       addXP2(50);
+      store.set("bhspinx", store.get("bhspinx") + 1);
+      store.set("bhfood", store.get("bhfood") + 5);
       confetti2();
       sfx2("win");
-      toast2("Rương nhiệm vụ: +50 XP!");
+      toast2("Rương nhiệm vụ: +50 XP, +5 🍎 và thêm 1 lượt vòng quay!");
       setTimeout(home2, 1300);
     };
     if ($("rv")) $("rv").onclick = startReview2;
+    $("hpet").onclick = petPage2;
+    $("hwh").onclick = wheelPage2;
     $("avh").onclick = () => {
       const d = $("shopd");
       d.open = true;
@@ -360,7 +379,8 @@ try{
     if (TALES[U.name]) steps.push(["tale"]);
     else steps.push(["story"]);
     steps.push(["buddy"], ["race"], ["situation"], [extra], ["build", W[2]], [U.lv === 0 ? "arrange" : "trap", W[3]], ["sayIt", W[U.words.length > 4 ? 4 : 0]], ["boss"]);
-    if (U.lv === 3) steps = [["learn"], ["speak", W[0]], ["stress", M[0]], ["chant"], ["bingo"], ["dialog"], ["tale"], ["buddy"], ["riddle"], ["whack"], ["rescue", W[5]], ["situation"], ["quiz"], ["sayIt", W[6]], ["boss"]];
+    if (U.lv === 4) steps = [["learn"], ["speak", W[0]], ["stress", M[0]], ["chant"], ["memory"], ["dialog"], ["tale"], ["buddy"], ["riddle"], ["puzzle"], ["rescue", W[5]], ["situation"], ["quiz"], ["boss"]];
+    else if (U.lv === 3) steps = [["learn"], ["speak", W[0]], ["stress", M[0]], ["chant"], ["bingo"], ["dialog"], ["tale"], ["buddy"], ["riddle"], ["whack"], ["rescue", W[5]], ["situation"], ["quiz"], ["sayIt", W[6]], ["boss"]];
     play = null;
     idx = 0;
     stars = 0;
@@ -435,7 +455,7 @@ try{
     if (first) firstOk++;
   }, show2 = function() {
     const [k, w] = steps[idx];
-    ({ learn: learn2, listen: listen2, match: match2, drag: drag2, missing: missing2, arrange: arrange2, search: search2, speak: speak2, speakS: speakS2, spell: spell2, stress: stress2, sentence: sentence2, balloon: balloon2, trap: trap2, tf: tf2, build: build2, speed: speed2, pairs: pairs2, spellListen: spellListen2, story: story2, race: race2, sayIt: sayIt2, interview: interview2, dialog: dialog2, tale: tale2, buddy: buddy2, situation: situation2, boss: boss2, chant: chant2, bingo: bingo2, whack: whack2, rescue: rescue2, riddle: riddle2, quiz: quiz2, board: board2, chain: chain2, shadow: shadow2, minpair: minpair2, twister: twister2, qa: qa2, simon: simon2, numbers: numbers2, dictation: dictation2 })[k](w);
+    ({ learn: learn2, listen: listen2, match: match2, drag: drag2, missing: missing2, arrange: arrange2, search: search2, speak: speak2, speakS: speakS2, spell: spell2, stress: stress2, sentence: sentence2, balloon: balloon2, trap: trap2, tf: tf2, build: build2, speed: speed2, pairs: pairs2, spellListen: spellListen2, story: story2, race: race2, sayIt: sayIt2, interview: interview2, dialog: dialog2, tale: tale2, buddy: buddy2, situation: situation2, boss: boss2, chant: chant2, bingo: bingo2, whack: whack2, rescue: rescue2, riddle: riddle2, quiz: quiz2, board: board2, chain: chain2, shadow: shadow2, minpair: minpair2, twister: twister2, qa: qa2, simon: simon2, numbers: numbers2, dictation: dictation2, puzzle: puzzle2, memory: memory2 })[k](w);
     if (w) app.querySelectorAll(".hero").forEach((h) => {
       h.style.cursor = "pointer";
       h.onclick = () => say2(w.w);
@@ -2685,26 +2705,54 @@ try{
     if (!v) return [];
     if (v[0] === "[") {
       try {
-        return JSON.parse(v).filter((e) => ITEMS.some((x) => x[0] === e));
+        return JSON.parse(v).filter((e) => itemOf(e));
       } catch (e) {
         return [];
       }
     }
-    return ITEMS.some((x) => x[0] === v) ? [v] : [];
+    return itemOf(v) ? [v] : [];
   }, setWearing2 = function(l) {
     try {
       localStorage.setItem("bhwear", JSON.stringify(l));
     } catch (e) {
     }
+  }, putOn2 = function(l, e) {
+    const s = itemOf(e)[3];
+    l = l.filter((x) => (itemOf(x) || [])[3] !== s);
+    l.push(e);
+    return l;
+  }, itemSVG2 = function(k, hc) {
+    const S = 'stroke="'.concat(K, '" stroke-width="1.6" stroke-linejoin="round"');
+    if (k === "hp") return '<path d="M13 31 Q12 7 30 7 Q48 7 47 31" fill="none" stroke="'.concat(K, '" stroke-width="4.6" stroke-linecap="round"/><path d="M13 31 Q12 7 30 7 Q48 7 47 31" fill="none" stroke="#ff9fd0" stroke-width="2.4" stroke-linecap="round"/>\n   <rect x="8" y="23" width="8" height="15" rx="4" fill="#ff9fd0" ').concat(S, '/><rect x="44" y="23" width="8" height="15" rx="4" fill="#ff9fd0" ').concat(S, '/><rect x="10.5" y="26" width="3" height="9" rx="1.5" fill="#fff" opacity=".7"/><rect x="46.5" y="26" width="3" height="9" rx="1.5" fill="#fff" opacity=".7"/>');
+    if (k === "cat") return '<path d="M15 19 L17 3 L28 13 Z" fill="'.concat(hc, '" ').concat(S, '/><path d="M45 19 L43 3 L32 13 Z" fill="').concat(hc, '" ').concat(S, '/><path d="M18 15 L19 7 L25 12.5 Z M42 15 L41 7 L35 12.5 Z" fill="#ffb3d1"/>');
+    if (k === "bun") return '<ellipse cx="22" cy="4" rx="4.5" ry="11" transform="rotate(-12 22 4)" fill="#fff" '.concat(S, '/><ellipse cx="38" cy="4" rx="4.5" ry="11" transform="rotate(12 38 4)" fill="#fff" ').concat(S, '/><ellipse cx="22" cy="5" rx="2" ry="7.5" transform="rotate(-12 22 5)" fill="#ffb3d1"/><ellipse cx="38" cy="5" rx="2" ry="7.5" transform="rotate(12 38 5)" fill="#ffb3d1"/>');
+    if (k === "uni") return '<path d="M26.5 13 L30 -3 L33.5 13 Z" fill="#ffe27a" '.concat(S, '/><path d="M27.5 9 L32.6 7.5 M28.4 4.5 L31.7 3.5" stroke="#e8a400" stroke-width="1.2"/><circle cx="22" cy="13" r="2.4" fill="#ff9fd0" ').concat(S, '/><circle cx="38" cy="13" r="2.4" fill="#b9a6ff" ').concat(S, "/>");
+    if (k === "tia") return '<path d="M17 15.5 L19.5 8 L24 13 L30 4 L36 13 L40.5 8 L43 15.5 Q30 11.5 17 15.5 Z" fill="#e9eef8" '.concat(S, '/><circle cx="30" cy="9.5" r="2.2" fill="#ff5fa2" ').concat(S, '/><circle cx="21" cy="12" r="1.4" fill="#7fd3ff"/><circle cx="39" cy="12" r="1.4" fill="#7fd3ff"/>');
+    if (k === "flw") {
+      const F = [[17, 17, "#ff9fd0"], [23, 12.5, "#ffd54a"], [30, 11, "#b9a6ff"], [37, 12.5, "#ff9fd0"], [43, 17, "#ffd54a"]];
+      return '<path d="M15 19 Q30 6 45 19" fill="none" stroke="#3aa35b" stroke-width="2"/>' + F.map(([x, y, c]) => "<g>".concat([0, 72, 144, 216, 288].map((a) => '<circle cx="'.concat((x + 2.6 * Math.cos(a * Math.PI / 180)).toFixed(1), '" cy="').concat((y + 2.6 * Math.sin(a * Math.PI / 180)).toFixed(1), '" r="2" fill="').concat(c, '" stroke="').concat(K, '" stroke-width=".8"/>')).join(""), '<circle cx="').concat(x, '" cy="').concat(y, '" r="1.4" fill="#fff6c2"/></g>')).join("");
+    }
+    if (k === "rgl") return '<circle cx="24" cy="31" r="5.6" fill="#fff" fill-opacity=".25" stroke="#8a5a2b" stroke-width="1.8"/><circle cx="36" cy="31" r="5.6" fill="#fff" fill-opacity=".25" stroke="#8a5a2b" stroke-width="1.8"/><path d="M29.6 30.5 Q30 29.5 30.4 30.5 M18.4 30 L15 28.5 M41.6 30 L45 28.5" stroke="#8a5a2b" stroke-width="1.8" fill="none"/>';
+    if (k === "hgl") {
+      const H = (x) => '<path d="M'.concat(x, " 35.5 C").concat(x - 7, " 31 ").concat(x - 6, " 25.5 ").concat(x - 2.6, " 26.5 C").concat(x - 1, " 27 ").concat(x, " 28.5 ").concat(x, " 28.5 C").concat(x, " 28.5 ").concat(x + 1, " 27 ").concat(x + 2.6, " 26.5 C").concat(x + 6, " 25.5 ").concat(x + 7, " 31 ").concat(x, ' 35.5 Z" fill="#ff4d8d" fill-opacity=".85" ').concat(S, "/>");
+      return H(24) + H(36) + '<path d="M28 29.5 L32 29.5" stroke="'.concat(K, '" stroke-width="1.6"/>');
+    }
+    if (k === "nck") return '<path d="M23 47.5 Q30 53 37 47.5" fill="none" stroke="#d8c7a0" stroke-width=".8"/>' + [23, 25.3, 27.6, 30, 32.4, 34.7, 37].map((x, i) => '<circle cx="'.concat(x, '" cy="').concat((47.5 + Math.sin(i / 6 * Math.PI) * 4.6).toFixed(1), '" r="1.3" fill="#fff" stroke="#b8a77f" stroke-width=".6"/>')).join("") + '<path d="M30 54.5 l-2 -2 a1.3 1.3 0 0 1 2 -1.5 a1.3 1.3 0 0 1 2 1.5 Z" fill="'.concat(PK, '"/>');
+    if (k === "scf") return '<path d="M20.5 45 Q30 50 39.5 45 L40 49.5 Q30 54 20 49.5 Z" fill="#e8453c" '.concat(S, '/><path d="M35 50 L37 59 L41.5 58 L39 49" fill="#e8453c" ').concat(S, '/><path d="M24 47.5 L24 51 M29 48.8 L29 52.3 M34 47.8 L34 51.3" stroke="#fff" stroke-width="1.3"/>');
+    if (k === "cape") return '<path d="M16 47 Q8 54 5 60 L55 60 Q52 54 44 47 Z" fill="#8f2fd0" '.concat(S, '/><path d="M18 50 Q12 55 10 60 M42 50 Q48 55 50 60" stroke="#b979f0" stroke-width="1.5" fill="none"/>');
+    if (k === "wng") return '<ellipse cx="9" cy="42" rx="11" ry="7.5" transform="rotate(-30 9 42)" fill="#9fdcff" '.concat(S, '/><ellipse cx="51" cy="42" rx="11" ry="7.5" transform="rotate(30 51 42)" fill="#9fdcff" ').concat(S, '/><ellipse cx="10" cy="54" rx="7.5" ry="5" transform="rotate(20 10 54)" fill="#ffc2e6" ').concat(S, '/><ellipse cx="50" cy="54" rx="7.5" ry="5" transform="rotate(-20 50 54)" fill="#ffc2e6" ').concat(S, '/><path d="M4 40 Q8 38 12 41 M56 40 Q52 38 48 41" stroke="#fff" stroke-width="1.4" fill="none"/>');
+    return "";
   }, avatarSVG2 = function(sz) {
-    const a = lsJ("bhav", { hs: 0, hc: 0, dc: 0 }), hc = AV_HC[a.hc] || AV_HC[0], dc = AV_DC[a.dc] || AV_DC[0], K = "#13254d", P = "#ff5fa2";
+    const a = lsJ("bhav", { hs: 0, hc: 0, dc: 0 }), hc = AV_HC[a.hc] || AV_HC[0], dc = AV_DC[a.dc] || AV_DC[0], P = PK;
+    const wl = wearing2().map(itemOf).filter((x) => x && x[4]), lay = (sl) => wl.filter((x) => x[3] === sl).map((x) => '<g class="it it-'.concat(x[4], '">').concat(itemSVG2(x[4], hc), "</g>")).join("");
+    const hatSvg = wl.find((x) => x[3] === "hat");
     const back = a.hs === 1 ? '<circle cx="17" cy="13" r="7.5" fill="'.concat(hc, '" stroke="').concat(K, '" stroke-width="2"/><circle cx="43" cy="13" r="7.5" fill="').concat(hc, '" stroke="').concat(K, '" stroke-width="2"/><path d="M14 10 Q16 8 19 9 M40 9 Q43 8 45 10" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" fill="none" stroke-linecap="round"/>') : a.hs === 2 ? '<path d="M12 28 Q10 50 17 55 L43 55 Q50 50 48 28 Z" fill="'.concat(hc, '" stroke="').concat(K, '" stroke-width="2" stroke-linejoin="round"/>') : '<path d="M13 26 Q3 33 7 47 Q11 42 15 37 Z M47 26 Q57 33 53 47 Q49 42 45 37 Z" fill="'.concat(hc, '" stroke="').concat(K, '" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 26 l-4.5 -3.5 0 7 Z M11.5 26 l4.5 -3.5 0 7 Z M48.5 26 l-4.5 -3.5 0 7 Z M48.5 26 l4.5 -3.5 0 7 Z" fill="').concat(P, '" stroke="').concat(K, '" stroke-width="1.2" stroke-linejoin="round"/><circle cx="11.5" cy="26" r="1.6" fill="').concat(P, '" stroke="').concat(K, '" stroke-width="1"/><circle cx="48.5" cy="26" r="1.6" fill="').concat(P, '" stroke="').concat(K, '" stroke-width="1"/>');
-    return '<svg data-av="1" viewBox="0 0 60 60" width="'.concat(sz, '" height="').concat(sz, '" aria-label="Avatar của bé">').concat(a.hs === 1 ? back : '<g class="tails">'.concat(back, "</g>"), '\n   <rect x="26.5" y="43" width="7" height="5" fill="#ffd2bb"/>\n   <path d="M13 60 Q13 47 30 47 Q47 47 47 60 Z" fill="').concat(dc, '" stroke="').concat(K, '" stroke-width="2" stroke-linejoin="round"/>\n   <circle cx="16.5" cy="52" r="4.2" fill="').concat(dc, '" stroke="').concat(K, '" stroke-width="1.8"/><circle cx="43.5" cy="52" r="4.2" fill="').concat(dc, '" stroke="').concat(K, '" stroke-width="1.8"/>\n   <path d="M22.5 47.5 Q26 52.5 30 48.5 Q34 52.5 37.5 47.5" fill="#fff" stroke="').concat(K, '" stroke-width="1.5" stroke-linejoin="round"/>\n   <path d="M30 50 l-3.2 -2 0 4 Z M30 50 l3.2 -2 0 4 Z" fill="').concat(P, '" stroke="').concat(K, '" stroke-width="1"/><circle cx="30" cy="50" r="1.1" fill="').concat(P, '"/>\n   <circle cx="30" cy="29.5" r="16" fill="#ffe2cf" stroke="').concat(K, '" stroke-width="2"/>\n   <path d="M14 29 Q13.5 11.5 30 11.5 Q46.5 11.5 46 29 Q41 20.5 34 22 Q31 16.5 27 22 Q20 19.5 14 29 Z" fill="').concat(hc, '" stroke="').concat(K, '" stroke-width="2" stroke-linejoin="round"/>\n   <path d="M19.5 19 Q23 14.5 28.5 14" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>\n   <g class="eyes"><ellipse cx="24" cy="31" rx="3.2" ry="3.9" fill="').concat(K, '"/><ellipse cx="36" cy="31" rx="3.2" ry="3.9" fill="').concat(K, '"/>\n   <circle cx="25.2" cy="29.6" r="1.3" fill="#fff"/><circle cx="37.2" cy="29.6" r="1.3" fill="#fff"/><circle cx="23.1" cy="32.6" r=".6" fill="#fff"/><circle cx="35.1" cy="32.6" r=".6" fill="#fff"/>\n   <path d="M20.6 28.6 l-1.6 -1.1 M39.4 28.6 l1.6 -1.1" stroke="').concat(K, '" stroke-width="1.3" stroke-linecap="round"/></g>\n   <ellipse cx="19.5" cy="36" rx="3" ry="2" fill="#ff9fb2" opacity=".8"/><ellipse cx="40.5" cy="36" rx="3" ry="2" fill="#ff9fb2" opacity=".8"/>\n   <path d="M27 36.8 Q30 40.8 33 36.8 Z" fill="#e8546f" stroke="').concat(K, '" stroke-width="1.5" stroke-linejoin="round"/></svg>');
+    return '<svg data-av="1" viewBox="0 0 60 60" width="'.concat(sz, '" height="').concat(sz, '" aria-label="Avatar của bé" style="overflow:visible">').concat(lay("back")).concat(a.hs === 1 && !(hatSvg && /cat|bun|hp/.test(hatSvg[4])) ? back : a.hs === 1 ? "" : '<g class="tails">'.concat(back, "</g>"), '\n   <rect x="26.5" y="43" width="7" height="5" fill="#ffd2bb"/>\n   <path d="M13 60 Q13 47 30 47 Q47 47 47 60 Z" fill="').concat(dc, '" stroke="').concat(K, '" stroke-width="2" stroke-linejoin="round"/>\n   <circle cx="16.5" cy="52" r="4.2" fill="').concat(dc, '" stroke="').concat(K, '" stroke-width="1.8"/><circle cx="43.5" cy="52" r="4.2" fill="').concat(dc, '" stroke="').concat(K, '" stroke-width="1.8"/>\n   <path d="M22.5 47.5 Q26 52.5 30 48.5 Q34 52.5 37.5 47.5" fill="#fff" stroke="').concat(K, '" stroke-width="1.5" stroke-linejoin="round"/>\n   <path d="M30 50 l-3.2 -2 0 4 Z M30 50 l3.2 -2 0 4 Z" fill="').concat(P, '" stroke="').concat(K, '" stroke-width="1"/><circle cx="30" cy="50" r="1.1" fill="').concat(P, '"/>').concat(lay("neck"), '\n   <circle cx="30" cy="29.5" r="16" fill="#ffe2cf" stroke="').concat(K, '" stroke-width="2"/>\n   <path d="M14 29 Q13.5 11.5 30 11.5 Q46.5 11.5 46 29 Q41 20.5 34 22 Q31 16.5 27 22 Q20 19.5 14 29 Z" fill="').concat(hc, '" stroke="').concat(K, '" stroke-width="2" stroke-linejoin="round"/>\n   <path d="M19.5 19 Q23 14.5 28.5 14" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>\n   <g class="eyes"><ellipse cx="24" cy="31" rx="3.2" ry="3.9" fill="').concat(K, '"/><ellipse cx="36" cy="31" rx="3.2" ry="3.9" fill="').concat(K, '"/>\n   <circle cx="25.2" cy="29.6" r="1.3" fill="#fff"/><circle cx="37.2" cy="29.6" r="1.3" fill="#fff"/><circle cx="23.1" cy="32.6" r=".6" fill="#fff"/><circle cx="35.1" cy="32.6" r=".6" fill="#fff"/>\n   <path d="M20.6 28.6 l-1.6 -1.1 M39.4 28.6 l1.6 -1.1" stroke="').concat(K, '" stroke-width="1.3" stroke-linecap="round"/></g>\n   <ellipse cx="19.5" cy="36" rx="3" ry="2" fill="#ff9fb2" opacity=".8"/><ellipse cx="40.5" cy="36" rx="3" ry="2" fill="#ff9fb2" opacity=".8"/>\n   <path d="M27 36.8 Q30 40.8 33 36.8 Z" fill="#e8546f" stroke="').concat(K, '" stroke-width="1.5" stroke-linejoin="round"/>').concat(lay("eye")).concat(lay("hat"), "</svg>");
   }, dress2 = function() {
-    const wl = wearing2().map((e) => ITEMS.find((x) => x[0] === e)).filter(Boolean);
-    document.querySelectorAll('#app svg[viewBox="0 0 60 60"]').forEach((s) => {
+    const wl = wearing2().map(itemOf).filter((x) => x && !x[4]);
+    document.querySelectorAll('#app svg[data-av], #app svg[viewBox="0 0 60 60"]').forEach((s) => {
       const p = s.parentNode;
-      if (p.classList.contains("mw")) return;
+      if (!p || p.classList.contains("mw")) return;
       const av = s.hasAttribute("data-av"), m = document.createElement("span");
       m.className = "mw" + (av ? " av" : "");
       m.style.fontSize = (+s.getAttribute("width") || 58) + "px";
@@ -2719,10 +2767,11 @@ try{
     });
   }, shopHTML2 = function() {
     const own = lsJ("bhown", []), wl = wearing2(), coin = store.get("bhcoin"), a = lsJ("bhav", { hs: 0, hc: 0, dc: 0 });
-    return '<div class="avbox">'.concat(avatarSVG2(120), '<div><b>Avatar của con</b><p class="note" style="margin:4px 0 0;text-align:left">Đeo được nhiều món cùng lúc: kẹp tóc, kính, đũa phép và 1 chiếc mũ. Chạm món đang đeo để tháo ra.</p></div></div>\n   <div class="wd"><b>Kiểu tóc</b><div>').concat(AV_HS.map((n, i) => '<button class="ch'.concat(a.hs === i ? " on" : "", '" data-k="hs" data-v="').concat(i, '">').concat(n, "</button>")).join(""), '</div></div>\n   <div class="wd"><b>Màu tóc</b><div>').concat(AV_HC.map((c, i) => '<button class="dot'.concat(a.hc === i ? " on" : "", '" data-k="hc" data-v="').concat(i, '" style="background:').concat(c, '" aria-label="Màu tóc ').concat(i + 1, '"></button>')).join(""), '</div></div>\n   <div class="wd"><b>Màu váy</b><div>').concat(AV_DC.map((c, i) => '<button class="dot'.concat(a.dc === i ? " on" : "", '" data-k="dc" data-v="').concat(i, '" style="background:').concat(c, '" aria-label="Màu váy ').concat(i + 1, '"></button>')).join(""), '</div></div>\n   <div class="shop">').concat(ITEMS.map(([e, n, p, sl]) => {
+    const groups = [...new Set(ITEMS.map((x) => x[5]))];
+    return '<div class="avbox">'.concat(avatarSVG2(130), '<div><b>Avatar của con</b><p class="note" style="margin:4px 0 0;text-align:left">Mỗi chỗ đeo được 1 món (đầu, kính, cổ, lưng, tay) và 4 kẹp tóc. Chạm món đang đeo để tháo ra.</p></div></div>\n   <div class="wd"><b>Kiểu tóc</b><div>').concat(AV_HS.map((n, i) => '<button class="ch'.concat(a.hs === i ? " on" : "", '" data-k="hs" data-v="').concat(i, '">').concat(n, "</button>")).join(""), '</div></div>\n   <div class="wd"><b>Màu tóc</b><div>').concat(AV_HC.map((c, i) => '<button class="dot'.concat(a.hc === i ? " on" : "", '" data-k="hc" data-v="').concat(i, '" style="background:').concat(c, '" aria-label="Màu tóc ').concat(i + 1, '"></button>')).join(""), '</div></div>\n   <div class="wd"><b>Màu váy</b><div>').concat(AV_DC.map((c, i) => '<button class="dot'.concat(a.dc === i ? " on" : "", '" data-k="dc" data-v="').concat(i, '" style="background:').concat(c, '" aria-label="Màu váy ').concat(i + 1, '"></button>')).join(""), "</div></div>\n   ").concat(groups.map((g) => '<div class="wd"><b>'.concat(g, '</b></div><div class="shop">').concat(ITEMS.filter((x) => x[5] === g).map(([e, n, p]) => {
       const has = own.includes(e), on = wl.includes(e);
       return '<button class="si'.concat(on ? " on" : "", '" data-e="').concat(e, '"><span>').concat(e, "</span><small>").concat(n, "</small><b>").concat(on ? "✓ Đang đeo" : has ? "Đeo" : "🪙 ".concat(p), "</b></button>");
-    }).join(""), "</div>\n   ").concat(own.length ? '<div class="row" style="margin-top:10px"><button class="big lt" id="wall">✨ Đeo tất cả</button><button class="big lt" id="wnone">Tháo hết</button></div>' : "", '\n   <p class="note" style="margin:6px 0 0">Con có 🪙 ').concat(coin, " xu. Học bài, chơi trò chơi để nhận thêm xu.</p>");
+    }).join(""), "</div>")).join(""), "\n   ").concat(own.length ? '<div class="row" style="margin-top:10px"><button class="big lt" id="wall">✨ Đeo tất cả</button><button class="big lt" id="wnone">Tháo hết</button></div>' : "", '\n   <p class="note" style="margin:6px 0 0">Con có 🪙 ').concat(coin, " xu. Học bài, chơi trò chơi để nhận thêm xu.</p>");
   }, reopenShop2 = function() {
     home2();
     setTimeout(() => {
@@ -2732,11 +2781,6 @@ try{
         d.scrollIntoView({ block: "start" });
       }
     }, 50);
-  }, putOn2 = function(l, e) {
-    const it = ITEMS.find((x) => x[0] === e);
-    if (it[3] === "hat") l = l.filter((x) => (ITEMS.find((y) => y[0] === x) || [])[3] !== "hat");
-    if (!l.includes(e)) l.push(e);
-    return l;
   }, bindShop2 = function() {
     app.querySelectorAll(".wd button").forEach((b) => b.onclick = () => {
       const a = lsJ("bhav", { hs: 0, hc: 0, dc: 0 });
@@ -2746,7 +2790,7 @@ try{
       reopenShop2();
     });
     app.querySelectorAll(".si").forEach((b) => b.onclick = () => {
-      const e = b.dataset.e, it = ITEMS.find((x) => x[0] === e), own = lsJ("bhown", []);
+      const e = b.dataset.e, it = itemOf(e), own = lsJ("bhown", []);
       let wl = wearing2();
       if (!own.includes(e)) {
         const c = store.get("bhcoin");
@@ -2773,11 +2817,9 @@ try{
     if ($("wall")) $("wall").onclick = () => {
       let wl = wearing2();
       const own = lsJ("bhown", []);
-      ITEMS.filter((x) => own.includes(x[0]) && x[3] !== "hat").forEach((x) => wl = putOn2(wl, x[0]));
-      if (!wl.some((x) => (ITEMS.find((y) => y[0] === x) || [])[3] === "hat")) {
-        const hats = ITEMS.filter((x) => own.includes(x[0]) && x[3] === "hat");
-        if (hats.length) wl = putOn2(wl, hats[hats.length - 1][0]);
-      }
+      ITEMS.filter((x) => own.includes(x[0])).forEach((x) => {
+        if (!wl.some((y) => (itemOf(y) || [])[3] === x[3])) wl = putOn2(wl, x[0]);
+      });
       setWearing2(wl);
       sfx2("win");
       reopenShop2();
@@ -3187,7 +3229,297 @@ try{
       };
     };
     show3();
+  }, getPet2 = function() {
+    const p = lsJ("bhpet", null);
+    if (!p) return null;
+    const t = todayS();
+    if (p.last && p.last !== t) {
+      const days = Math.max(1, Math.round((Date.parse(t.replace(/-(\d)\b/g, "-0$1")) - Date.parse(p.last.replace(/-(\d)\b/g, "-0$1"))) / 864e5)) || 1;
+      p.full = Math.max(0, p.full - 15 * days);
+      p.hap = Math.max(0, p.hap - 10 * days);
+    }
+    p.last = t;
+    setJ("bhpet", p);
+    return p;
+  }, petGain2 = function(p, xp, full, hap) {
+    const s0 = pStage(p);
+    p.xp += xp;
+    p.full = Math.min(100, p.full + (full || 0));
+    p.hap = Math.min(100, p.hap + (hap || 0));
+    setJ("bhpet", p);
+    if (pStage(p) > s0) {
+      confetti2();
+      sfx2("win");
+      toast2("Wow! Thú cưng đã lớn: ".concat(PSTAGE[pStage(p)], " ").concat(petEmoji(p)));
+    }
+    return p;
+  }, petPage2 = function() {
+    if (cleanup) {
+      cleanup();
+      cleanup = null;
+    }
+    lastZone = null;
+    play = null;
+    let p = getPet2();
+    if (!p) {
+      app.innerHTML = '<div class="top"><button class="x" id="quit">←</button><div class="bar"><b style="font-size:22px">🐾 Chọn thú cưng</b></div></div>\n    <div class="say">'.concat(MASCOT, '<div class="bub"><span>Chọn một quả trứng. Con học càng chăm, thú cưng càng lớn nhanh!</span></div></div>\n    <div class="zl">').concat(PETS.map((x, i) => '<button class="zi" data-p="'.concat(i, '"><span class="ze">🥚</span><span class="zn"><b>').concat(x[0], "</b><small>Lớn lên thành ").concat(x[1].slice(1).join(" → "), "</small></span></button>")).join(""), "</div>");
+      $("quit").onclick = home2;
+      app.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => {
+        setJ("bhpet", { t: +b.dataset.p, xp: 0, full: 70, hap: 70, last: todayS() });
+        store.set("bhfood", Math.max(3, store.get("bhfood")));
+        confetti2();
+        petPage2();
+      });
+      return;
+    }
+    const st = pStage(p), next = PTH[st + 1], food = store.get("bhfood");
+    const talkLine = p.full < 40 ? ["I'm hungry! Can I have some food?", "Mình đói rồi! Cho mình ăn nhé."] : p.hap < 40 ? ["I'm bored. Let's play!", "Mình buồn chán, chơi với mình đi!"] : ["I love you! You are my best friend!", "Mình thương con lắm!"];
+    app.innerHTML = '<div class="top"><button class="x" id="quit">←</button><div class="bar"><b style="font-size:22px">🐾 '.concat(PETS[p.t][0], '</b><small style="display:block">').concat(PSTAGE[st]).concat(next ? " · còn ".concat(next - p.xp, " điểm nữa để lớn") : " · đã lớn tối đa!", '</small></div><span class="avt">').concat(avatarSVG2(48), '</span></div>\n   <div class="petbox"><div class="pet" id="pe">').concat(petEmoji(p), '</div><div class="pbub" id="pb">').concat(esc(talkLine[0]), "<small>").concat(esc(talkLine[1]), '</small></div></div>\n   <div class="card2"><div class="qrow"><span>🍖 No bụng</span><div class="track pbar"><div class="fill" style="width:').concat(p.full, '%;background:#ff9f43"></div></div></div>\n    <div class="qrow"><span>😊 Vui vẻ</span><div class="track pbar"><div class="fill" style="width:').concat(p.hap, '%;background:#ff5fa2"></div></div></div>\n    <div class="qrow"><span>⭐ Lớn lên</span><div class="track pbar"><div class="fill" style="width:').concat(next ? Math.min(100, (p.xp - PTH[st]) / (next - PTH[st]) * 100) : 100, '%;background:var(--ok)"></div></div></div></div>\n   <div class="row" style="margin-top:12px"><button class="big or" id="pf">🍎 Cho ăn (').concat(food, ')</button><button class="big" id="pp">⚽ Chơi cùng</button><button class="big gr" id="pt">🛁 Tắm</button></div>\n   <div class="stage" id="pa" style="min-height:0"><p class="note">Học bài và chơi trò chơi để nhận thêm 🍎 thức ăn.</p></div><div class="msg" id="msg"></div>');
+    say2(talkLine[0]);
+    $("quit").onclick = home2;
+    $("pb").onclick = () => say2(talkLine[0]);
+    const A = $("pa"), hop = () => {
+      const e = $("pe");
+      e.classList.remove("hop");
+      void e.offsetWidth;
+      e.classList.add("hop");
+    }, hearts = (s) => {
+      for (let i = 0; i < 5; i++) {
+        const h = document.createElement("span");
+        h.className = "phrt";
+        h.textContent = s || "💖";
+        h.style.left = 30 + Math.random() * 40 + "%";
+        h.style.animationDelay = i * 0.12 + "s";
+        $("pe").parentNode.appendChild(h);
+        setTimeout(() => h.remove(), 1600);
+      }
+    };
+    $("pe").onclick = () => {
+      hop();
+      say2(pick(["Hi!", "I love you!", "Yay!"], 1)[0]);
+    };
+    $("pf").onclick = () => {
+      if (store.get("bhfood") < 1) {
+        toast2("Hết thức ăn rồi! Học một bài hoặc chơi một trò để nhận thêm 🍎");
+        return;
+      }
+      const want = pick(FOODS, 1)[0], o = shuf([want, ...pick(FOODS.filter((x) => x !== want), 2)]), line = "I want the ".concat(want[0], ", please!");
+      A.innerHTML = '<div class="sent">🗣 Thú cưng nói gì? Nghe rồi chọn đúng món!</div><div class="grid">'.concat(o.map((x, i) => '<button class="pic" data-i="'.concat(i, '">').concat(x[1], "</button>")).join(""), '</div><div class="row" style="margin-top:10px"><button class="big lt" id="fr">🔊 Nghe lại</button></div>');
+      say2(line);
+      $("fr").onclick = () => say2(line, true);
+      A.querySelectorAll(".pic").forEach((b) => b.onclick = () => {
+        const x = o[b.dataset.i];
+        if (x === want) {
+          store.set("bhfood", store.get("bhfood") - 1);
+          sfx2("ok");
+          $("pe").textContent = x[1];
+          setTimeout(() => {
+            p = petGain2(getPet2(), 10, 25, 5);
+            hearts("😋");
+            say2("Yummy! Thank you!");
+            setTimeout(petPage2, 1400);
+          }, 700);
+        } else {
+          shake2(b);
+          sfx2("bad");
+          say2("No, that's ".concat(x[0], ". I want ").concat(want[0], "!"));
+        }
+      });
+    };
+    $("pp").onclick = () => {
+      const w = pick(learnedWords(), 1)[0];
+      A.innerHTML = '<div class="sent">⚽ Nói tên hình này để ném bóng cho thú cưng!</div><div class="hero">'.concat(w.e, '</div><div class="row"><button class="big lt" id="fr">💡 Nghe mẫu</button><button class="big or" id="mic">🎤 Nói</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>');
+      $("fr").onclick = () => say2(w.w, true);
+      $("mic").onclick = () => talk2($("mic"), false, (al) => scoreWord2(w.w, al).score, (sc) => {
+        record2(w.w, sc);
+        if (sc >= 70) {
+          sfx2("ok");
+          const b = document.createElement("span");
+          b.className = "pball";
+          b.textContent = "⚽";
+          $("pe").parentNode.appendChild(b);
+          setTimeout(() => b.remove(), 1200);
+          setTimeout(() => {
+            hop();
+            p = petGain2(getPet2(), 10, 0, 20);
+            hearts("💖");
+            say2("Yay! That was fun!");
+            setTimeout(petPage2, 1400);
+          }, 800);
+        } else {
+          oops2("Nghe mẫu rồi nói lại nhé");
+          say2(w.w, true);
+        }
+      });
+    };
+    $("pt").onclick = () => {
+      const w = pick(learnedWords(), 1)[0], opts = shuf([w.w.toLowerCase(), ...misspell2(w.w)]);
+      A.innerHTML = '<div class="sent">🛁 Chọn cách viết đúng để tắm cho thú cưng</div><div class="hero" style="font-size:60px">'.concat(w.e, '</div><div class="opts one">').concat(opts.map((o) => '<button class="opt">'.concat(esc(o), "</button>")).join(""), "</div>");
+      say2(w.w);
+      A.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
+        if (b.textContent === w.w.toLowerCase()) {
+          b.classList.add("ok");
+          sfx2("ok");
+          hearts("💧");
+          setTimeout(() => {
+            p = petGain2(getPet2(), 5, 0, 10);
+            hearts("✨");
+            say2("So clean! Thank you!");
+            setTimeout(petPage2, 1300);
+          }, 600);
+        } else {
+          b.classList.add("bad");
+          shake2(b);
+          sfx2("bad");
+        }
+      });
+    };
+  }, wheelPage2 = function() {
+    if (cleanup) {
+      cleanup();
+      cleanup = null;
+    }
+    let spinning = false;
+    const C = ["#ffc933", "#ff9fd0", "#7fd3ff", "#b9a6ff", "#8be3a8", "#ffb07a", "#ff8fa3", "#ffe27a"];
+    const slice = (i) => {
+      const a0 = (i * 45 - 90 - 22.5) * Math.PI / 180, a1 = ((i + 1) * 45 - 90 - 22.5) * Math.PI / 180, r = 100;
+      return "M0 0 L".concat((r * Math.cos(a0)).toFixed(2), " ").concat((r * Math.sin(a0)).toFixed(2), " A").concat(r, " ").concat(r, " 0 0 1 ").concat((r * Math.cos(a1)).toFixed(2), " ").concat((r * Math.sin(a1)).toFixed(2), " Z");
+    };
+    app.innerHTML = '<div class="top"><button class="x" id="quit">←</button><div class="bar"><b style="font-size:22px">🎡 Vòng quay may mắn</b><small style="display:block">Mỗi ngày 1 lượt · Hoàn thành nhiệm vụ ngày được thêm 1 lượt</small></div><span class="avt">'.concat(avatarSVG2(48), '</span></div>\n   <div class="wheelbox"><div class="wpin">▼</div><svg id="wh" viewBox="-104 -104 208 208" class="wheel">').concat(WHEEL.map((w, i) => {
+      const a = (i * 45 - 90) * Math.PI / 180;
+      return '<path d="'.concat(slice(i), '" fill="').concat(C[i], '" stroke="#13254d" stroke-width="2"/><text x="').concat((70 * Math.cos(a)).toFixed(1), '" y="').concat((70 * Math.sin(a)).toFixed(1), '" font-size="22" text-anchor="middle" dominant-baseline="middle">').concat(w[0], '</text><text x="').concat((46 * Math.cos(a)).toFixed(1), '" y="').concat((46 * Math.sin(a)).toFixed(1), '" font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="middle" fill="#13254d">').concat(w[1], "</text>");
+    }).join(""), '<circle r="14" fill="#13254d"/><circle r="8" fill="#ffc933"/></svg></div>\n   <button class="next" id="sp" ').concat(canSpin() ? "" : "disabled", ">").concat(canSpin() ? "🎡 QUAY NGAY!" : "Hôm nay con quay rồi, mai quay tiếp nhé!", '</button><div class="msg" id="msg"></div>');
+    $("quit").onclick = home2;
+    $("sp").onclick = () => {
+      if (spinning || !canSpin()) return;
+      spinning = true;
+      if (lsGet("bhspin") !== todayS()) {
+        try {
+          localStorage.setItem("bhspin", todayS());
+        } catch (e) {
+        }
+      } else store.set("bhspinx", store.get("bhspinx") - 1);
+      const tot = WHEEL.reduce((a, w2) => a + w2[3], 0);
+      let r = Math.random() * tot, i = 0;
+      while (r >= WHEEL[i][3]) {
+        r -= WHEEL[i][3];
+        i++;
+      }
+      const deg = 360 * 6 - i * 45 + (Math.random() * 20 - 10);
+      const w = $("wh");
+      w.style.transition = "transform 4s cubic-bezier(.17,.67,.21,1)";
+      w.style.transform = "rotate(".concat(deg, "deg)");
+      sfx2("ok");
+      setTimeout(() => {
+        WHEEL[i][4]();
+        sfx2("win");
+        confetti2();
+        $("msg").className = "msg";
+        $("msg").textContent = "🎉 Con nhận được: ".concat(WHEEL[i][0], " ").concat(WHEEL[i][2], "!");
+        say2("Congratulations!");
+        $("sp").textContent = canSpin() ? "🎡 Quay thêm lượt nữa!" : "Mai quay tiếp nhé! 👋";
+        $("sp").disabled = !canSpin();
+        spinning = false;
+        if (canSpin()) $("sp").onclick = wheelPage2;
+      }, 4200);
+    };
+  }, puzzle2 = function() {
+    const hid = pick(U.words, 1)[0];
+    let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8], first = true, qn = 0;
+    const go = shuf(U.words.filter((x) => x !== hid)).slice(0, 2).concat([hid]);
+    frame2("🧩 Lật tranh bí ẩn: trả lời đúng để mở từng mảnh. Đoán được hình là thắng!", '<div class="pz"><div class="pzimg">'.concat(hid.e, '</div><div class="pzc" id="pc">').concat(tiles.map((t) => '<span id="tl'.concat(t, '">?</span>')).join(""), '</div></div>\n   <div class="sent" id="pq"></div><div class="grid" id="po"></div><div class="row" style="margin-top:8px"><button class="big lt" id="pN">🔊 Nghe lại</button></div>\n   <div class="card2"><b>🤔 Đoán hình bí ẩn:</b><div class="opts" id="pg">').concat(shuf(go).map((w) => '<button class="opt" data-w="'.concat(esc(w.w), '">').concat(esc(w.w), "</button>")).join(""), "</div></div>"));
+    const open = () => {
+      if (!tiles.length) return;
+      const k = pick(tiles, 1)[0];
+      tiles = tiles.filter((x) => x !== k);
+      $("tl" + k).classList.add("gone");
+    };
+    const ask = () => {
+      if (!$("po")) return;
+      const w = pick(U.words.filter((x) => x !== hid), 1)[0], o = shuf([w, ...pick(U.words.filter((x) => x !== w), 2)]);
+      qn++;
+      $("pq").textContent = "Câu ".concat(qn, ": nghe và chọn hình đúng");
+      $("po").innerHTML = o.map((x, i) => '<button class="pic" data-i="'.concat(i, '">').concat(x.e, "</button>")).join("");
+      say2(w.w);
+      $("pN").onclick = () => say2(w.w);
+      $("spk").onclick = () => say2(w.w);
+      $("po").querySelectorAll(".pic").forEach((b) => b.onclick = () => {
+        if (o[b.dataset.i] === w) {
+          sfx2("ok");
+          open();
+          setTimeout(ask, 600);
+        } else {
+          first = false;
+          shake2(b);
+          oops2("Chưa đúng, nghe lại nhé");
+        }
+      });
+    };
+    app.querySelectorAll("#pg .opt").forEach((b) => b.onclick = () => {
+      if (!$("next").hidden) return;
+      if (b.dataset.w === hid.w) {
+        b.classList.add("ok");
+        tiles.forEach((t) => $("tl" + t).classList.add("gone"));
+        say2(hid.w);
+        grade2(first && tiles.length >= 3);
+        emote2("🧩");
+        done2(tiles.length >= 3 ? "Siêu đoán! Con đoán đúng khi còn ".concat(tiles.length, " mảnh!") : "Đúng rồi! Đó là “" + hid.w + "”");
+      } else {
+        first = false;
+        b.classList.add("bad");
+        shake2(b);
+        oops2("Chưa đúng, mở thêm mảnh rồi đoán nhé");
+      }
+    });
+    ask();
+  }, memory2 = function() {
+    const ws = pick(U.words, 4), cards = shuf(ws.flatMap((w) => [{ w, t: "s" }, { w, t: "p" }]));
+    let open = [], found = 0, moves = 0, lock = false;
+    frame2("🃏 Lật thẻ âm thanh: ghép thẻ 🔊 (chỉ có tiếng) với thẻ hình đúng", '<div class="mem m4">'.concat(cards.map((c, i) => '<button class="card back" data-i="'.concat(i, '">?</button>')).join(""), '</div><p class="note" id="mm">Số lượt lật: 0</p>'));
+    $("spk").onclick = () => say2("Find the sound and the picture!");
+    app.querySelectorAll(".card").forEach((b) => b.onclick = () => {
+      const c = cards[b.dataset.i];
+      if (lock || !b.classList.contains("back")) return;
+      b.classList.remove("back");
+      b.textContent = c.t === "p" ? c.w.e : "🔊";
+      if (c.t === "s") {
+        b.classList.add("snd");
+        say2(c.w.w);
+      }
+      open.push([b, c]);
+      if (open.length === 2) {
+        moves++;
+        $("mm").textContent = "Số lượt lật: " + moves;
+        const [[b1, c1], [b2, c2]] = open;
+        open = [];
+        if (c1.w === c2.w && c1.t !== c2.t) {
+          [b1, b2].forEach((x) => {
+            x.classList.add("done");
+            x.classList.remove("snd");
+          });
+          const sb = c1.t === "s" ? b1 : b2;
+          sb.innerHTML = '<span class="w">'.concat(c1.w.w, "</span>");
+          sfx2("ok");
+          if (++found === ws.length) {
+            grade2(moves <= 7);
+            done2("Ghép đủ sau ".concat(moves, " lượt! Tai con thính quá!"));
+          }
+        } else {
+          lock = true;
+          setTimeout(() => {
+            [b1, b2].forEach((x) => {
+              x.classList.add("back");
+              x.classList.remove("snd");
+              x.textContent = "?";
+            });
+            lock = false;
+          }, 1e3);
+        }
+      }
+    });
   }, finish2 = function() {
+    store.set("bhfood", store.get("bhfood") + 2);
+    if (lsJ("bhpet", null)) setTimeout(() => toast2("+2 🍎 thức ăn cho thú cưng!"), 900);
     if (play) {
       const g = play, P = PLAYS.find((x) => x[0] === g) || ZONES.speak.list.concat(ZONES.listen.list).find((x) => x[0] === g) || [g, "🎮", g];
       play = null;
@@ -3220,7 +3552,7 @@ try{
     $("home").onclick = home2;
     say2("Great job!");
   };
-  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, hear = hear2, record = record2, showScore = showScore2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, putOn = putOn2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, finish = finish2;
+  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, hear = hear2, record = record2, showScore = showScore2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, finish = finish2;
   const RAW = [
     { lv: 0, name: "Đồ chơi của bé", d: ["ball|⚽|bɔːl|quả bóng|ball|0|I can kick the ball.", "bike|🚲|baɪk|xe đạp|bike|0|I ride my bike to school.", "book|📖|bʊk|quyển sách|book|0|This is my book.", "kite|🪁|kaɪt|con diều|kite|0|I fly a kite in the park."] },
     { lv: 0, name: "Con vật", d: ["cat|🐱|kæt|con mèo|cat|0|The cat is sleeping.", "dog|🐶|dɔːɡ|con chó|dog|0|My dog can run fast.", "fish|🐟|fɪʃ|con cá|fish|0|The fish can swim.", "duck|🦆|dʌk|con vịt|duck|0|The duck is in the pond."] },
@@ -3245,7 +3577,13 @@ try{
     { lv: 3, name: "Lễ hội", d: ["birthday|🎂|ˈbɜːrθdeɪ|sinh nhật|birth-day|0|Happy birthday to you!", "Christmas|🎄|ˈkrɪsməs|Giáng sinh|Christ-mas|0|We decorate a tree at Christmas.", "Halloween|🎃|ˌhæloʊˈiːn|lễ hội Halloween|hal-low-een|2|Children wear costumes on Halloween.", "firework|🎆|ˈfaɪərwɜːrk|pháo hoa|fire-work|0|The fireworks are so beautiful!", "lantern|🏮|ˈlæntərn|đèn lồng|lan-tern|0|I carry a lantern at the Mid-Autumn Festival.", "mooncake|🥮|ˈmuːnkeɪk|bánh trung thu|moon-cake|0|Grandma buys mooncakes for us.", "present|🎁|ˈpreznt|món quà|pres-ent|0|Thank you for the present!", "party|🥳|ˈpɑːrti|bữa tiệc|par-ty|0|Let's have a party!"] },
     { lv: 3, name: "Quần áo", d: ["jacket|🧥|ˈdʒækɪt|áo khoác|jack-et|0|Wear your jacket, it's cold.", "dress|👗|dres|váy đầm|dress|0|She wears a pink dress.", "shirt|👕|ʃɜːrt|áo sơ mi|shirt|0|My shirt is white.", "jeans|👖|dʒiːnz|quần jean|jeans|0|I like my blue jeans.", "sneakers|👟|ˈsniːkərz|giày thể thao|sneak-ers|0|I run fast in my sneakers.", "socks|🧦|sɑːks|đôi tất|socks|0|Where are my socks?", "scarf|🧣|skɑːrf|khăn quàng|scarf|0|My scarf keeps me warm.", "gloves|🧤|ɡlʌvz|găng tay|gloves|0|Put on your gloves in winter."] },
     { lv: 3, name: "Sức khỏe", d: ["headache|🤕|ˈhedeɪk|đau đầu|head-ache|0|I have a headache.", "fever|🤒|ˈfiːvər|sốt|fe-ver|0|He has a high fever.", "sneeze|🤧|sniːz|hắt hơi|sneeze|0|Cover your mouth when you sneeze.", "toothache|🦷|ˈtuːθeɪk|đau răng|tooth-ache|0|I have a toothache, so I see the dentist.", "medicine|💊|ˈmedɪsn|thuốc|med-i-cine|0|Take your medicine after lunch.", "bandage|🩹|ˈbændɪdʒ|băng dán vết thương|band-age|0|Put a bandage on your knee.", "vitamin|🥕|ˈvaɪtəmɪn|vitamin|vi-ta-min|0|Carrots have lots of vitamins.", "exercise|🏃|ˈeksərsaɪz|tập thể dục|ex-er-cise|0|I exercise every morning."] },
-    { lv: 3, name: "Ngôi nhà của em", d: ["sofa|🛋️|ˈsoʊfə|ghế sofa|so-fa|0|The cat sleeps on the sofa.", "mirror|🪞|ˈmɪrər|cái gương|mir-ror|0|I look in the mirror.", "window|🪟|ˈwɪndoʊ|cửa sổ|win-dow|0|Please open the window.", "door|🚪|dɔːr|cửa ra vào|door|0|Close the door, please.", "clock|🕰️|klɑːk|đồng hồ|clock|0|The clock is on the wall.", "shower|🚿|ˈʃaʊər|vòi sen|show-er|0|I take a shower every evening.", "kitchen|🍳|ˈkɪtʃɪn|nhà bếp|kitch-en|0|Mom is cooking in the kitchen.", "garden|🌻|ˈɡɑːrdn|khu vườn|gar-den|0|There are flowers in the garden."] }
+    { lv: 3, name: "Ngôi nhà của em", d: ["sofa|🛋️|ˈsoʊfə|ghế sofa|so-fa|0|The cat sleeps on the sofa.", "mirror|🪞|ˈmɪrər|cái gương|mir-ror|0|I look in the mirror.", "window|🪟|ˈwɪndoʊ|cửa sổ|win-dow|0|Please open the window.", "door|🚪|dɔːr|cửa ra vào|door|0|Close the door, please.", "clock|🕰️|klɑːk|đồng hồ|clock|0|The clock is on the wall.", "shower|🚿|ˈʃaʊər|vòi sen|show-er|0|I take a shower every evening.", "kitchen|🍳|ˈkɪtʃɪn|nhà bếp|kitch-en|0|Mom is cooking in the kitchen.", "garden|🌻|ˈɡɑːrdn|khu vườn|gar-den|0|There are flowers in the garden."] },
+    { lv: 4, name: "Hành động", d: ["climb|🧗|klaɪm|leo trèo|climb|0|Monkeys can climb trees.", "whisper|🤫|ˈwɪspər|thì thầm|whis-per|0|Please whisper in the library.", "shout|📢|ʃaʊt|hét to|shout|0|Don't shout in the classroom.", "clap|👏|klæp|vỗ tay|clap|0|Let's clap our hands!", "hug|🤗|hʌɡ|ôm|hug|0|I hug my mom every day.", "wave|👋|weɪv|vẫy tay|wave|0|Wave goodbye to your friends.", "laugh|😂|læf|cười to|laugh|0|The clown makes us laugh.", "write|✍️|raɪt|viết|write|0|I write my name on the paper."] },
+    { lv: 4, name: "Từ trái nghĩa", d: ["hot|🔥|hɑːt|nóng|hot|0|The soup is very hot.", "cold|🥶|koʊld|lạnh|cold|0|It's cold in winter.", "fast|🐆|fæst|nhanh|fast|0|A cheetah runs very fast.", "slow|🐌|sloʊ|chậm|slow|0|The snail is very slow.", "heavy|🏋️|ˈhevi|nặng|heav-y|0|This box is too heavy.", "light|🪶|laɪt|nhẹ|light|0|A feather is very light.", "old|👴|oʊld|già, cũ|old|0|My grandpa is old but strong.", "young|👶|jʌŋ|trẻ, nhỏ tuổi|young|0|The baby is very young."] },
+    { lv: 4, name: "Một ngày của em", d: ["breakfast|🥞|ˈbrekfəst|bữa sáng|break-fast|0|I eat breakfast at seven o'clock.", "lunch|🍱|lʌntʃ|bữa trưa|lunch|0|We have lunch at school.", "dinner|🍝|ˈdɪnər|bữa tối|din-ner|0|My family has dinner together.", "homework|📝|ˈhoʊmwɜːrk|bài tập về nhà|home-work|0|I do my homework after school.", "toothbrush|🪥|ˈtuːθbrʌʃ|bàn chải đánh răng|tooth-brush|0|My toothbrush is blue.", "alarm|⏰|əˈlɑːrm|chuông báo thức|a-larm|1|My alarm rings at six.", "morning|🌅|ˈmɔːrnɪŋ|buổi sáng|morn-ing|0|I get up early in the morning.", "bedtime|🛌|ˈbedtaɪm|giờ đi ngủ|bed-time|0|Bedtime is at nine o'clock."] },
+    { lv: 4, name: "Côn trùng nhỏ", d: ["butterfly|🦋|ˈbʌtərflaɪ|con bướm|but-ter-fly|0|A butterfly has colorful wings.", "ladybug|🐞|ˈleɪdibʌɡ|con bọ rùa|la-dy-bug|0|The ladybug is red with black spots.", "bee|🐝|biː|con ong|bee|0|The bee makes honey.", "ant|🐜|ænt|con kiến|ant|0|An ant is small but strong.", "spider|🕷️|ˈspaɪdər|con nhện|spi-der|0|The spider makes a web.", "caterpillar|🐛|ˈkætərpɪlər|con sâu bướm|cat-er-pil-lar|0|The caterpillar eats green leaves.", "mosquito|🦟|məˈskiːtoʊ|con muỗi|mos-qui-to|1|A mosquito bit my arm.", "grasshopper|🦗|ˈɡræshɑːpər|con châu chấu|grass-hop-per|0|The grasshopper can jump very high."] },
+    { lv: 4, name: "Âm nhạc", d: ["piano|🎹|piˈænoʊ|đàn piano|pi-an-o|1|My sister plays the piano.", "violin|🎻|ˌvaɪəˈlɪn|đàn vi-ô-lông|vi-o-lin|2|He plays the violin very well.", "drum|🥁|drʌm|cái trống|drum|0|Boom, boom! I play the drum.", "trumpet|🎺|ˈtrʌmpɪt|kèn trumpet|trum-pet|0|The trumpet is very loud.", "saxophone|🎷|ˈsæksəfoʊn|kèn saxophone|sax-o-phone|0|Dad likes the sound of the saxophone.", "microphone|🎤|ˈmaɪkrəfoʊn|cái micro|mi-cro-phone|0|Sing into the microphone.", "singer|🧑‍🎤|ˈsɪŋər|ca sĩ|sing-er|0|She wants to be a singer.", "accordion|🪗|əˈkɔːrdiən|đàn phong cầm|ac-cor-di-on|1|Grandpa plays the accordion."] },
+    { lv: 4, name: "Bốn mùa", d: ["spring|🌸|sprɪŋ|mùa xuân|spring|0|Flowers bloom in spring.", "summer|🏄|ˈsʌmər|mùa hè|sum-mer|0|We go to the beach in summer.", "autumn|🍂|ˈɔːtəm|mùa thu|au-tumn|0|Leaves fall in autumn.", "winter|⛄|ˈwɪntər|mùa đông|win-ter|0|It is cold in winter.", "thunder|⚡|ˈθʌndər|sấm sét|thun-der|0|I can hear thunder outside.", "foggy|🌫️|ˈfɑːɡi|có sương mù|fog-gy|0|It is foggy this morning.", "snowman|☃️|ˈsnoʊmæn|người tuyết|snow-man|0|Let's build a snowman!", "leaf|🍁|liːf|chiếc lá|leaf|0|A red leaf falls from the tree."] }
   ];
   const UNITS = RAW.map((u) => ({ lv: u.lv, name: u.name, words: u.d.map((s) => {
     const [w, e, ipa, vi, sy, st, ex] = s.split("|");
@@ -3344,7 +3682,7 @@ try{
   }));
   const BUDDY_API = "";
   const STAGES = [["📖", "Học từ"], ["🗣️", "Phát âm"], ["👂", "Luyện nghe"], ["🤖", "Nói với Mo"], ["🎮", "Trò chơi"], ["👾", "Thử thách"]];
-  const STAGE_OF = { chant: 1, bingo: 2, learn: 0, speak: 1, speakS: 1, stress: 1, pairs: 2, story: 2, dialog: 2, tale: 2, spellListen: 2, listen: 2, buddy: 3, boss: 5, speed: 5 };
+  const STAGE_OF = { memory: 2, chant: 1, bingo: 2, learn: 0, speak: 1, speakS: 1, stress: 1, pairs: 2, story: 2, dialog: 2, tale: 2, spellListen: 2, listen: 2, buddy: 3, boss: 5, speed: 5 };
   const stageOf = (k) => k in STAGE_OF ? STAGE_OF[k] : 4;
   const cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
   const lsJ = (k, d) => {
@@ -3576,16 +3914,198 @@ try{
     "Ngôi nhà của em": ["Open the door and come inside,", "Sofa, window, open wide!", "Kitchen, garden, clock on the wall,", "My sweet home, I love it all!"]
   };
   let play = null;
-  const PLAYS = [["bingo", "🎱", "Bingo nghe"], ["whack", "🔨", "Đập chuột"], ["rescue", "🎈", "Giải cứu Mo"], ["riddle", "🚪", "Phòng câu đố"], ["chant", "🎤", "Karaoke"], ["quiz", "💰", "Triệu phú nhí"], ["board", "🗺️", "Kho báu"], ["race", "🏎️", "Đua xe giọng nói"], ["balloon", "🎯", "Bắn bóng bay"], ["speed", "⏱️", "Trùm tốc độ"]];
-  const ITEMS = [["💖", "Kẹp tim", 20, "cl"], ["🌸", "Hoa cài tóc", 25, "cr"], ["🦋", "Kẹp bướm", 35, "ctl"], ["🎀", "Nơ xinh", 30, "ctr"], ["🎩", "Mũ ảo thuật", 40, "hat"], ["🧢", "Mũ lưỡi trai", 50, "hat"], ["🕶️", "Kính râm", 60, "eye"], ["🎧", "Tai nghe", 80, "hat"], ["🪄", "Đũa phép", 100, "hand"], ["👑", "Vương miện", 150, "hat"]];
-  const SLOT_NAME = { hat: "Mũ", cl: "Kẹp tóc", cr: "Kẹp tóc", ctl: "Kẹp tóc", ctr: "Kẹp tóc", eye: "Kính", hand: "Cầm tay" };
+  const PLAYS = [["bingo", "🎱", "Bingo nghe"], ["whack", "🔨", "Đập chuột"], ["rescue", "🎈", "Giải cứu Mo"], ["riddle", "🚪", "Phòng câu đố"], ["chant", "🎤", "Karaoke"], ["quiz", "💰", "Triệu phú nhí"], ["board", "🗺️", "Kho báu"], ["race", "🏎️", "Đua xe giọng nói"], ["balloon", "🎯", "Bắn bóng bay"], ["speed", "⏱️", "Trùm tốc độ"], ["puzzle", "🧩", "Lật tranh bí ẩn"], ["memory", "🃏", "Lật thẻ âm thanh"]];
+  const ITEMS = [
+    ["💖", "Kẹp tim", 20, "cl", null, "Kẹp tóc"],
+    ["🌸", "Hoa cài tóc", 25, "cr", null, "Kẹp tóc"],
+    ["🎀", "Nơ xinh", 30, "ctr", null, "Kẹp tóc"],
+    ["🦋", "Kẹp bướm", 35, "ctl", null, "Kẹp tóc"],
+    ["🐱", "Tai mèo", 60, "hat", "cat", "Trên đầu"],
+    ["🐰", "Tai thỏ", 70, "hat", "bun", "Trên đầu"],
+    ["🎧", "Tai nghe", 80, "hat", "hp", "Trên đầu"],
+    ["🌼", "Vòng hoa", 90, "hat", "flw", "Trên đầu"],
+    ["🎩", "Mũ ảo thuật", 40, "hat", null, "Trên đầu"],
+    ["🧢", "Mũ lưỡi trai", 50, "hat", null, "Trên đầu"],
+    ["💎", "Vương miện kim cương", 100, "hat", "tia", "Trên đầu"],
+    ["🦄", "Sừng kỳ lân", 120, "hat", "uni", "Trên đầu"],
+    ["👑", "Vương miện vàng", 150, "hat", null, "Trên đầu"],
+    ["👓", "Kính tròn", 45, "eye", "rgl", "Kính"],
+    ["💕", "Kính trái tim", 55, "eye", "hgl", "Kính"],
+    ["🕶️", "Kính râm", 60, "eye", null, "Kính"],
+    ["🧣", "Khăn quàng", 45, "neck", "scf", "Cổ"],
+    ["📿", "Vòng ngọc trai", 50, "neck", "nck", "Cổ"],
+    ["🦸", "Áo choàng", 110, "back", "cape", "Sau lưng"],
+    ["🧚", "Cánh tiên", 130, "back", "wng", "Sau lưng"],
+    ["🍭", "Kẹo mút", 25, "hand", null, "Cầm tay"],
+    ["🎈", "Bóng bay", 30, "hand", null, "Cầm tay"],
+    ["🧋", "Trà sữa", 40, "hand", null, "Cầm tay"],
+    ["🧸", "Gấu bông", 70, "hand", null, "Cầm tay"],
+    ["🪄", "Đũa phép", 100, "hand", null, "Cầm tay"]
+  ];
+  const itemOf = (e) => ITEMS.find((x) => x[0] === e);
   const AV_HS = ["Hai bím", "Búi tóc", "Tóc dài"], AV_HC = ["#3b2a20", "#7a4a2a", "#d9a441", "#e86aa6"], AV_DC = ["#ff6fae", "#8f7cf0", "#4fb3e8", "#ffc933", "#18a36b"];
+  const K = "#13254d", PK = "#ff5fa2";
   let lastZone = null;
   const TWISTERS = [["A big black bug bit a big black bear.", "Một con bọ đen to cắn một con gấu đen to."], ["Red lorry, yellow lorry.", "Xe tải đỏ, xe tải vàng."], ["Kitty caught the kitten in the kitchen.", "Kitty bắt được mèo con trong bếp."], ["Six sleek swans swam swiftly.", "Sáu con thiên nga bơi thật nhanh."], ["Fresh fish for Fred's fish shop.", "Cá tươi cho cửa hàng cá của Fred."], ["I scream, you scream, we all scream for ice cream!", "Tớ hét, cậu hét, tất cả cùng hét đòi kem!"], ["Peter's purple pen is in the pink pencil case.", "Cây bút tím của Peter nằm trong hộp bút hồng."], ["She sees the sea and the seashells.", "Cô ấy nhìn thấy biển và vỏ sò."]];
   const ZONES = {
     speak: { t: "🗣️ Khu luyện nói", say: "Hôm nay mình luyện nói thật to, thật rõ nhé!", list: [["chain", "🔥", "Chuỗi phát âm", "Nói liền 10 từ, giữ chuỗi lửa"], ["shadow", "🦜", "Nhại theo Mo", "Nghe câu rồi nói lại y hệt"], ["minpair", "🎯", "Nói chuẩn cặp âm", "ship hay sheep? Nói thật chuẩn"], ["twister", "🌀", "Câu líu lưỡi", "Đọc nhanh mà không líu lưỡi"], ["qa", "❓", "Hỏi nhanh đáp gọn", "Mo hỏi, con trả lời cả câu"], ["chant", "🎤", "Karaoke", "Hát vè cùng Mo"], ["race", "🏎️", "Đua xe giọng nói", "Nói đúng để xe chạy"], ["buddy", "🤖", "Trò chuyện với Mo", "Nói chuyện tự do theo chủ đề"]] },
-    listen: { t: "👂 Khu luyện nghe", say: "Dỏng tai lên nào! Nghe thật kỹ rồi trả lời nhé!", list: [["simon", "🎧", "Nghe và làm theo", "Mo bảo chạm hình nào, con chạm hình đó"], ["numbers", "🔢", "Nghe số", "13 hay 30? Nghe thật kỹ"], ["dictation", "✍️", "Nghe – điền từ", "Nghe câu, gõ từ còn thiếu"], ["pairs", "🕵️", "Thám tử âm thanh", "Phân biệt cặp từ gần giống"], ["spellListen", "🔤", "Nghe đánh vần", "Nghe từng chữ cái, đoán từ"], ["dialog", "💬", "Nghe hội thoại", "Nghe Mo và Lan nói chuyện"], ["story", "📖", "Nghe câu chọn hình", "Nghe cả câu, chọn hình đúng"], ["bingo", "🎱", "Bingo nghe", "Đủ 1 hàng là BINGO"], ["whack", "🔨", "Đập chuột", "Nghe từ, đập đúng chuột"]] }
+    listen: { t: "👂 Khu luyện nghe", say: "Dỏng tai lên nào! Nghe thật kỹ rồi trả lời nhé!", list: [["simon", "🎧", "Nghe và làm theo", "Mo bảo chạm hình nào, con chạm hình đó"], ["numbers", "🔢", "Nghe số", "13 hay 30? Nghe thật kỹ"], ["dictation", "✍️", "Nghe – điền từ", "Nghe câu, gõ từ còn thiếu"], ["pairs", "🕵️", "Thám tử âm thanh", "Phân biệt cặp từ gần giống"], ["spellListen", "🔤", "Nghe đánh vần", "Nghe từng chữ cái, đoán từ"], ["dialog", "💬", "Nghe hội thoại", "Nghe Mo và Lan nói chuyện"], ["story", "📖", "Nghe câu chọn hình", "Nghe cả câu, chọn hình đúng"], ["memory", "🃏", "Lật thẻ âm thanh", "Ghép tiếng với hình đúng"], ["bingo", "🎱", "Bingo nghe", "Đủ 1 hàng là BINGO"], ["whack", "🔨", "Đập chuột", "Nghe từ, đập đúng chuột"]] }
   };
+  const NOTC = (a) => NOT(a) || /\b(can't|cannot|cant)\b/.test(a);
+  Object.assign(DIALOGS, {
+    "Hành động": {
+      lines: [{ who: "A", n: "Mo", t: "Lan, what are you doing?" }, { who: "B", n: "Lan", t: "I'm learning a new dance! Clap, clap, jump!" }, { who: "A", n: "Mo", t: "Can I join you?" }, { who: "B", n: "Lan", t: "Sure! First, wave your hands. Then hug your friend!" }, { who: "A", n: "Mo", t: "This is so fun! Ha ha!" }],
+      qs: [{ q: "What is Lan learning?", vi: "Lan đang học gì?", o: ["A new dance.", "A new song.", "A new word."], a: 0 }, { q: "What do they do first?", vi: "Đầu tiên họ làm gì?", o: ["👋 wave their hands", "😴 sleep", "🍳 cook"], a: 0 }]
+    },
+    "Từ trái nghĩa": {
+      lines: [{ who: "A", n: "Mo", t: "Lan, this tea is too hot!" }, { who: "B", n: "Lan", t: "Wait a minute. Then it will be cold." }, { who: "A", n: "Mo", t: "Okay. Look at that snail. It's so slow!" }, { who: "B", n: "Lan", t: "Yes, and the rabbit is fast." }, { who: "A", n: "Mo", t: "Opposites are fun!" }],
+      qs: [{ q: "Why can't Mo drink the tea?", vi: "Vì sao Mo chưa uống trà được?", o: ["It's too hot.", "It's too cold.", "It's too heavy."], a: 0 }, { q: "Which animal is fast?", vi: "Con vật nào nhanh?", o: ["🐇 the rabbit", "🐌 the snail", "🐢 the turtle"], a: 0 }]
+    },
+    "Một ngày của em": {
+      lines: [{ who: "A", n: "Mo", t: "Lan, what time do you get up?" }, { who: "B", n: "Lan", t: "I get up at six. My alarm is very loud!" }, { who: "A", n: "Mo", t: "What do you eat for breakfast?" }, { who: "B", n: "Lan", t: "I eat bread and drink milk." }, { who: "A", n: "Mo", t: "Yummy! Then you go to school." }],
+      qs: [{ q: "What time does Lan get up?", vi: "Lan thức dậy lúc mấy giờ?", o: ["At six.", "At nine.", "At twelve."], a: 0 }, { q: "What does Lan eat for breakfast?", vi: "Bữa sáng Lan ăn gì?", o: ["🍞 bread and milk", "🍕 pizza", "🍝 spaghetti"], a: 0 }]
+    },
+    "Côn trùng nhỏ": {
+      lines: [{ who: "A", n: "Mo", t: "Lan, look at that flower! There's a bee." }, { who: "B", n: "Lan", t: "Be careful! Bees can sting." }, { who: "A", n: "Mo", t: "And look, a red ladybug on the leaf!" }, { who: "B", n: "Lan", t: "It has black spots. It's so cute!" }, { who: "A", n: "Mo", t: "Bugs are small, but they are amazing!" }],
+      qs: [{ q: "What is on the flower?", vi: "Trên bông hoa có gì?", o: ["🐝 a bee", "🕷️ a spider", "🦟 a mosquito"], a: 0 }, { q: "What color is the ladybug?", vi: "Con bọ rùa màu gì?", o: ["Red with black spots.", "Blue with white spots.", "Green."], a: 0 }]
+    },
+    "Âm nhạc": {
+      lines: [{ who: "A", n: "Mo", t: "Lan, can you play an instrument?" }, { who: "B", n: "Lan", t: "Yes, I can play the piano." }, { who: "A", n: "Mo", t: "Cool! I can play the drum. Boom, boom!" }, { who: "B", n: "Lan", t: "Let's make a band! Who can sing?" }, { who: "A", n: "Mo", t: "You can be the singer!" }],
+      qs: [{ q: "What can Lan play?", vi: "Lan chơi được nhạc cụ gì?", o: ["🎹 the piano", "🎻 the violin", "🎺 the trumpet"], a: 0 }, { q: "What does Mo play?", vi: "Mo chơi nhạc cụ gì?", o: ["The drum.", "The guitar.", "The saxophone."], a: 0 }]
+    },
+    "Bốn mùa": {
+      lines: [{ who: "A", n: "Mo", t: "Lan, which season do you like?" }, { who: "B", n: "Lan", t: "I like summer. I can swim at the beach." }, { who: "A", n: "Mo", t: "I like winter. I can build a snowman!" }, { who: "B", n: "Lan", t: "But it doesn't snow here!" }, { who: "A", n: "Mo", t: "Oh no! Then I'll build a sand snowman!" }],
+      qs: [{ q: "Which season does Lan like?", vi: "Lan thích mùa nào?", o: ["Summer.", "Winter.", "Autumn."], a: 0 }, { q: "What does Mo want to build?", vi: "Mo muốn làm gì?", o: ["☃️ a snowman", "🏰 a castle", "🪁 a kite"], a: 0 }]
+    }
+  });
+  Object.assign(TALES, {
+    "Hành động": { title: "The Quiet Library Mouse", pages: [
+      { e: "🐭📚", t: "A little mouse lives in a library. Every day, he reads and whispers.", q: "Where does the mouse live?", o: ["in a library", "in a bakery", "in a river"], a: 0 },
+      { e: "📢😲", t: "One day, a boy shouts, 'Look! A mouse!'", q: "What does the boy do?", o: ["He shouts.", "He sleeps.", "He sings."], a: 0 },
+      { e: "🐭🧗", t: "The mouse is scared. He climbs up a tall bookshelf.", q: "Where does the mouse go?", o: ["up a bookshelf", "into a car", "to the beach"], a: 0 },
+      { e: "👋😊", t: "The boy says sorry and waves. The mouse waves back. Now they are friends!", q: "How does the story end?", o: ["They become friends.", "The mouse cries.", "The boy goes home."], a: 0 }
+    ] },
+    "Từ trái nghĩa": { title: "The Fast Rabbit and the Slow Turtle", pages: [
+      { e: "🐇💨", t: "The rabbit is very fast. He laughs at the slow turtle.", q: "Who is fast?", o: ["the rabbit", "the turtle", "the bird"], a: 0 },
+      { e: "🐢🏁", t: "'Let's have a race!' says the turtle.", q: "What does the turtle want?", o: ["a race", "a cake", "a nap"], a: 0 },
+      { e: "🐇😴", t: "The rabbit runs fast, but then he sleeps under a tree.", q: "What does the rabbit do?", o: ["He sleeps under a tree.", "He swims.", "He cooks."], a: 0 },
+      { e: "🐢🏆", t: "The slow turtle keeps walking. He wins the race!", q: "Who wins the race?", o: ["the turtle", "the rabbit", "nobody"], a: 0 }
+    ] },
+    "Một ngày của em": { title: "Leo's Busy Day", pages: [
+      { e: "⏰😴", t: "Ring, ring! Leo's alarm rings at six. He is still sleepy.", q: "What time does the alarm ring?", o: ["at six", "at ten", "at noon"], a: 0 },
+      { e: "🪥🥞", t: "He brushes his teeth with his toothbrush and eats pancakes for breakfast.", q: "What does Leo eat for breakfast?", o: ["pancakes", "noodles", "rice"], a: 0 },
+      { e: "🏫📝", t: "After school, he does his homework. Math is easy today!", q: "What does Leo do after school?", o: ["his homework", "swimming", "shopping"], a: 0 },
+      { e: "🍝🛌", t: "He has dinner with his family. At nine, it is bedtime. Good night, Leo!", q: "When is Leo's bedtime?", o: ["at nine", "at six", "at three"], a: 0 }
+    ] },
+    "Côn trùng nhỏ": { title: "Kiki's Big Dream", pages: [
+      { e: "🐛🌿", t: "Kiki is a little caterpillar. She dreams of flying in the sky.", q: "What does Kiki dream of?", o: ["flying", "swimming", "sleeping"], a: 0 },
+      { e: "🐜💬", t: "An ant says, 'You can't fly. You have no wings!' Kiki feels sad.", q: "Who talks to Kiki?", o: ["an ant", "a bee", "a spider"], a: 0 },
+      { e: "🌙🛌", t: "Kiki makes a little house and sleeps for many days.", q: "What does Kiki do?", o: ["She sleeps for many days.", "She runs fast.", "She sings."], a: 0 },
+      { e: "🦋🌈", t: "One morning, Kiki wakes up. She has beautiful wings! Now she is a butterfly!", q: "What is Kiki now?", o: ["a butterfly", "a bee", "a ladybug"], a: 0 }
+    ] },
+    "Âm nhạc": { title: "The Animal Band", pages: [
+      { e: "🐘🎺", t: "The elephant has a big trumpet. Toot, toot!", q: "What does the elephant play?", o: ["the trumpet", "the piano", "the drum"], a: 0 },
+      { e: "🐒🥁", t: "The monkey plays the drum. Boom, boom, boom!", q: "What sound does the drum make?", o: ["Boom, boom!", "Meow!", "Tweet!"], a: 0 },
+      { e: "🐦🎤", t: "The little bird is the singer. She sings into the microphone.", q: "Who is the singer?", o: ["the bird", "the monkey", "the elephant"], a: 0 },
+      { e: "🎶👏", t: "They play a happy song together. Everyone claps and dances!", q: "What does everyone do?", o: ["They clap and dance.", "They sleep.", "They cry."], a: 0 }
+    ] },
+    "Bốn mùa": { title: "Little Leaf's Journey", pages: [
+      { e: "🌸🌱", t: "In spring, Little Leaf is born on a big tree. She is small and green.", q: "What color is Little Leaf in spring?", o: ["green", "red", "white"], a: 0 },
+      { e: "☀️🌳", t: "In summer, the sun is hot. Little Leaf gives shade to the children.", q: "What is the weather like in summer?", o: ["hot and sunny", "snowy", "foggy"], a: 0 },
+      { e: "🍂🍁", t: "In autumn, Little Leaf turns red and yellow. Then she falls down slowly.", q: "What happens in autumn?", o: ["She falls down.", "She sings.", "She swims."], a: 0 },
+      { e: "⛄❄️", t: "In winter, snow covers Little Leaf. She sleeps and waits for spring again.", q: "What does Little Leaf wait for?", o: ["spring", "a cake", "a bus"], a: 0 }
+    ] }
+  });
+  Object.assign(SITU, {
+    "Hành động": [{ c: "Trong thư viện, con nhắc bạn nói nhỏ:", o: ["Please whisper. We are in the library.", "Please shout louder!", "Whisper is a cake."], a: 0 }, { c: "Bạn hát xong rất hay. Con nói:", o: ["Great job! Let's clap for you!", "Stop singing now.", "You are a pencil."], a: 0 }, { c: "Tạm biệt bạn ở cổng trường:", o: ["Bye! See you tomorrow!", "Hello! Nice to meet you!", "Good night, teacher."], a: 0 }],
+    "Từ trái nghĩa": [{ c: "Mẹ đưa cốc trà nóng. Con nói:", o: ["Thank you! It's hot, so I'll wait.", "It's cold, I drink now fast.", "Hot is a turtle."], a: 0 }, { c: "Bạn xách cặp rất nặng. Con hỏi:", o: ["Is your bag heavy? Can I help?", "Your bag is a feather.", "Give me your bag now!"], a: 0 }, { c: "Bạn hỏi về ông của con. Con trả lời:", o: ["My grandpa is old, but he is strong.", "My grandpa is a young baby.", "Grandpa is fast cold."], a: 0 }],
+    "Một ngày của em": [{ c: "Buổi sáng gặp cô giáo, con chào:", o: ["Good morning, teacher!", "Good night, teacher!", "Good evening, pencil!"], a: 0 }, { c: "Mẹ gọi ăn tối, con trả lời:", o: ["Coming, Mom! I'm hungry.", "No, I am a dinner.", "Dinner goes to school."], a: 0 }, { c: "Trước khi đi ngủ, con nói với bố mẹ:", o: ["Good night, Mom and Dad!", "Good morning, sleep!", "Bedtime is breakfast."], a: 0 }],
+    "Côn trùng nhỏ": [{ c: "Có con ong bay gần bạn. Con cảnh báo:", o: ["Watch out! There's a bee!", "Hello bee, come here!", "The bee is a cake."], a: 0 }, { c: "Bị muỗi đốt, con nói với mẹ:", o: ["Mom, a mosquito bit me.", "Mom, I bit a mosquito.", "Mosquito is my friend."], a: 0 }, { c: "Con thấy một con bướm đẹp:", o: ["Look! What a beautiful butterfly!", "Look! What a beautiful mosquito!", "Butterfly, go to school."], a: 0 }],
+    "Âm nhạc": [{ c: "Bạn hát rất hay. Con khen:", o: ["You sing beautifully!", "You sing like a broken drum.", "Sing is a piano."], a: 0 }, { c: "Con muốn mượn micro:", o: ["Can I use the microphone, please?", "Microphone me give!", "You are a microphone."], a: 0 }, { c: "Bạn hỏi “Can you play the piano?” (con chưa biết chơi):", o: ["No, I can't. But I can sing!", "Yes, I can't.", "Piano can me."], a: 0 }],
+    "Bốn mùa": [{ c: "Trời có sấm, em sợ. Con nói:", o: ["Don't be scared. It's just thunder.", "Thunder is a cake, eat it.", "Let's go swimming now!"], a: 0 }, { c: "Bạn hỏi “What's your favorite season?”:", o: ["My favorite season is spring.", "My favorite season is pencil.", "Season favorite me spring."], a: 0 }, { c: "Sáng có sương mù, bố lái xe, con nhắc:", o: ["It's foggy. Please drive slowly, Dad.", "It's foggy. Drive fast, Dad!", "Foggy is my snowman."], a: 0 }]
+  });
+  Object.assign(BUDDY, {
+    "Hành động": [
+      { q: "Hi! I'm Mo. What can you do very well?", vi: "Con làm được việc gì rất giỏi?", h: "I can swim very well.", s: /^i can /, r: (a) => "Wow! You can ".concat(a, ". That's amazing!") },
+      { q: "What makes you laugh?", vi: "Điều gì làm con cười?", h: "Funny cartoons make me laugh.", r: (a) => "Ha ha! ".concat(cap(a), ". I love laughing too!") },
+      { q: "Who do you hug every day?", vi: "Hằng ngày con ôm ai?", h: "I hug my mom and dad.", s: /^i hug /, r: (a) => "That's so sweet! You hug ".concat(a, ".") },
+      { q: "Can you climb a tree?", vi: "Con có leo cây được không?", h: "No, I can't. But I can climb stairs.", r: (a) => NOTC(a) ? "That's okay! Climbing trees is hard. Be careful!" : "Cool! You are a good climber!" }
+    ],
+    "Từ trái nghĩa": [
+      { q: "Hi! I'm Mo. Do you like hot weather or cold weather?", vi: "Con thích trời nóng hay trời lạnh?", h: "I like cold weather.", k: ["hot", "cold", "warm", "cool"], need: 1, r: (a, w) => w === "hot" || w === "warm" ? "Me too! Hot days are great for swimming!" : "Cool! Cold days are nice for hot chocolate!" },
+      { q: "What animal is very fast?", vi: "Con vật nào chạy rất nhanh?", h: "A cheetah is very fast.", r: (a) => "Yes! ".concat(cap(a), ". Zoom, zoom!") },
+      { q: "What is heavy in your house?", vi: "Trong nhà con có gì nặng?", h: "The fridge is very heavy.", r: (a) => "Wow! ".concat(cap(a), ". Don't lift it alone!") },
+      { q: "Who is the oldest person in your family?", vi: "Ai lớn tuổi nhất trong gia đình con?", h: "My grandma is the oldest.", r: (a) => "I see. ".concat(cap(a), ". Please say hello to them for me!") }
+    ],
+    "Một ngày của em": [
+      { q: "Hi! I'm Mo. What time do you get up?", vi: "Con thức dậy lúc mấy giờ?", h: "I get up at six o'clock.", s: /^i (get up|wake up) /, r: (a) => "Good! You get up ".concat(a, ". That's early!") },
+      { q: "What do you eat for breakfast?", vi: "Bữa sáng con ăn gì?", h: "I eat bread and drink milk.", s: /^i (eat|have) /, r: (a) => "Yummy! You eat ".concat(a, ".") },
+      { q: "When do you do your homework?", vi: "Con làm bài tập về nhà lúc nào?", h: "I do my homework after dinner.", s: /^i do (my )?homework /, r: (a) => "Great! You do your homework ".concat(a, ". Good student!") },
+      { q: "What time is your bedtime?", vi: "Mấy giờ con đi ngủ?", h: "My bedtime is at nine o'clock.", s: /^(my bedtime is|i go to bed|i sleep) /, r: (a) => "Okay! Your bedtime is ".concat(a, ". Sweet dreams!") }
+    ],
+    "Côn trùng nhỏ": [
+      { q: "Hi! I'm Mo. Do you like bugs?", vi: "Con có thích côn trùng không?", h: "Yes, I like butterflies.", r: (a) => NOT(a) ? "That's okay! Some bugs are scary." : "Me too! Bugs are amazing!" },
+      { q: "Which bug is your favorite?", vi: "Con thích con côn trùng nào nhất?", h: "My favorite bug is the ladybug.", k: ["butterfly", "butterflies", "ladybug", "ladybugs", "bee", "bees", "ant", "ants", "spider", "spiders", "caterpillar", "caterpillars", "grasshopper", "grasshoppers", "mosquito"], need: 1, r: () => "Great choice! I like that bug too!" },
+      { q: "Which bug is scary for you?", vi: "Con thấy sợ con côn trùng nào?", h: "Spiders are scary for me.", r: (a) => "Oh! ".concat(cap(a), ". Don't worry, I'll protect you!") },
+      { q: "What do bees make?", vi: "Con ong làm ra gì?", h: "Bees make honey.", k: ["honey"], need: 1, r: () => "Yes! Bees make sweet honey. Yummy!" }
+    ],
+    "Âm nhạc": [
+      { q: "Hi! I'm Mo. Do you like music?", vi: "Con có thích âm nhạc không?", h: "Yes, I love music.", r: (a) => NOT(a) ? "That's okay! Let's find a song you like." : "Me too! Music makes me happy!" },
+      { q: "What instrument can you play?", vi: "Con chơi được nhạc cụ nào?", h: "I can play the piano.", s: /^i can play (the )?/, r: (a) => NOTC(a) || /^(nothing|none)/.test(a) ? "That's okay! You can learn one day." : "Wow! You can play the ".concat(a.replace(/^the /, ""), "!") },
+      { q: "What is your favorite song?", vi: "Con thích bài hát nào nhất?", h: "My favorite song is Happy Birthday.", s: /^(my favorite song is|i like) /, r: (a) => "Nice! Your favorite song is ".concat(a, ". Let's sing it together!") },
+      { q: "Do you want to be a singer?", vi: "Con có muốn làm ca sĩ không?", h: "Yes, I want to be a singer.", r: (a) => NOT(a) ? "That's okay! You can sing just for fun." : "Wonderful! You will be a great singer!" }
+    ],
+    "Bốn mùa": [
+      { q: "Hi! I'm Mo. What's your favorite season?", vi: "Con thích mùa nào nhất?", h: "My favorite season is summer.", k: ["spring", "summer", "autumn", "fall", "winter"], need: 1, r: (a, w) => ({ spring: "Spring is full of flowers!", summer: "Summer is great for swimming!", autumn: "Autumn leaves are so pretty!", fall: "Autumn leaves are so pretty!", winter: "Winter is cool and cozy!" })[w] || "Nice choice!" },
+      { q: "What do you do in summer?", vi: "Mùa hè con làm gì?", h: "I go to the beach and swim.", r: (a) => "Fun! ".concat(cap(a), ".") },
+      { q: "What do you wear when it is cold?", vi: "Trời lạnh con mặc gì?", h: "I wear a jacket and a scarf.", s: /^i wear /, r: (a) => "Good! You wear ".concat(a, ". Stay warm!") },
+      { q: "Are you scared of thunder?", vi: "Con có sợ sấm không?", h: "No, I'm not scared of thunder.", r: (a) => NOT(a) ? "Wow, you are brave!" : "It's okay. Thunder is loud, but you are safe inside." }
+    ]
+  });
+  Object.assign(RIDDLES, {
+    "Hành động": [{ q: "You do this with your hands when a show is great. What is it?", vi: "Con làm việc này bằng hai bàn tay khi xem biểu diễn hay.", a: "clap" }, { q: "You do this very quietly so others can't hear. What is it?", vi: "Con nói rất nhỏ để người khác không nghe thấy.", a: "whisper" }, { q: "You do this with your arms when you love someone. What is it?", vi: "Con dùng hai tay làm việc này với người con thương.", a: "hug" }],
+    "Từ trái nghĩa": [{ q: "I am the opposite of fast. Snails and turtles are me. What am I?", vi: "Tôi trái nghĩa với nhanh.", a: "slow" }, { q: "I am the opposite of heavy. A feather is me. What am I?", vi: "Tôi trái nghĩa với nặng.", a: "light" }, { q: "I am the opposite of old. Babies are me. What am I?", vi: "Tôi trái nghĩa với già.", a: "young" }],
+    "Một ngày của em": [{ q: "I ring in the morning to wake you up. What am I?", vi: "Tôi reo buổi sáng để gọi bạn dậy.", a: "alarm" }, { q: "You use me to clean your teeth. What am I?", vi: "Bạn dùng tôi để làm sạch răng.", a: "toothbrush" }, { q: "Teachers give me to you. You do me at home. What am I?", vi: "Thầy cô giao tôi, bạn làm tôi ở nhà.", a: "homework" }],
+    "Côn trùng nhỏ": [{ q: "I make sweet honey. I say buzz, buzz! What am I?", vi: "Tôi làm mật ngọt và kêu vo ve.", a: "bee" }, { q: "I have eight legs. I make a web. What am I?", vi: "Tôi có tám chân và giăng tơ.", a: "spider" }, { q: "I am red with black spots. What am I?", vi: "Tôi màu đỏ có chấm đen.", a: "ladybug" }],
+    "Âm nhạc": [{ q: "You hit me with sticks. I say boom, boom! What am I?", vi: "Bạn gõ tôi bằng dùi, tôi kêu bùm bùm.", a: "drum" }, { q: "I have black and white keys. What am I?", vi: "Tôi có các phím đen và trắng.", a: "piano" }, { q: "You sing into me to make your voice loud. What am I?", vi: "Bạn hát vào tôi để giọng to hơn.", a: "microphone" }],
+    "Bốn mùa": [{ q: "I am white and cold. Children make me in winter. What am I?", vi: "Tôi trắng, lạnh, trẻ em đắp tôi vào mùa đông.", a: "snowman" }, { q: "I am a loud BOOM in the sky when it storms. What am I?", vi: "Tôi nổ to trên trời khi có bão.", a: "thunder" }, { q: "Flowers bloom and birds sing in me. What season am I?", vi: "Hoa nở, chim hót vào mùa này.", a: "spring" }]
+  });
+  Object.assign(CHANTS, {
+    "Hành động": ["Clap, clap, clap your hands,", "Wave, wave, wave to friends,", "Climb up high and laugh out loud,", "Shout hooray, I'm very proud!"],
+    "Từ trái nghĩa": ["Hot and cold, young and old,", "Fast and slow, here we go!", "Heavy, light, left and right,", "Opposites are fun, all right!"],
+    "Một ngày của em": ["Ring, ring, alarm! Good morning, sun!", "Brush my teeth, breakfast, yum!", "Lunch at school and homework done,", "Dinner, bedtime, the day was fun!"],
+    "Côn trùng nhỏ": ["Buzz, buzz, busy bee,", "Ladybug, look at me!", "Little ant and spider too,", "Butterfly, I fly with you!"],
+    "Âm nhạc": ["Piano, piano, ding, ding, ding,", "Violin, violin, sing, sing, sing,", "Drum goes boom, and trumpet too,", "Let's make music, me and you!"],
+    "Bốn mùa": ["Spring has flowers, pink and bright,", "Summer sun is hot and light,", "Autumn leaves fall red and brown,", "Winter snow comes falling down!"]
+  });
+  const PETS = [["Rồng con", ["🥚", "🦎", "🐲", "🐉"]], ["Mèo con", ["🥚", "🐱", "🐈", "🦁"]], ["Thỏ con", ["🥚", "🐰", "🐇", "🦄"]], ["Gà con", ["🥚", "🐣", "🐥", "🦚"]]];
+  const PSTAGE = ["Quả trứng", "Em bé", "Lớn rồi", "Siêu cấp"], PTH = [0, 30, 120, 300];
+  const FOODS = [["apple", "🍎", "quả táo"], ["banana", "🍌", "quả chuối"], ["carrot", "🥕", "cà rốt"], ["fish", "🐟", "con cá"], ["cake", "🍰", "bánh ngọt"], ["milk", "🥛", "sữa"], ["cookie", "🍪", "bánh quy"], ["cheese", "🧀", "phô mai"], ["corn", "🌽", "bắp ngô"], ["honey", "🍯", "mật ong"], ["grapes", "🍇", "quả nho"], ["watermelon", "🍉", "dưa hấu"]];
+  const pStage = (p) => PTH.filter((x) => p.xp >= x).length - 1;
+  const petEmoji = (p) => PETS[p.t][1][pStage(p)];
+  const learnedWords = () => {
+    const w = UNITS.filter((u, i) => store.get("bhta" + i) > 0).flatMap((u) => u.words);
+    return w.length >= 6 ? w : UNITS[3].words.concat(UNITS[4].words);
+  };
+  const WHEEL = [
+    ["🪙", "10", "10 xu", 20, (s) => store.set("bhcoin", store.get("bhcoin") + 10)],
+    ["🍎", "×3", "3 thức ăn cho thú cưng", 15, (s) => store.set("bhfood", store.get("bhfood") + 3)],
+    ["🪙", "20", "20 xu", 15, (s) => store.set("bhcoin", store.get("bhcoin") + 20)],
+    ["⭐", "30 XP", "30 XP", 15, (s) => {
+      store.set("bhxp", store.get("bhxp") + 30);
+    }],
+    ["🪙", "50", "50 xu", 8, (s) => store.set("bhcoin", store.get("bhcoin") + 50)],
+    ["🍎", "×6", "6 thức ăn cho thú cưng", 10, (s) => store.set("bhfood", store.get("bhfood") + 6)],
+    ["🎁", "Quà", "1 sticker mới", 10, (s) => {
+      const st = lsJ("bhstk", []), c = UNITS.flatMap((u) => u.words.map((w) => w.e)).filter((e) => !st.includes(e));
+      if (c.length) {
+        st.push(pick(c, 1)[0]);
+        setJ("bhstk", st);
+      } else store.set("bhcoin", store.get("bhcoin") + 30);
+    }],
+    ["💰", "100", "100 xu", 7, (s) => store.set("bhcoin", store.get("bhcoin") + 100)]
+  ];
+  const canSpin = () => lsGet("bhspin") !== todayS() || store.get("bhspinx") > 0;
   new MutationObserver(dress2).observe(app, { childList: true, subtree: true });
   home2();
 }
