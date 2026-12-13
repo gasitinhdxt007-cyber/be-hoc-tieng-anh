@@ -177,6 +177,7 @@ svg[data-av] .tails{transform-box:view-box;transform-origin:30px 24px;animation:
 .it-cat,.it-bun,.it-uni{transform-box:view-box;transform-origin:30px 14px;animation:earw 3.2s ease-in-out infinite}@keyframes earw{0%,100%{transform:rotate(0)}50%{transform:rotate(2.5deg)}}
 .it-wng{transform-box:view-box;transform-origin:30px 50px;animation:flap 1.2s ease-in-out infinite}@keyframes flap{50%{transform:scaleX(.9)}}
 .bkt{font-size:13px;letter-spacing:0;font-weight:500;min-height:70px;text-align:left;margin-top:8px;word-break:break-all}
+.sc{margin-top:10px;padding:10px 12px;border:3px dashed var(--line);border-radius:14px;background:var(--soft);font:700 18px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;user-select:all;-webkit-user-select:all}
 .note{font-size:15px;opacity:.8;text-align:center;margin-top:8px}
 .lvl{font-size:24px;margin:22px 0 4px;text-align:left}
 .unit{display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 10px;padding:10px 16px}
@@ -3538,50 +3539,151 @@ try{
     } catch (e) {
       return null;
     }
+  }, shortCode2 = function() {
+    const g = (k) => store.get(k), own = lsJ("bhown", []), wl = wearing2(), a = lsJ("bhav", { hs: 0, hc: 0, dc: 0 }), pt = lsJ("bhpet", null), stk = lsJ("bhstk", []);
+    let st = N0, bd = N0, ow = N0, we = N0, sk = N0;
+    for (let i = UNITS.length - 1; i >= 0; i--) {
+      st = st * N4 + BigInt(Math.min(3, g("bhta" + i)));
+      bd = bd * N2 + BigInt(g("bhbadge" + i) ? 1 : 0);
+    }
+    for (let i = ITEMS.length - 1; i >= 0; i--) {
+      ow = ow * N2 + BigInt(own.includes(ITEMS[i][0]) ? 1 : 0);
+      we = we * N2 + BigInt(wl.includes(ITEMS[i][0]) ? 1 : 0);
+    }
+    for (let i = ALLE.length - 1; i >= 0; i--) sk = sk * N2 + BigInt(stk.includes(ALLE[i]) ? 1 : 0);
+    const pv = pt ? ((Math.min(99999, pt.xp | 0) * 101 + (pt.full | 0)) * 101 + (pt.hap | 0)) * 4 + (pt.t | 0) + 1 : 0;
+    const parts = [g("bhxp"), g("bhcoin"), g("bhfood"), g("bhstreak"), g("bhplace"), st, bd, ow, we, (a.hs | 0) * 20 + (a.hc | 0) * 5 + (a.dc | 0), pv, sk].map((v) => v.toString(36));
+    const body = "b2-" + parts.join("-");
+    let c = 0;
+    for (const ch of body) c = (c * 31 + ch.charCodeAt(0)) % 1296;
+    return body + "-" + c.toString(36).padStart(2, "0");
+  }, cleanCode2 = function(c) {
+    return String(c || "").toLowerCase().replace(/[–—−‐]/g, "-").replace(/[^0-9a-z\-:+/=]/g, "");
+  }, readShort2 = function(c) {
+    c = cleanCode2(c);
+    const m = c.match(/b2-[0-9a-z\-]+/);
+    if (!m) return null;
+    const p = m[0].split("-");
+    if (p.length !== 14) return null;
+    const body = p.slice(0, 13).join("-");
+    let k = 0;
+    for (const ch of body) k = (k * 31 + ch.charCodeAt(0)) % 1296;
+    if (k.toString(36).padStart(2, "0") !== p[13]) return null;
+    const n = (s) => parseInt(s, 36) || 0, o = { bhxp: n(p[1]), bhcoin: n(p[2]), bhfood: n(p[3]), bhstreak: n(p[4]), bhday: todayS() };
+    if (n(p[5])) o.bhplace = n(p[5]);
+    let st = pB(p[6]), bd = pB(p[7]), ow = pB(p[8]), we = pB(p[9]), sk = pB(p[12]);
+    UNITS.forEach((u, i) => {
+      const v = Number(st % N4);
+      st /= N4;
+      if (v) o["bhta" + i] = v;
+      if (bd % N2) o["bhbadge" + i] = 1;
+      bd /= N2;
+    });
+    const own = [], wl = [];
+    ITEMS.forEach((x) => {
+      if (ow % N2) own.push(x[0]);
+      if (we % N2) wl.push(x[0]);
+      ow /= N2;
+      we /= N2;
+    });
+    o.bhown = JSON.stringify(own);
+    o.bhwear = JSON.stringify(wl);
+    const av = n(p[10]);
+    o.bhav = JSON.stringify({ hs: Math.floor(av / 20), hc: Math.floor(av / 5) % 4, dc: av % 5 });
+    let pv = n(p[11]);
+    if (pv) {
+      pv--;
+      const t = pv % 4;
+      pv = Math.floor(pv / 4);
+      const hap = pv % 101;
+      pv = Math.floor(pv / 101);
+      const full = pv % 101;
+      o.bhpet = JSON.stringify({ t, xp: Math.floor(pv / 101), full, hap, last: todayS() });
+    }
+    const stk = [];
+    ALLE.forEach((e) => {
+      if (sk % N2) stk.push(e);
+      sk /= N2;
+    });
+    o.bhstk = JSON.stringify(stk);
+    return o;
+  }, readAny2 = function(c) {
+    const s = readShort2(c);
+    if (s) return s;
+    const t = String(c || "").replace(/\s+/g, "");
+    return /BHTA1:/i.test(t) ? readCode2(t.slice(t.search(/BHTA1:/i))) : null;
   }, backupHTML2 = function() {
-    return '<p class="note" style="text-align:left;margin:8px 0">Muốn chuyển sang máy khác: ở máy cũ bấm <b>Lấy mã sao lưu</b>, gửi mã qua Zalo, rồi ở máy mới dán mã vào ô bên dưới và bấm <b>Khôi phục</b>.</p>\n  <div class="row"><button class="big" id="bk">📤 Lấy mã sao lưu</button></div><textarea class="inp bkt" id="bkt" readonly hidden></textarea><div class="note" id="bkm"></div>\n  <textarea class="inp bkt" id="bki" placeholder="Dán mã sao lưu vào đây (bắt đầu bằng BHTA1:)"></textarea><div class="row" style="margin-top:8px"><button class="big gr" id="bkr">📥 Khôi phục</button></div><div class="note" id="bkn"></div>';
-  }, bindBackup2 = function() {
-    $("bk").onclick = () => {
-      const c = backupCode2(), t = $("bkt");
-      t.hidden = false;
-      t.value = c;
-      t.focus();
-      t.select();
-      const ok = () => {
-        $("bkm").textContent = "✓ Đã sao chép mã. Anh dán vào Zalo hoặc ghi chú để giữ lại nhé.";
-      };
+    return '<p class="note" style="text-align:left;margin:8px 0">Chuyển sang máy khác: ở máy cũ bấm <b>Lấy mã</b> rồi gửi mã (hoặc link) qua Zalo. Ở máy mới mở link đó bằng Safari, hoặc dán mã vào ô dưới rồi bấm <b>Khôi phục</b>.</p>\n  <div class="row"><button class="big" id="bk">📤 Lấy mã sao lưu</button><button class="big lt" id="bks">📲 Gửi link sang máy mới</button></div><div class="sc" id="bkt" hidden></div><div class="note" id="bkm"></div>\n  <textarea class="inp bkt" id="bki" placeholder="Dán mã vào đây (bắt đầu bằng b2-)"></textarea><div class="row" style="margin-top:8px"><button class="big gr" id="bkr">📥 Khôi phục</button></div><div class="note" id="bkn"></div>';
+  }, askRestore2 = function(o) {
+    const n = Object.keys(o).filter((k) => /^bhta\d+$/.test(k) && +o[k] > 0).length;
+    $("bkn").innerHTML = "Mã có <b>".concat(n, " bài đã học</b>, <b>").concat(+o.bhxp || 0, " XP</b>, <b>").concat(+o.bhcoin || 0, ' xu</b>. Tiến độ hiện tại trên máy này sẽ được thay bằng tiến độ trong mã.<div class="row" style="margin-top:8px"><button class="big or" id="bky">✓ Đồng ý khôi phục</button></div>');
+    $("bky").onclick = () => {
       try {
-        navigator.clipboard.writeText(c).then(ok, () => {
-          $("bkm").textContent = "Anh chạm giữ vào ô trên, chọn “Chọn tất cả” rồi “Sao chép”.";
+        Object.keys(localStorage).filter((k) => /^bh/.test(k) && k !== "bhta-voice" && k !== "bhrate").forEach((k) => localStorage.removeItem(k));
+        Object.keys(o).forEach((k) => {
+          if (/^bh/.test(k)) localStorage.setItem(k, String(o[k]));
         });
       } catch (e) {
-        $("bkm").textContent = "Anh chạm giữ vào ô trên, chọn “Chọn tất cả” rồi “Sao chép”.";
+        $("bkn").textContent = "Máy này không cho lưu dữ liệu (có thể đang mở tab ẩn danh).";
+        return;
+      }
+      try {
+        history.replaceState(null, "", location.pathname);
+      } catch (e) {
+      }
+      confetti2();
+      sfx2("win");
+      toast2("Đã khôi phục tiến độ của bé!");
+      setTimeout(home2, 800);
+    };
+  }, bindBackup2 = function() {
+    const copy = (t, okMsg) => {
+      try {
+        navigator.clipboard.writeText(t).then(() => {
+          $("bkm").textContent = okMsg;
+        }, () => {
+          $("bkm").textContent = "Anh chạm giữ vào mã để sao chép nhé.";
+        });
+      } catch (e) {
+        $("bkm").textContent = "Anh chạm giữ vào mã để sao chép nhé.";
+      }
+    };
+    $("bk").onclick = () => {
+      const c = shortCode2(), t = $("bkt");
+      t.hidden = false;
+      t.textContent = c;
+      copy(c, "✓ Đã sao chép mã (" + c.length + " ký tự). Dán vào Zalo để giữ lại nhé.");
+    };
+    $("bks").onclick = () => {
+      const url = location.origin + location.pathname + "#k=" + shortCode2();
+      if (navigator.share) navigator.share({ title: "Bé học tiếng Anh", text: "Mở link này bằng Safari trên máy mới để chuyển tiến độ học:", url }).catch(() => {
+      });
+      else {
+        const t = $("bkt");
+        t.hidden = false;
+        t.textContent = url;
+        copy(url, "✓ Đã sao chép link. Gửi link này sang máy mới rồi mở bằng Safari.");
       }
     };
     $("bkr").onclick = () => {
-      const o = readCode2($("bki").value);
+      const o = readAny2($("bki").value);
       if (!o) {
         $("bkn").textContent = "Mã không đúng. Anh kiểm tra đã dán đủ cả đoạn mã chưa nhé.";
         return;
       }
-      const n = Object.keys(o).filter((k) => /^bhta\d+$/.test(k) && +o[k] > 0).length;
-      $("bkn").innerHTML = "Mã có <b>".concat(n, " bài đã học</b>, <b>").concat(+o.bhxp || 0, " XP</b>, <b>").concat(+o.bhcoin || 0, ' xu</b>. Tiến độ hiện tại trên máy này sẽ được thay bằng tiến độ trong mã.<div class="row" style="margin-top:8px"><button class="big or" id="bky">✓ Đồng ý khôi phục</button></div>');
-      $("bky").onclick = () => {
-        try {
-          Object.keys(localStorage).filter((k) => /^bh/.test(k)).forEach((k) => localStorage.removeItem(k));
-          Object.keys(o).forEach((k) => {
-            if (/^bh/.test(k)) localStorage.setItem(k, String(o[k]));
-          });
-        } catch (e) {
-          $("bkn").textContent = "Máy này không cho lưu dữ liệu (có thể đang mở tab ẩn danh).";
-          return;
-        }
-        confetti2();
-        sfx2("win");
-        toast2("Đã khôi phục tiến độ của bé!");
-        setTimeout(home2, 800);
-      };
+      askRestore2(o);
     };
+    const h = decodeURIComponent(location.hash || "");
+    if (/^#k=/.test(h)) {
+      const o = readShort2(h.slice(3));
+      if (o) {
+        const d = $("bkd");
+        d.open = true;
+        $("bki").value = h.slice(3);
+        askRestore2(o);
+        setTimeout(() => d.scrollIntoView({ block: "start" }), 100);
+      }
+    }
   }, finish2 = function() {
     store.set("bhfood", store.get("bhfood") + 2);
     if (lsJ("bhpet", null)) setTimeout(() => toast2("+2 🍎 thức ăn cho thú cưng!"), 900);
@@ -3617,7 +3719,7 @@ try{
     $("home").onclick = home2;
     say2("Great job!");
   };
-  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, hear = hear2, record = record2, showScore = showScore2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, backupHTML = backupHTML2, bindBackup = bindBackup2, finish = finish2;
+  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, hear = hear2, record = record2, showScore = showScore2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, finish = finish2;
   const RAW = [
     { lv: 0, name: "Đồ chơi của bé", d: ["ball|⚽|bɔːl|quả bóng|ball|0|I can kick the ball.", "bike|🚲|baɪk|xe đạp|bike|0|I ride my bike to school.", "book|📖|bʊk|quyển sách|book|0|This is my book.", "kite|🪁|kaɪt|con diều|kite|0|I fly a kite in the park."] },
     { lv: 0, name: "Con vật", d: ["cat|🐱|kæt|con mèo|cat|0|The cat is sleeping.", "dog|🐶|dɔːɡ|con chó|dog|0|My dog can run fast.", "fish|🐟|fɪʃ|con cá|fish|0|The fish can swim.", "duck|🦆|dʌk|con vịt|duck|0|The duck is in the pond."] },
@@ -4171,6 +4273,19 @@ try{
     ["💰", "100", "100 xu", 7, (s) => store.set("bhcoin", store.get("bhcoin") + 100)]
   ];
   const canSpin = () => lsGet("bhspin") !== todayS() || store.get("bhspinx") > 0;
+  const ALLE = (() => {
+    const s = [];
+    UNITS.forEach((u) => u.words.forEach((w) => {
+      if (!s.includes(w.e)) s.push(w.e);
+    }));
+    return s;
+  })();
+  const BI = typeof BigInt === "function", N0 = BI ? BigInt(0) : 0, N2 = BI ? BigInt(2) : 2, N4 = BI ? BigInt(4) : 4, N36 = BI ? BigInt(36) : 36;
+  const pB = (s) => {
+    let r = N0;
+    for (const ch of s) r = r * N36 + BigInt(parseInt(ch, 36));
+    return r;
+  };
   new MutationObserver(dress2).observe(app, { childList: true, subtree: true });
   home2();
 }
