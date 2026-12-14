@@ -195,6 +195,22 @@ svg[data-av] .tails{transform-box:view-box;transform-origin:30px 24px;animation:
 .pot>span{position:absolute;top:-34px;font-size:40px;opacity:.25}.pot.done>span{opacity:1;animation:pulse 1s 2}
 .pot #pin{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font-size:30px}.pot #pin i{font-style:normal;animation:drop .5s}
 @keyframes drop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+#sfx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}#sfx i{position:absolute;top:-40px;font-style:normal;opacity:.75;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,-5vh) rotate(0)}50%{transform:translate(18px,50vh) rotate(160deg)}100%{transform:translate(-12px,108vh) rotate(320deg)}}
+@media (prefers-reduced-motion:reduce){#sfx{display:none}}
+.app{position:relative;z-index:1}
+body.se-xmas{background:linear-gradient(180deg,#0f3b2e 0,#1d5a45 220px,#cfe6ff 520px) fixed;--bg:#d8ecff}
+body.se-ny{background:linear-gradient(180deg,#141a46 0,#2c2f7a 240px,#cfe6ff 540px) fixed}
+body.se-tet{background:linear-gradient(180deg,#b3121b 0,#e8453c 220px,#ffe6c7 520px) fixed;--bg:#ffe6c7}
+body.se-kids{background:linear-gradient(180deg,#ffd1ec 0,#cfe6ff 420px) fixed}
+body.se-moon{background:linear-gradient(180deg,#1b1f4b 0,#3a3f8f 240px,#ffe9b8 540px) fixed}
+body.se-boo{background:linear-gradient(180deg,#2a1640 0,#4b2a6e 240px,#ffd9b0 540px) fixed}
+.secard{margin-top:12px;padding:14px;border-radius:22px;border:3px solid var(--line);background:#fff;box-shadow:0 5px 0 var(--line)}
+.seh{display:flex;align-items:center;gap:10px}.seh>span:nth-child(2){flex:1}.seh b{display:block;font-size:21px}.seh small{opacity:.8}.sei{font-size:46px;animation:pulse 2s infinite}
+.se-c-xmas{background:linear-gradient(135deg,#fff 0,#ffe3e0 100%);border-color:#b3121b;box-shadow:0 5px 0 #0f6b3e}
+.se-c-tet{background:linear-gradient(135deg,#fff3d6,#ffd3c2);border-color:#b3121b;box-shadow:0 5px 0 #b3121b}
+.se-c-ny{background:linear-gradient(135deg,#eef0ff,#ffeaf7)}.se-c-moon{background:linear-gradient(135deg,#fff6d6,#ffe1b0)}.se-c-boo{background:linear-gradient(135deg,#ffe8cc,#eadcff)}.se-c-kids{background:linear-gradient(135deg,#ffe3f3,#e3f0ff)}
+.nomic{display:flex;flex-direction:column;gap:8px;align-items:center;padding:12px;border-radius:16px;background:#fff4e0;border:2px solid #ffb35c;margin-top:6px;text-align:center}.nomic b{font-size:17px}.nomic a{text-decoration:none;display:inline-block}
 .note{font-size:15px;opacity:.8;text-align:center;margin-top:8px}
 .lvl{font-size:24px;margin:22px 0 4px;text-align:left}
 .unit{display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 10px;padding:10px 16px}
@@ -307,7 +323,7 @@ try{
     };
     const known = (lv) => place >= 2 && lv === 0 || place >= 3 && lv === 1;
     const badges = UNITS.map((u, i) => store.get("bhbadge" + i) ? '<span title="'.concat(u.name, '">🏅').concat(u.words[0].e, "</span>") : "").join(""), stk = lsJ("bhstk", []);
-    app.innerHTML = '<div class="hud"><button class="avt big" id="avh" aria-label="Avatar">'.concat(avatarSVG2(70), '</button><div class="hx"><b>Cấp ').concat(L, " · ").concat(RANKS[Math.min(L - 1, RANKS.length - 1)], '</b><div class="track"><div class="fill" style="width:').concat(xp % 300 / 3, '%;background:var(--org)"></div></div><small>').concat(xp, " XP · còn ").concat(300 - xp % 300, ' XP lên cấp · <b style="color:var(--org)">🪙 ').concat(store.get("bhcoin"), ' xu</b></small></div><div class="fire">🔥 ').concat(st, '<small>ngày liên tiếp</small></div></div>\n  <div class="say">').concat(MASCOT, '<div class="bub"><span>').concat(nDue ? "Hello! Hôm nay mình ôn ".concat(nDue, " từ con hay quên trước nhé!") : place ? "Hello! Sẵn sàng phiêu lưu tiếp chưa nào?" : "Hello! Mình là Mo. Làm bài kiểm tra nhỏ để Mo biết trình độ của con nhé!", '</span><button class="spk" id="hi">🔊</button></div></div>\n  ').concat(journeyHomeCard2(), '\n  <button class="grc" id="grl"><span>📘</span><b>Thư viện ngữ pháp</b><small>').concat(GRAM.length, ' bài · học tự do</small></button>\n  <div class="card2"><b>🎯 Nhiệm vụ hôm nay</b>').concat(QUESTS.map(([k, n, l]) => '<div class="qrow"><span>'.concat(l, "</span><b>").concat(Math.min(q[k] || 0, n), "/").concat(n, " ").concat((q[k] || 0) >= n ? "✅" : "", "</b></div>")).join(""), "\n   ").concat(questDone(q) && !q.claimed ? '<button class="big gr" id="qc" style="width:100%;margin-top:8px">🎁 Mở rương nhiệm vụ</button>' : q.claimed ? '<p class="note" style="margin:6px 0 0">Đã nhận rương hôm nay. Mai quay lại nhé!</p>' : "", '</div>\n  <div class="row" style="margin-top:12px">').concat(nDue ? '<button class="big or" id="rv">🔁 Ôn từ khó ('.concat(nDue, ")</button>") : "").concat(place ? "" : '<button class="big" id="pt">📝 Kiểm tra đầu vào</button>', "</div>\n  ").concat((() => {
+    app.innerHTML = '<div class="hud"><button class="avt big" id="avh" aria-label="Avatar">'.concat(avatarSVG2(70), '</button><div class="hx"><b>Cấp ').concat(L, " · ").concat(RANKS[Math.min(L - 1, RANKS.length - 1)], '</b><div class="track"><div class="fill" style="width:').concat(xp % 300 / 3, '%;background:var(--org)"></div></div><small>').concat(xp, " XP · còn ").concat(300 - xp % 300, ' XP lên cấp · <b style="color:var(--org)">🪙 ').concat(store.get("bhcoin"), ' xu</b></small></div><div class="fire">🔥 ').concat(st, '<small>ngày liên tiếp</small></div></div>\n  <div class="say">').concat(MASCOT, '<div class="bub"><span>').concat(nDue ? "Hello! Hôm nay mình ôn ".concat(nDue, " từ con hay quên trước nhé!") : place ? "Hello! Sẵn sàng phiêu lưu tiếp chưa nào?" : "Hello! Mình là Mo. Làm bài kiểm tra nhỏ để Mo biết trình độ của con nhé!", '</span><button class="spk" id="hi">🔊</button></div></div>\n  ').concat(seasonCard2(), "\n  ").concat(journeyHomeCard2(), '\n  <button class="grc" id="grl"><span>📘</span><b>Thư viện ngữ pháp</b><small>').concat(GRAM.length, ' bài · học tự do</small></button>\n  <div class="card2"><b>🎯 Nhiệm vụ hôm nay</b>').concat(QUESTS.map(([k, n, l]) => '<div class="qrow"><span>'.concat(l, "</span><b>").concat(Math.min(q[k] || 0, n), "/").concat(n, " ").concat((q[k] || 0) >= n ? "✅" : "", "</b></div>")).join(""), "\n   ").concat(questDone(q) && !q.claimed ? '<button class="big gr" id="qc" style="width:100%;margin-top:8px">🎁 Mở rương nhiệm vụ</button>' : q.claimed ? '<p class="note" style="margin:6px 0 0">Đã nhận rương hôm nay. Mai quay lại nhé!</p>' : "", '</div>\n  <div class="row" style="margin-top:12px">').concat(nDue ? '<button class="big or" id="rv">🔁 Ôn từ khó ('.concat(nDue, ")</button>") : "").concat(place ? "" : '<button class="big" id="pt">📝 Kiểm tra đầu vào</button>', "</div>\n  ").concat((() => {
       const pt = getPet2();
       return '<div class="duo2"><button class="hc" id="hpet"><span class="big2">'.concat(pt ? petEmoji(pt) : "🥚", "</span><b>Thú cưng</b><small>").concat(pt ? pt.full < 40 ? "Đang đói! 🍖" : pt.hap < 40 ? "Muốn chơi! ⚽" : "Đang vui 💖" : "Nhận trứng thôi!", " · 🍎 ").concat(store.get("bhfood"), '</small></button><button class="hc" id="hwh"><span class="big2').concat(canSpin() ? " spinme" : "", '">🎡</span><b>Vòng quay</b><small>').concat(canSpin() ? "Có lượt quay!" : "Mai quay tiếp", "</small></button></div>");
     })(), '\n  <div class="card2"><b>🎪 Khu vui chơi</b> <small class="note">dùng từ con đã học</small><div class="zbtns"><button class="zbtn" data-z="speak"><span>🗣️</span>Khu luyện nói<small>8 trò nói</small></button><button class="zbtn" data-z="listen"><span>👂</span>Khu luyện nghe<small>12 trò nghe</small></button></div><div class="pg">').concat(PLAYS.map(([g, e, n]) => '<button data-g="'.concat(g, '"><span>').concat(e, "</span>").concat(n, "</button>")).join(""), "</div></div>\n  ").concat(order.map((lv) => known(lv) ? '<details class="card2"><summary>'.concat(LV[lv][0], " ").concat(LV[lv][1], ' · <b style="color:var(--ok)">Con đã biết ✓</b> (chạm để ôn)</summary>').concat(path(lv), "</details>") : '<h2 class="lvl">'.concat(LV[lv][0], " ").concat(LV[lv][1], "</h2>").concat(path(lv))).join(""), '\n  <details class="card2" id="shopd"><summary>🛍️ Cửa hàng của Mo · 🪙 ').concat(store.get("bhcoin"), " xu</summary>").concat(shopHTML2(), '</details>\n  <details class="card2"><summary>🏆 Bộ sưu tập: ').concat(badges ? badges.split("🏅").length - 1 : 0, " huy hiệu · ").concat(stk.length, ' sticker</summary><div class="coll">').concat(badges || '<span class="note">Hạ trùm cuối bài để nhận huy hiệu</span>', '</div><div class="coll">').concat(stk.join(" ") || "", '</div></details>\n  <details class="card2" id="bkd"><summary>💾 Sao lưu & chuyển máy</summary>').concat(backupHTML2(), '</details>\n  <details class="card2"><summary>⚙️ Âm thanh & micro</summary><div class="row" style="margin-top:10px"><button class="big" id="test">🔊 Thử loa</button><button class="big lt" id="vc"></button><button class="big lt" id="rs"></button></div><div class="row"><button class="big or" id="mt">🎤 Kiểm tra micro</button></div><div class="note" id="mtr"></div>').concat(place ? '<div class="row"><button class="big lt" id="pt">📝 Làm lại kiểm tra đầu vào</button></div>' : "", '</details>\n  <p class="note">Học mỗi ngày để giữ chuỗi 🔥. Hạ trùm cuối bài để nhận rương kho báu và huy hiệu.</p>');
@@ -334,6 +350,8 @@ try{
     };
     if ($("rv")) $("rv").onclick = startReview2;
     $("grl").onclick = grammarPage2;
+    bindSeason2();
+    applySeason2();
     $("hpet").onclick = petPage2;
     $("hwh").onclick = wheelPage2;
     $("hj").onclick = journeyPage2;
@@ -800,8 +818,37 @@ try{
     });
     return { score: Math.max(0, Math.round(best)), miss };
   }, addOverride2 = function(fn) {
+  }, grabDict2 = function() {
+    return new Promise((res) => {
+      try {
+        if (typeof claude === "undefined" || !claude.use) return res(null);
+        claude.use("dictation").then((d) => {
+          if (d && !dict) {
+            dict = d;
+            d.onFinal(({ text }) => sink && sink(text));
+          }
+          res(d || null);
+        }).catch(() => res(null));
+      } catch (e) {
+        res(null);
+      }
+    });
   }, hear2 = function(isSentence, cb) {
-    if (dict) {
+    if (!dict && !nativeOk && !dictTried) {
+      dictTried = true;
+      let stopped = false, inner = null;
+      grabDict2().then(() => {
+        if (stopped) return cb(null, "fatal");
+        inner = hear02(isSentence, cb);
+      });
+      return () => {
+        stopped = true;
+        inner && inner();
+      };
+    }
+    return hear02(isSentence, cb);
+  }, hear02 = function(isSentence, cb) {
+    if (dict && !(nativeOk && !inFrame)) {
       let got = "";
       sink = (t) => {
         got += " " + t;
@@ -816,10 +863,14 @@ try{
         });
       };
       dict.start().then(() => {
-        timer = setTimeout(stop, isSentence ? 8e3 : 5e3);
+        timer = setTimeout(stop, isSentence ? 9e3 : 6e3);
       }).catch((e) => {
         sink = null;
-        if (e && e.code === "not_granted") dict = null;
+        if (e && e.code === "not_granted") {
+          dict = null;
+          dictTried = false;
+        }
+        if (nativeOk) return hear02(isSentence, cb);
         cb(null, "fatal");
       });
       return stop;
@@ -921,8 +972,18 @@ try{
     if (!el) return;
     el.textContent = sc + " điểm";
     el.style.color = sc >= 85 ? "var(--ok)" : sc >= 70 ? "#c98a00" : "var(--org)";
+  }, noMicHTML2 = function() {
+    if (inFrame) {
+      let link = APPURL;
+      try {
+        link += "#k=" + shortCode2();
+      } catch (e) {
+      }
+      return '<div class="nomic"><b>🎤 Micro bị chặn khi mở trong app Claude</b><span>Để máy tự nghe và chấm điểm, mở app bằng Safari (tiến độ, xu, đồ của bé tự chuyển sang):</span><a class="big gr" href="'.concat(link, '" target="_blank" rel="noopener">🧭 Mở bằng Safari</a></div>');
+    }
+    return '<div class="nomic"><b>🎤 Máy chưa nghe được micro</b><span>'.concat(/service-not-allowed/.test(lastErr) ? "Vào Cài đặt → Cài đặt chung → Bàn phím → bật “Đọc chính tả”, rồi mở lại app." : "Vào Cài đặt → Safari → Micrô → “Cho phép”, bật “Đọc chính tả” (Cài đặt chung → Bàn phím), rồi tải lại trang và bấm “Cho phép”.", '</span><button class="big" onclick="location.reload()">🔄 Tải lại trang</button></div>');
   }, parentMode2 = function(target, label) {
-    $("heard").textContent = "Máy này chưa tự nghe được giọng con. Bố mẹ nghe con đọc rồi chấm nhé:";
+    $("heard").innerHTML = noMicHTML2();
     $("mic").outerHTML = '<div class="row" id="pm"><button class="big gr" data-s="100">Chuẩn</button><button class="big" data-s="75" style="background:#c98a00;box-shadow:0 5px 0 #8a5f00">Gần đúng</button><button class="big or" data-s="40">Chưa đúng</button></div>';
     $("pm").querySelectorAll("button").forEach((b) => b.onclick = () => {
       const sc = +b.dataset.s;
@@ -939,10 +1000,6 @@ try{
     });
   }, mic2 = function(target, isSentence, w) {
     const btn = $("mic"), label = isSentence ? target : w.w;
-    if (!dict && !nativeOk) {
-      parentMode2(target, label);
-      return;
-    }
     btn.textContent = "👂 Đang nghe… (bấm để dừng)";
     btn.disabled = false;
     let stop = null;
@@ -953,7 +1010,7 @@ try{
       btn.onclick = () => mic2(target, isSentence, w);
       if (err === "fatal") {
         if (!dict && !nativeOk) parentMode2(target, label);
-        else oops2("Chưa nghe được, con bấm nói lại nhé");
+        else oops2("Máy chưa nghe được, con bấm 🎤 nói lại nhé");
         return;
       }
       tries++;
@@ -1259,7 +1316,7 @@ try{
       setTimeout(() => s.remove(), 3200);
     }
   }, parentBtns2 = function(onScore) {
-    $("heard").innerHTML = 'Máy chưa tự nghe được giọng con. Bố mẹ nghe và chấm: <div class="row" style="margin-top:8px"><button class="big gr" id="pY">✓ Đúng rồi</button><button class="big or" id="pX">✗ Chưa đúng</button></div>';
+    $("heard").innerHTML = noMicHTML2() + '<div class="row" style="margin-top:8px"><button class="big gr" id="pY">✓ Bố mẹ chấm: Đúng</button><button class="big or" id="pX">✗ Chưa đúng</button></div>';
     const m = $("mic");
     if (m) m.style.display = "none";
     $("pY").onclick = () => {
@@ -1271,10 +1328,6 @@ try{
       onScore(40);
     };
   }, talk2 = function(btn, isSentence, judge, onScore) {
-    if (!dict && !nativeOk) {
-      parentBtns2(onScore);
-      return;
-    }
     const label = btn.textContent, h = btn.onclick;
     btn.textContent = "👂 Đang nghe… (chạm để dừng)";
     let stop = null;
@@ -2825,6 +2878,8 @@ try{
     if (k === "cat") return '<path d="M15 19 L17 3 L28 13 Z" fill="'.concat(hc, '" ').concat(S, '/><path d="M45 19 L43 3 L32 13 Z" fill="').concat(hc, '" ').concat(S, '/><path d="M18 15 L19 7 L25 12.5 Z M42 15 L41 7 L35 12.5 Z" fill="#ffb3d1"/>');
     if (k === "bun") return '<ellipse cx="22" cy="4" rx="4.5" ry="11" transform="rotate(-12 22 4)" fill="#fff" '.concat(S, '/><ellipse cx="38" cy="4" rx="4.5" ry="11" transform="rotate(12 38 4)" fill="#fff" ').concat(S, '/><ellipse cx="22" cy="5" rx="2" ry="7.5" transform="rotate(-12 22 5)" fill="#ffb3d1"/><ellipse cx="38" cy="5" rx="2" ry="7.5" transform="rotate(12 38 5)" fill="#ffb3d1"/>');
     if (k === "uni") return '<path d="M26.5 13 L30 -3 L33.5 13 Z" fill="#ffe27a" '.concat(S, '/><path d="M27.5 9 L32.6 7.5 M28.4 4.5 L31.7 3.5" stroke="#e8a400" stroke-width="1.2"/><circle cx="22" cy="13" r="2.4" fill="#ff9fd0" ').concat(S, '/><circle cx="38" cy="13" r="2.4" fill="#b9a6ff" ').concat(S, "/>");
+    if (k === "santa") return '<path d="M16 16 Q20 1 37 3 Q49 5 51 17 Q46 10 39 10.5 Q44 13 44.5 16 Z" fill="#e8453c" '.concat(S, '/><rect x="13.5" y="13" width="33" height="5.5" rx="2.7" fill="#fff" ').concat(S, '/><circle cx="51" cy="18" r="3.2" fill="#fff" ').concat(S, "/>");
+    if (k === "ant") return '<path d="M21 15 L16 3 M17.6 7.5 L11.5 5.5 M18.8 11 L13.5 11.5 M39 15 L44 3 M42.4 7.5 L48.5 5.5 M41.2 11 L46.5 11.5" stroke="'.concat(K, '" stroke-width="4.2" stroke-linecap="round"/><path d="M21 15 L16 3 M17.6 7.5 L11.5 5.5 M18.8 11 L13.5 11.5 M39 15 L44 3 M42.4 7.5 L48.5 5.5 M41.2 11 L46.5 11.5" stroke="#a8703a" stroke-width="2.4" stroke-linecap="round"/>');
     if (k === "tia") return '<path d="M17 15.5 L19.5 8 L24 13 L30 4 L36 13 L40.5 8 L43 15.5 Q30 11.5 17 15.5 Z" fill="#e9eef8" '.concat(S, '/><circle cx="30" cy="9.5" r="2.2" fill="#ff5fa2" ').concat(S, '/><circle cx="21" cy="12" r="1.4" fill="#7fd3ff"/><circle cx="39" cy="12" r="1.4" fill="#7fd3ff"/>');
     if (k === "flw") {
       const F = [[17, 17, "#ff9fd0"], [23, 12.5, "#ffd54a"], [30, 11, "#b9a6ff"], [37, 12.5, "#ff9fd0"], [43, 17, "#ffd54a"]];
@@ -2843,19 +2898,19 @@ try{
   }, bodySVG2 = function(wl, dc) {
     const S = 'stroke="'.concat(K, '" stroke-width="1.6" stroke-linejoin="round"'), SK = "#ffe2cf", P = PK;
     const top = (wl.find((x) => x[3] === "top") || [])[4] || "def", bot = (wl.find((x) => x[3] === "bottom") || [])[4], sho = (wl.find((x) => x[3] === "shoes") || [])[4] || "def", one = top === "def" || ONEP.includes(top);
-    const TC = { def: dc, tee: "#ffd54a", hood: "#ff8fc7", shirt: "#ffffff", swt: "#ff6b6b", dpr: "#c9a7ff", dfl: "#ffe27a", dtu: "#ff9fd0" }[top];
+    const TC = { xsw: "#1f9d55", adai: "#e8453c", def: dc, tee: "#ffd54a", hood: "#ff8fc7", shirt: "#ffffff", swt: "#ff6b6b", dpr: "#c9a7ff", dfl: "#ffe27a", dtu: "#ff9fd0" }[top];
     const legs = '<rect x="20.5" y="80" width="6" height="14" rx="2.5" fill="'.concat(SK, '" ').concat(S, '/><rect x="33.5" y="80" width="6" height="14" rx="2.5" fill="').concat(SK, '" ').concat(S, "/>");
     const shoe = (c) => '<path d="M18 97 Q18 91.5 23.5 91.5 Q28 91.5 28.5 97 Z" fill="'.concat(c, '" ').concat(S, '/><path d="M31.5 97 Q32 91.5 36.5 91.5 Q42 91.5 42 97 Z" fill="').concat(c, '" ').concat(S, "/>");
     const shoes = sho === "sn" ? shoe("#ffffff") + '<path d="M20 94.5 L27 94.5 M33 94.5 L40 94.5" stroke="#ff5fa2" stroke-width="1.6"/>' : sho === "fl" ? shoe("#ff9fd0") + '<circle cx="25.5" cy="92.5" r="1.3" fill="'.concat(P, '"/><circle cx="34.5" cy="92.5" r="1.3" fill="').concat(P, '"/>') : sho === "bt" ? '<path d="M19.5 85 L27 85 L27.5 97 L18 97 Q18 93 19.5 92 Z M33 85 L40.5 85 L40.5 92 Q42 93 42 97 L32.5 97 Z" fill="#8a5a2b" '.concat(S, '/><path d="M19.5 88 L27 88 M33 88 L40.5 88" stroke="#c8915a" stroke-width="1.3"/>') : sho === "sb" ? '<path d="M19.5 85 L27 85 L27.5 97 L18 97 Q18 93 19.5 92 Z M33 85 L40.5 85 L40.5 92 Q42 93 42 97 L32.5 97 Z" fill="#8f5fe8" '.concat(S, "/>") + [[21.5, 88], [25, 91], [22, 94.5], [35, 88], [38.5, 91], [35.5, 94.5]].map(([x, y]) => '<circle cx="'.concat(x, '" cy="').concat(y, '" r=".9" fill="#fff"/>')).join("") : shoe("#e8453c") + '<path d="M21 92.5 L26 92.5 M34 92.5 L39 92.5" stroke="'.concat(K, '" stroke-width="1"/>');
     let bottom = "";
     if (!one) {
-      const b = bot || "dsk";
-      bottom = b === "jn" ? '<path d="M15.5 67 L15 91 L28.5 91 L30 75 L31.5 91 L45 91 L44.5 67 Z" fill="#3f6fd8" '.concat(S, '/><path d="M22 70 L22 90 M38 70 L38 90" stroke="#7fa6ff" stroke-width="1" stroke-dasharray="2 1.5"/>') : b === "sh" ? '<path d="M15.5 67 L15 80 L28.5 80 L30 74 L31.5 80 L45 80 L44.5 67 Z" fill="#ff8f5a" '.concat(S, "/>") : b === "sk" ? '<path d="M15 67 L10 84 Q30 88 50 84 L45 67 Z" fill="#3b4bb3" '.concat(S, '/><path d="M20 68 L17 85 M25 68 L23.5 86 M30 68 L30 86.5 M35 68 L36.5 86 M40 68 L43 85" stroke="#7f8ff0" stroke-width="1"/>') : '<path d="M15 67 L11 83 Q30 87 49 83 L45 67 Z" fill="#4a5bd1" '.concat(S, "/>");
+      const b = bot || (top === "adai" ? "wtr" : "dsk");
+      bottom = b === "jn" ? '<path d="M15.5 67 L15 91 L28.5 91 L30 75 L31.5 91 L45 91 L44.5 67 Z" fill="#3f6fd8" '.concat(S, '/><path d="M22 70 L22 90 M38 70 L38 90" stroke="#7fa6ff" stroke-width="1" stroke-dasharray="2 1.5"/>') : b === "wtr" ? '<path d="M15.5 67 L15 91 L28.5 91 L30 75 L31.5 91 L45 91 L44.5 67 Z" fill="#fff8ec" '.concat(S, "/>") : b === "sh" ? '<path d="M15.5 67 L15 80 L28.5 80 L30 74 L31.5 80 L45 80 L44.5 67 Z" fill="#ff8f5a" '.concat(S, "/>") : b === "sk" ? '<path d="M15 67 L10 84 Q30 88 50 84 L45 67 Z" fill="#3b4bb3" '.concat(S, '/><path d="M20 68 L17 85 M25 68 L23.5 86 M30 68 L30 86.5 M35 68 L36.5 86 M40 68 L43 85" stroke="#7f8ff0" stroke-width="1"/>') : '<path d="M15 67 L11 83 Q30 87 49 83 L45 67 Z" fill="#4a5bd1" '.concat(S, "/>");
     }
-    const skirt = top === "dpr" ? '<path d="M15 65 L3 89 Q30 96 57 89 L45 65 Z" fill="#e3d3ff" '.concat(S, '/><path d="M15 65 L9 89 M22 66 L19 92 M30 66 L30 93 M38 66 L41 92 M45 65 L51 89" stroke="#c9a7ff" stroke-width="1"/>') + [[12, 84], [24, 88], [36, 89], [48, 84], [18, 77], [42, 77]].map(([x, y]) => '<path d="M'.concat(x, " ").concat(y - 1.6, " L").concat(x + 0.6, " ").concat(y, " L").concat(x, " ").concat(y + 1.6, " L").concat(x - 0.6, " ").concat(y, ' Z" fill="#fff"/>')).join("") : top === "dfl" ? '<path d="M15 66 L8 86 Q30 91 52 86 L45 66 Z" fill="#ffe27a" '.concat(S, "/>") + [[15, 80], [23, 84], [31, 78], [39, 84], [46, 79], [27, 72], [36, 71]].map(([x, y]) => '<circle cx="'.concat(x, '" cy="').concat(y, '" r="1.6" fill="#ff8f5a"/><circle cx="').concat(x, '" cy="').concat(y, '" r=".6" fill="#fff"/>')).join("") : top === "dtu" ? '<path d="M14 66 Q8 72 6 78 Q12 76 15 80 Q20 74 25 80 Q30 75 35 80 Q40 74 45 80 Q48 76 54 78 Q52 72 46 66 Z" fill="#ffd1ec" '.concat(S, '/><path d="M15 66 Q11 70 9 74 Q15 72 18 75 Q24 70 30 75 Q36 70 42 75 Q45 72 51 74 Q49 70 45 66 Z" fill="#ffb3dd" ').concat(S, "/>") : top === "def" ? '<path d="M14.5 66 L9 84 Q30 89 51 84 L45.5 66 Z" fill="'.concat(dc, '" ').concat(S, '/><path d="M12 80 Q30 85 48 80" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" fill="none"/>') : "";
+    const skirt = top === "adai" ? '<path d="M15.5 66 L14 88 Q21 90 28.5 88 L29 66 Z M31 66 L31.5 88 Q39 90 46 88 L44.5 66 Z" fill="#e8453c" '.concat(S, '/><path d="M18 72 l2 2 l2 -2 l-2 -2 Z M38 72 l2 2 l2 -2 l-2 -2 Z M21 82 l1.6 1.6 l1.6 -1.6 l-1.6 -1.6 Z M37 82 l1.6 1.6 l1.6 -1.6 l-1.6 -1.6 Z" fill="#ffd54a"/>') : top === "dpr" ? '<path d="M15 65 L3 89 Q30 96 57 89 L45 65 Z" fill="#e3d3ff" '.concat(S, '/><path d="M15 65 L9 89 M22 66 L19 92 M30 66 L30 93 M38 66 L41 92 M45 65 L51 89" stroke="#c9a7ff" stroke-width="1"/>') + [[12, 84], [24, 88], [36, 89], [48, 84], [18, 77], [42, 77]].map(([x, y]) => '<path d="M'.concat(x, " ").concat(y - 1.6, " L").concat(x + 0.6, " ").concat(y, " L").concat(x, " ").concat(y + 1.6, " L").concat(x - 0.6, " ").concat(y, ' Z" fill="#fff"/>')).join("") : top === "dfl" ? '<path d="M15 66 L8 86 Q30 91 52 86 L45 66 Z" fill="#ffe27a" '.concat(S, "/>") + [[15, 80], [23, 84], [31, 78], [39, 84], [46, 79], [27, 72], [36, 71]].map(([x, y]) => '<circle cx="'.concat(x, '" cy="').concat(y, '" r="1.6" fill="#ff8f5a"/><circle cx="').concat(x, '" cy="').concat(y, '" r=".6" fill="#fff"/>')).join("") : top === "dtu" ? '<path d="M14 66 Q8 72 6 78 Q12 76 15 80 Q20 74 25 80 Q30 75 35 80 Q40 74 45 80 Q48 76 54 78 Q52 72 46 66 Z" fill="#ffd1ec" '.concat(S, '/><path d="M15 66 Q11 70 9 74 Q15 72 18 75 Q24 70 30 75 Q36 70 42 75 Q45 72 51 74 Q49 70 45 66 Z" fill="#ffb3dd" ').concat(S, "/>") : top === "def" ? '<path d="M14.5 66 L9 84 Q30 89 51 84 L45.5 66 Z" fill="'.concat(dc, '" ').concat(S, '/><path d="M12 80 Q30 85 48 80" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" fill="none"/>') : "";
     const torso = '<path d="M14 70 L13.5 55 Q13 47 30 47 Q47 47 46.5 55 L46 70 Z" fill="'.concat(TC, '" ').concat(S, "/>");
-    const deco = top === "tee" ? '<path d="M30 54 L31.6 57.6 L35.4 57.9 L32.5 60.3 L33.4 64 L30 62 L26.6 64 L27.5 60.3 L24.6 57.9 L28.4 57.6 Z" fill="#ff8f5a" stroke="'.concat(K, '" stroke-width="1"/>') : top === "hood" ? '<path d="M21 47.5 Q30 53 39 47.5" stroke="'.concat(K, '" stroke-width="1.6" fill="#ffb3dd"/><rect x="23" y="60" width="14" height="6" rx="2.5" fill="#ffb3dd" ').concat(S, '/><path d="M27.5 50 L27 56 M32.5 50 L33 56" stroke="#fff" stroke-width="1.2"/>') : top === "shirt" ? '<path d="M19 50 L19 70 M24 48 L24 70 M36 48 L36 70 M41 50 L41 70" stroke="#7fb3ff" stroke-width="1.6"/><path d="M24 47.5 L30 53 L36 47.5" fill="#fff" '.concat(S, '/><circle cx="30" cy="57" r=".9" fill="').concat(K, '"/><circle cx="30" cy="62" r=".9" fill="').concat(K, '"/><circle cx="30" cy="67" r=".9" fill="').concat(K, '"/>') : top === "swt" ? '<path d="M13.6 53 L46.4 53 L46.4 57 L13.6 57 Z" fill="#ffd54a"/><path d="M13.6 57 L46.4 57 L46.3 61 L13.7 61 Z" fill="#7fd37f"/><path d="M13.7 61 L46.3 61 L46.2 65 L13.8 65 Z" fill="#7fb3ff"/><path d="M13.8 65 L46.2 65 L46.1 69.2 L13.9 69.2 Z" fill="#b9a6ff"/>' : top === "def" ? '<path d="M22.5 47.5 Q26 52.5 30 48.5 Q34 52.5 37.5 47.5" fill="#fff" stroke="'.concat(K, '" stroke-width="1.5" stroke-linejoin="round"/><path d="M30 50 l-3.2 -2 0 4 Z M30 50 l3.2 -2 0 4 Z" fill="').concat(P, '" stroke="').concat(K, '" stroke-width="1"/><circle cx="30" cy="50" r="1.1" fill="').concat(P, '"/>') : top === "dpr" ? '<path d="M14 64 L46 64" stroke="#ff9fd0" stroke-width="3"/><circle cx="30" cy="64" r="2.2" fill="#ff5fa2" '.concat(S, '/><path d="M24 48 Q30 52 36 48" stroke="#fff" stroke-width="1.6" fill="none"/>') : top === "dfl" ? '<path d="M22.5 47.5 Q30 52 37.5 47.5" fill="#fff" '.concat(S, '/><circle cx="22" cy="58" r="1.4" fill="#ff8f5a"/><circle cx="38" cy="60" r="1.4" fill="#ff8f5a"/>') : '<path d="M24 48 Q30 52 36 48" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="30" cy="56" r="1.6" fill="#fff"/>';
-    const arms = '<rect x="9.4" y="52" width="6.6" height="15" rx="3.2" fill="'.concat(SK, '" ').concat(S, '/><rect x="44" y="52" width="6.6" height="15" rx="3.2" fill="').concat(SK, '" ').concat(S, '/><circle cx="12.7" cy="67.5" r="3.4" fill="').concat(SK, '" ').concat(S, '/><circle cx="47.3" cy="67.5" r="3.4" fill="').concat(SK, '" ').concat(S, "/>") + (top === "hood" || top === "swt" || top === "shirt" ? '<rect x="9.4" y="51" width="6.6" height="13" rx="3.2" fill="'.concat(TC, '" ').concat(S, '/><rect x="44" y="51" width="6.6" height="13" rx="3.2" fill="').concat(TC, '" ').concat(S, "/>") : "") + '<circle cx="16.5" cy="52" r="4.2" fill="'.concat(TC, '" stroke="').concat(K, '" stroke-width="1.8"/><circle cx="43.5" cy="52" r="4.2" fill="').concat(TC, '" stroke="').concat(K, '" stroke-width="1.8"/>');
+    const deco = top === "xsw" ? '<path d="M14 56 l4 3 l4 -3 l4 3 l4 -3 l4 3 l4 -3 l4 3 l4 -3" stroke="#fff" stroke-width="1.5" fill="none"/><path d="M30 58.5 L35 66 L25 66 Z" fill="#0b6b35" stroke="#fff" stroke-width="1"/><circle cx="30" cy="58" r="1.3" fill="#ffd54a"/><circle cx="28" cy="63" r=".9" fill="#ff5f5f"/><circle cx="32" cy="64" r=".9" fill="#ffd54a"/>' : top === "adai" ? '<path d="M25 47.5 L25 50.5 Q30 52 35 50.5 L35 47.5" fill="#e8453c" '.concat(S, '/><path d="M30 51.5 Q37 53 38.5 58" stroke="#ffd54a" stroke-width="1.4" fill="none"/><circle cx="24" cy="60" r="2.2" fill="#ffd54a"/><circle cx="36" cy="64" r="2.2" fill="#ffd54a"/>') : top === "tee" ? '<path d="M30 54 L31.6 57.6 L35.4 57.9 L32.5 60.3 L33.4 64 L30 62 L26.6 64 L27.5 60.3 L24.6 57.9 L28.4 57.6 Z" fill="#ff8f5a" stroke="'.concat(K, '" stroke-width="1"/>') : top === "hood" ? '<path d="M21 47.5 Q30 53 39 47.5" stroke="'.concat(K, '" stroke-width="1.6" fill="#ffb3dd"/><rect x="23" y="60" width="14" height="6" rx="2.5" fill="#ffb3dd" ').concat(S, '/><path d="M27.5 50 L27 56 M32.5 50 L33 56" stroke="#fff" stroke-width="1.2"/>') : top === "shirt" ? '<path d="M19 50 L19 70 M24 48 L24 70 M36 48 L36 70 M41 50 L41 70" stroke="#7fb3ff" stroke-width="1.6"/><path d="M24 47.5 L30 53 L36 47.5" fill="#fff" '.concat(S, '/><circle cx="30" cy="57" r=".9" fill="').concat(K, '"/><circle cx="30" cy="62" r=".9" fill="').concat(K, '"/><circle cx="30" cy="67" r=".9" fill="').concat(K, '"/>') : top === "swt" ? '<path d="M13.6 53 L46.4 53 L46.4 57 L13.6 57 Z" fill="#ffd54a"/><path d="M13.6 57 L46.4 57 L46.3 61 L13.7 61 Z" fill="#7fd37f"/><path d="M13.7 61 L46.3 61 L46.2 65 L13.8 65 Z" fill="#7fb3ff"/><path d="M13.8 65 L46.2 65 L46.1 69.2 L13.9 69.2 Z" fill="#b9a6ff"/>' : top === "def" ? '<path d="M22.5 47.5 Q26 52.5 30 48.5 Q34 52.5 37.5 47.5" fill="#fff" stroke="'.concat(K, '" stroke-width="1.5" stroke-linejoin="round"/><path d="M30 50 l-3.2 -2 0 4 Z M30 50 l3.2 -2 0 4 Z" fill="').concat(P, '" stroke="').concat(K, '" stroke-width="1"/><circle cx="30" cy="50" r="1.1" fill="').concat(P, '"/>') : top === "dpr" ? '<path d="M14 64 L46 64" stroke="#ff9fd0" stroke-width="3"/><circle cx="30" cy="64" r="2.2" fill="#ff5fa2" '.concat(S, '/><path d="M24 48 Q30 52 36 48" stroke="#fff" stroke-width="1.6" fill="none"/>') : top === "dfl" ? '<path d="M22.5 47.5 Q30 52 37.5 47.5" fill="#fff" '.concat(S, '/><circle cx="22" cy="58" r="1.4" fill="#ff8f5a"/><circle cx="38" cy="60" r="1.4" fill="#ff8f5a"/>') : '<path d="M24 48 Q30 52 36 48" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="30" cy="56" r="1.6" fill="#fff"/>';
+    const arms = '<rect x="9.4" y="52" width="6.6" height="15" rx="3.2" fill="'.concat(SK, '" ').concat(S, '/><rect x="44" y="52" width="6.6" height="15" rx="3.2" fill="').concat(SK, '" ').concat(S, '/><circle cx="12.7" cy="67.5" r="3.4" fill="').concat(SK, '" ').concat(S, '/><circle cx="47.3" cy="67.5" r="3.4" fill="').concat(SK, '" ').concat(S, "/>") + (top === "hood" || top === "swt" || top === "shirt" || top === "xsw" || top === "adai" ? '<rect x="9.4" y="51" width="6.6" height="13" rx="3.2" fill="'.concat(TC, '" ').concat(S, '/><rect x="44" y="51" width="6.6" height="13" rx="3.2" fill="').concat(TC, '" ').concat(S, "/>") : "") + '<circle cx="16.5" cy="52" r="4.2" fill="'.concat(TC, '" stroke="').concat(K, '" stroke-width="1.8"/><circle cx="43.5" cy="52" r="4.2" fill="').concat(TC, '" stroke="').concat(K, '" stroke-width="1.8"/>');
     return "".concat(legs).concat(shoes).concat(bottom).concat(skirt, '<rect x="26.5" y="43" width="7" height="5" fill="#ffd2bb"/>').concat(arms).concat(torso).concat(deco);
   }, avatarSVG2 = function(sz, full) {
     const a = lsJ("bhav", { hs: 0, hc: 0, dc: 0 }), hc = AV_HC[a.hc] || AV_HC[0], dc = AV_DC[a.dc] || AV_DC[0], P = PK;
@@ -2882,7 +2937,7 @@ try{
     });
   }, shopHTML2 = function() {
     const own = lsJ("bhown", []), wl = wearing2(), coin = store.get("bhcoin"), a = lsJ("bhav", { hs: 0, hc: 0, dc: 0 });
-    const groups = ["Áo", "Váy liền", "Chân váy & quần", "Giày dép"].concat([...new Set(ITEMS.map((x) => x[5]))].filter((g) => !["Áo", "Váy liền", "Chân váy & quần", "Giày dép"].includes(g)));
+    const groups = ["Lễ hội", "Áo", "Váy liền", "Chân váy & quần", "Giày dép"].concat([...new Set(ITEMS.map((x) => x[5]))].filter((g) => !["Lễ hội", "Áo", "Váy liền", "Chân váy & quần", "Giày dép"].includes(g)));
     return '<div class="avbox">'.concat(avatarSVG2(190, 1), '<div><b>Avatar của con</b><p class="note" style="margin:4px 0 0;text-align:left">Mua áo, váy, quần, giày và phụ kiện bằng xu. Mỗi chỗ mặc được 1 món; chạm món đang mặc để tháo ra. Học chăm để có nhiều xu nhé!</p></div></div>\n   <div class="wd"><b>Kiểu tóc</b><div>').concat(AV_HS.map((n, i) => '<button class="ch'.concat(a.hs === i ? " on" : "", '" data-k="hs" data-v="').concat(i, '">').concat(n, "</button>")).join(""), '</div></div>\n   <div class="wd"><b>Màu tóc</b><div>').concat(AV_HC.map((c, i) => '<button class="dot'.concat(a.hc === i ? " on" : "", '" data-k="hc" data-v="').concat(i, '" style="background:').concat(c, '" aria-label="Màu tóc ').concat(i + 1, '"></button>')).join(""), '</div></div>\n   <div class="wd"><b>Màu váy</b><div>').concat(AV_DC.map((c, i) => '<button class="dot'.concat(a.dc === i ? " on" : "", '" data-k="dc" data-v="').concat(i, '" style="background:').concat(c, '" aria-label="Màu váy ').concat(i + 1, '"></button>')).join(""), "</div></div>\n   ").concat(groups.map((g) => '<div class="wd"><b>'.concat(g, '</b></div><div class="shop">').concat(ITEMS.filter((x) => x[5] === g).map(([e, n, p]) => {
       const has = own.includes(e), on = wl.includes(e);
       return '<button class="si'.concat(on ? " on" : "", '" data-e="').concat(e, '"><span>').concat(e, "</span><small>").concat(n, "</small><b>").concat(on ? "✓ Đang đeo" : has ? "Đeo" : "🪙 ".concat(p), "</b></button>");
@@ -4166,6 +4221,20 @@ try{
       }
       setTimeout(() => toast2(msg), 1600);
     }
+    if (seFree != null) {
+      const k = seFree;
+      seFree = null;
+      const y = (/* @__PURE__ */ new Date()).getFullYear(), s3 = Math.max(1, Math.min(3, Math.round(stars / Math.max(1, steps.length) * 3)));
+      if (s3 > store.get("bhsl_" + k + y)) store.set("bhsl_" + k + y, s3);
+      store.set("bhfood", store.get("bhfood") + 2);
+      questAdd2("lesson");
+      app.innerHTML = '<div class="stage" style="text-align:center;margin-top:20px">'.concat(MASCOT.replace(/58/g, "100")).concat(avatarSVG2(150, 1), '<div style="font-size:50px">').concat("⭐".repeat(s3)).concat("☆".repeat(3 - s3), '</div><h2 style="font-size:28px;margin:4px 0">').concat(SEASONS[k].hi, "</h2><p>Xong bài ").concat(esc(SEASONS[k].name), ' · <b style="color:var(--org)">+').concat(gained, ' XP</b> · +2 🍎</p><button class="next" id="home">Về trang chủ</button></div>');
+      confetti2();
+      sfx2("win");
+      say2(SEASONS[k].hi);
+      $("home").onclick = home2;
+      return;
+    }
     if (grFree != null) {
       const gi = grFree;
       grFree = null;
@@ -4325,8 +4394,101 @@ try{
       });
     };
     step();
+  }, seasonKey2 = function(d) {
+    d = d || /* @__PURE__ */ new Date();
+    const y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+    try {
+      const q = (location.search.match(/[?&]theme=(\w+)/) || [])[1];
+      if (q) return SEASONS[q] ? q : null;
+    } catch (e) {
+    }
+    if (lsGet("bhfx") === "off") return null;
+    const t = new Date(y, m - 1, day).getTime(), near = (ar, before, after) => {
+      if (!ar) return false;
+      const c = new Date(y, ar[0] - 1, ar[1]).getTime();
+      return t >= c - before * 864e5 && t <= c + after * 864e5;
+    };
+    if (near(TET[y], 14, 10)) return "tet";
+    if (m === 12 && day >= 1 && day <= 27) return "xmas";
+    if (m === 12 && day >= 28 || m === 1 && day <= 5) return "ny";
+    if (m === 5 && day >= 28 || m === 6 && day <= 3) return "kids";
+    if (near(MIDA[y], 10, 2)) return "moon";
+    if (m === 10 && day >= 24) return "boo";
+    return null;
+  }, applySeason2 = function() {
+    const k = seasonKey2();
+    document.body.className = document.body.className.replace(/\bse-\w+/g, "").trim();
+    const old = document.getElementById("sfx");
+    if (old) old.remove();
+    if (!k) return;
+    document.body.classList.add("se-" + k);
+    const S = SEASONS[k], L = document.createElement("div");
+    L.id = "sfx";
+    L.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 16; i++) {
+      const e = document.createElement("i");
+      e.textContent = S.fx[i % S.fx.length];
+      e.style.left = (i * 6.3 + Math.random() * 4) % 100 + "%";
+      e.style.animationDuration = 9 + Math.random() * 9 + "s";
+      e.style.animationDelay = -Math.random() * 15 + "s";
+      e.style.fontSize = (14 + Math.random() * 16 | 0) + "px";
+      L.appendChild(e);
+    }
+    document.body.appendChild(L);
+  }, seasonCard2 = function() {
+    const k = seasonKey2();
+    if (!k) return "";
+    const S = SEASONS[k], y = (/* @__PURE__ */ new Date()).getFullYear(), gk = "bhsg_" + k + y, got = lsGet(gk);
+    const best = store.get("bhsl_" + k + y);
+    return '<div class="secard se-c-'.concat(k, '"><div class="seh"><span class="sei">').concat(S.icon, "</span><span><b>").concat(S.hi, "</b><small>").concat(S.vi, '</small></span><button class="spk" id="sehi">🔊</button></div>\n   <div class="row" style="margin-top:8px"><button class="big gr" id="sel">').concat(S.icon, " Bài học ").concat(S.name, " ").concat(best ? "⭐".repeat(best) : "", "</button>").concat(got ? "" : '<button class="big or" id="seg">'.concat(S.giftT, " +").concat(S.gift, " xu</button>"), "</div></div>");
+  }, bindSeason2 = function() {
+    const k = seasonKey2();
+    if (!k) return;
+    const S = SEASONS[k], y = (/* @__PURE__ */ new Date()).getFullYear();
+    if ($("sehi")) $("sehi").onclick = () => say2(S.hi);
+    if ($("sel")) $("sel").onclick = startSeason2;
+    if ($("seg")) $("seg").onclick = () => {
+      (() => {
+        try {
+          localStorage.setItem("bhsg_" + k + y, "1");
+        } catch (e) {
+        }
+      })();
+      store.set("bhcoin", store.get("bhcoin") + S.gift);
+      confetti2();
+      sfx2("win");
+      say2(S.hi);
+      toast2("".concat(S.giftT, ": +").concat(S.gift, " xu! ").concat(S.vi));
+      setTimeout(home2, 1200);
+    };
+  }, startSeason2 = function() {
+    const k = seasonKey2();
+    if (!k) return home2();
+    const S = SEASONS[k];
+    const words = S.words.map((x) => {
+      const [w, e, ipa, vi, syl, st, ex] = x.split("|");
+      return { w, e, ipa: "/" + ipa + "/", vi, sy: syl.split("-"), st: +st, ex };
+    });
+    seFree = k;
+    jday = null;
+    review = null;
+    play = null;
+    grFree = null;
+    UI = -4;
+    U = { name: S.icon + " " + S.name, lv: 5, words };
+    steps = [["learn"], ["speak", words[0]], ["listen", words[1]], ["memory"], ["speakS", words[2]], ["bingo"], ["puzzle"], ["spellListen"], ["quiz"], ["speak", words[3]], ["race"]];
+    idx = 0;
+    stars = 0;
+    firstOk = 0;
+    firstTotal = 0;
+    pron = [];
+    combo = 0;
+    gained = 0;
+    t0 = Date.now();
+    markDay2();
+    show2();
   };
-  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, hear = hear2, record = record2, showScore = showScore2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, wrongSents = wrongSents2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2;
+  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, grabDict = grabDict2, hear = hear2, hear0 = hear02, record = record2, showScore = showScore2, noMicHTML = noMicHTML2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, wrongSents = wrongSents2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2, seasonKey = seasonKey2, applySeason = applySeason2, seasonCard = seasonCard2, bindSeason = bindSeason2, startSeason = startSeason2;
   const RAW = [
     { lv: 0, name: "Đồ chơi của bé", d: ["ball|⚽|bɔːl|quả bóng|ball|0|I can kick the ball.", "bike|🚲|baɪk|xe đạp|bike|0|I ride my bike to school.", "book|📖|bʊk|quyển sách|book|0|This is my book.", "kite|🪁|kaɪt|con diều|kite|0|I fly a kite in the park."] },
     { lv: 0, name: "Con vật", d: ["cat|🐱|kæt|con mèo|cat|0|The cat is sleeping.", "dog|🐶|dɔːɡ|con chó|dog|0|My dog can run fast.", "fish|🐟|fɪʃ|con cá|fish|0|The fish can swim.", "duck|🦆|dʌk|con vịt|duck|0|The duck is in the pond."] },
@@ -4465,6 +4627,8 @@ try{
   const sim = (a, b) => 1 - lev2(a, b) / Math.max(a.length, b.length, 1);
   const same = (h, x) => h === x || h.replace(/s$/, "") === x.replace(/s$/, "");
   let talkFail = 0;
+  const APPURL = "https://gasitinhdxt007-cyber.github.io/be-hoc-tieng-anh/";
+  let dictTried = false;
   let tries = 0;
   let ac = null;
   document.addEventListener("pointerdown", () => {
@@ -4752,7 +4916,12 @@ try{
     ["👟", "Giày thể thao", 40, "shoes", "sn", "Giày dép"],
     ["🩰", "Giày búp bê", 45, "shoes", "fl", "Giày dép"],
     ["🥾", "Bốt nâu", 50, "shoes", "bt", "Giày dép"],
-    ["👢", "Bốt lấp lánh", 90, "shoes", "sb", "Giày dép"]
+    ["👢", "Bốt lấp lánh", 90, "shoes", "sb", "Giày dép"],
+    ["🎅", "Mũ ông già Noel", 60, "hat", "santa", "Lễ hội"],
+    ["🦌", "Sừng tuần lộc", 60, "hat", "ant", "Lễ hội"],
+    ["🎄", "Áo len Giáng sinh", 80, "top", "xsw", "Lễ hội"],
+    ["🧧", "Áo dài đỏ ngày Tết", 120, "top", "adai", "Lễ hội"],
+    ["🏮", "Đèn lồng", 40, "hand", null, "Lễ hội"]
   ];
   const ONEP = ["dpr", "dfl", "dtu"];
   const itemOf = (e) => ITEMS.find((x) => x[0] === e);
@@ -5151,6 +5320,71 @@ try{
     { n: "Sinh tố", e: "🥤", steps: [["First, pour some milk into the blender.", "🥛"], ["Next, add a banana.", "🍌"], ["Then, add some strawberries.", "🍓"], ["Finally, put in some ice.", "🧊"]] },
     { n: "Bữa sáng", e: "🍳", steps: [["First, crack an egg into the pan.", "🥚"], ["Next, cook some bacon.", "🥓"], ["Then, make some toast.", "🍞"], ["Finally, pour a glass of orange juice.", "🧃"]] }
   ];
+  const TET = { 2026: [2, 17], 2027: [2, 6], 2028: [1, 26], 2029: [2, 13], 2030: [2, 3], 2031: [1, 23], 2032: [2, 11] };
+  const MIDA = { 2026: [9, 25], 2027: [9, 15], 2028: [10, 3], 2029: [9, 22], 2030: [9, 12], 2031: [10, 1], 2032: [9, 19] };
+  const SEASONS = {
+    xmas: {
+      name: "Giáng sinh",
+      icon: "🎄",
+      hi: "Merry Christmas!",
+      vi: "Giáng sinh vui vẻ!",
+      fx: ["❄️", "❅", "❆", "⭐", "❄️"],
+      gift: 50,
+      giftT: "🎁 Quà Giáng sinh",
+      words: ["Christmas|🎄|ˈkrɪsməs|Giáng sinh|Christ-mas|0|Merry Christmas to you!", "Santa|🎅|ˈsæntə|ông già Noel|San-ta|0|Santa brings gifts to children.", "reindeer|🦌|ˈreɪndɪr|tuần lộc|rein-deer|0|The reindeer pulls the sleigh.", "snowman|⛄|ˈsnoʊmæn|người tuyết|snow-man|0|We build a big snowman.", "gift|🎁|ɡɪft|món quà|gift|0|I open my gift on Christmas morning.", "star|🌟|stɑːr|ngôi sao|star|0|There is a star on the tree.", "bell|🔔|bel|cái chuông|bell|0|The bell rings ding dong.", "candle|🕯️|ˈkændl|cây nến|can-dle|0|Light the candle, please.", "sock|🧦|sɑːk|chiếc tất|sock|0|Santa puts candy in my sock.", "snowflake|❄️|ˈsnoʊfleɪk|bông tuyết|snow-flake|0|A snowflake is cold and white."]
+    },
+    ny: {
+      name: "Năm mới",
+      icon: "🎆",
+      hi: "Happy New Year!",
+      vi: "Chúc mừng năm mới!",
+      fx: ["🎆", "✨", "🎇", "🎉", "⭐"],
+      gift: 50,
+      giftT: "🎉 Quà năm mới",
+      words: ["fireworks|🎆|ˈfaɪərwɜːrks|pháo hoa|fire-works|0|We watch the fireworks at night.", "party|🎉|ˈpɑːrti|bữa tiệc|par-ty|0|We have a party with friends.", "calendar|📅|ˈkælɪndər|tờ lịch|cal-en-dar|0|I put a new calendar on the wall.", "wish|🌠|wɪʃ|điều ước|wish|0|I make a wish for the new year.", "countdown|⏱️|ˈkaʊntdaʊn|đếm ngược|count-down|0|Let's do the countdown: three, two, one!", "midnight|🕛|ˈmɪdnaɪt|nửa đêm|mid-night|0|The new year starts at midnight.", "balloon|🎈|bəˈluːn|bóng bay|bal-loon|1|I hold a red balloon.", "cheer|🥳|tʃɪr|reo hò|cheer|0|Everyone cheers happy new year!"]
+    },
+    tet: {
+      name: "Tết Nguyên đán",
+      icon: "🧧",
+      hi: "Happy Lunar New Year!",
+      vi: "Chúc mừng năm mới! An khang thịnh vượng!",
+      fx: ["🌼", "🌸", "🧧", "🏮", "✨"],
+      gift: 100,
+      giftT: "🧧 Lì xì đầu năm",
+      words: ["envelope|🧧|ˈenvəloʊp|bao lì xì|en-ve-lope|0|Grandma gives me a red envelope.", "lantern|🏮|ˈlæntərn|đèn lồng|lan-tern|0|The red lantern is very pretty.", "apricot|🌼|ˈeɪprɪkɑːt|hoa mai|a-pri-cot|0|The apricot flowers are yellow.", "blossom|🌸|ˈblɑːsəm|hoa đào nở|blos-som|0|The peach blossom is pink.", "family|👨‍👩‍👧|ˈfæməli|gia đình|fam-i-ly|0|My family eats together at Tet.", "dragon|🐉|ˈdræɡən|con rồng|drag-on|0|We watch the dragon dance.", "firecracker|🧨|ˈfaɪərkrækər|pháo|fire-crack-er|0|The firecracker goes bang.", "clothes|👘|kloʊðz|quần áo mới|clothes|0|I wear new clothes on Tet."]
+    },
+    kids: {
+      name: "Quốc tế Thiếu nhi",
+      icon: "🎈",
+      hi: "Happy Children's Day!",
+      vi: "Chúc mừng ngày Quốc tế Thiếu nhi!",
+      fx: ["🎈", "🎊", "🍭", "⭐", "🎈"],
+      gift: 60,
+      giftT: "🎈 Quà 1/6",
+      words: ["children|🧒|ˈtʃɪldrən|trẻ em|chil-dren|0|Children love to play games.", "toy|🪀|tɔɪ|đồ chơi|toy|0|I get a new toy today.", "candy|🍬|ˈkændi|kẹo|can-dy|0|This candy is very sweet.", "game|🎲|ɡeɪm|trò chơi|game|0|Let's play a fun game.", "smile|😊|smaɪl|nụ cười|smile|0|Your smile is beautiful.", "friend|🤝|frend|bạn bè|friend|0|My friend plays with me.", "picnic|🧺|ˈpɪknɪk|dã ngoại|pic-nic|0|We have a picnic in the park.", "cake|🎂|keɪk|bánh kem|cake|0|We share a big cake."]
+    },
+    moon: {
+      name: "Trung thu",
+      icon: "🥮",
+      hi: "Happy Mid-Autumn Festival!",
+      vi: "Trung thu vui vẻ!",
+      fx: ["🏮", "⭐", "🌕", "✨", "🏮"],
+      gift: 60,
+      giftT: "🥮 Quà Trung thu",
+      words: ["moon|🌕|muːn|mặt trăng|moon|0|The moon is round and bright.", "mooncake|🥮|ˈmuːnkeɪk|bánh trung thu|moon-cake|0|I share a mooncake with my sister.", "lantern|🏮|ˈlæntərn|đèn lồng|lan-tern|0|I carry a star lantern.", "rabbit|🐇|ˈræbɪt|con thỏ|rab-bit|0|A rabbit lives on the moon in the story.", "star|⭐|stɑːr|ngôi sao|star|0|The star lantern is red.", "drum|🥁|drʌm|cái trống|drum|0|Boom boom goes the drum.", "tea|🍵|tiː|trà|tea|0|Grandpa drinks tea and eats mooncake.", "night|🌃|naɪt|buổi tối|night|0|We play outside at night."]
+    },
+    boo: {
+      name: "Halloween",
+      icon: "🎃",
+      hi: "Happy Halloween!",
+      vi: "Halloween vui vẻ!",
+      fx: ["🎃", "🦇", "👻", "🍬", "🕸️"],
+      gift: 50,
+      giftT: "🎃 Kẹo Halloween",
+      words: ["pumpkin|🎃|ˈpʌmpkɪn|quả bí ngô|pump-kin|0|We carve a big pumpkin.", "bat|🦇|bæt|con dơi|bat|0|A bat flies at night.", "witch|🧙‍♀️|wɪtʃ|phù thủy|witch|0|The witch rides a broom.", "spider|🕷️|ˈspaɪdər|con nhện|spi-der|0|The spider makes a web.", "costume|🦸‍♀️|ˈkɑːstuːm|trang phục hóa trang|cos-tume|0|I wear a superhero costume.", "candy|🍬|ˈkændi|kẹo|can-dy|0|Trick or treat! Give me candy!", "moon|🌙|muːn|mặt trăng|moon|0|The moon is yellow tonight.", "owl|🦉|aʊl|con cú|owl|0|The owl says hoo hoo."]
+    }
+  };
+  let seFree = null;
   window.__bhT = (g, k) => {
     if (cleanup) {
       cleanup();
@@ -5160,6 +5394,7 @@ try{
     play = g;
     jday = null;
     grFree = null;
+    seFree = null;
     UI = k;
     U = UNITS[k];
     GR = GRAM[k % GRAM.length];
