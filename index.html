@@ -437,6 +437,7 @@ try{
     };
   }, done2 = function(text, noStar) {
     const m = $("msg");
+    if (!m || !$("next")) return;
     m.className = "msg";
     m.textContent = text || pick(["Hay lắm!", "Giỏi quá!", "Đúng rồi!", "Xuất sắc!"], 1)[0];
     $("next").hidden = false;
@@ -458,6 +459,7 @@ try{
     const sw = steps && steps[idx];
     if (sw && sw[1] && sw[1].w) missW2(sw[1]);
     const m = $("msg");
+    if (!m) return;
     m.className = "msg bad";
     m.textContent = t || "Thử lại nhé!";
   }, shake2 = function(b) {
@@ -916,6 +918,7 @@ try{
     else pron.push({ l: label, s: score });
   }, showScore2 = function(sc) {
     const el = $("score");
+    if (!el) return;
     el.textContent = sc + " điểm";
     el.style.color = sc >= 85 ? "var(--ok)" : sc >= 70 ? "#c98a00" : "var(--org)";
   }, parentMode2 = function(target, label) {
@@ -945,6 +948,7 @@ try{
     let stop = null;
     btn.onclick = () => stop && stop();
     stop = hear2(isSentence, (alts, err) => {
+      if (!document.body.contains(btn)) return;
       btn.textContent = "🎤 Nói lại";
       btn.onclick = () => mic2(target, isSentence, w);
       if (err === "fatal") {
@@ -1276,6 +1280,7 @@ try{
     let stop = null;
     btn.onclick = () => stop && stop();
     stop = hear2(isSentence, (alts, err) => {
+      if (!document.body.contains(btn)) return;
       btn.textContent = label;
       btn.onclick = h;
       if (err === "fatal") {
@@ -1751,6 +1756,7 @@ try{
     };
     play2();
   }, tale2 = function() {
+    if (!TALES[U.name]) return story2();
     const T = TALES[U.name];
     let p = 0, first = true;
     frame2("📚 Truyện: ".concat(T.title, ". Nghe truyện và trả lời"), '<div class="hero" id="te"></div><div class="sent" id="tt"></div><div class="row"><button class="big" id="pN">🔊 Nghe</button><button class="big lt" id="pS">🐢 Chậm</button></div><div id="tq"></div><div class="note" id="tp"></div>');
@@ -1935,14 +1941,87 @@ try{
     };
     cleanup = () => timers.forEach(clearTimeout);
     timers.push(setTimeout(ask, 300));
+  }, wrongSents2 = function(ex, n) {
+    const key = (t) => t.toLowerCase().replace(/[^a-z' ]/g, "").replace(/\s+/g, " ").trim();
+    const end = (ex.match(/[.!?]+$/) || ["."])[0], body = ex.replace(/[.!?]+$/, ""), W = body.split(" ");
+    const fix = (a) => {
+      let t = a.filter(Boolean).map((x, i) => x === "i" ? "I" : x).join(" ");
+      return t.charAt(0).toUpperCase() + t.slice(1) + end;
+    };
+    const low = (a) => a.map((x, i) => i === 0 && x !== "I" && !/^[A-Z]{2}/.test(x) && !/^(Vietnam|Japan|Korea|China|America|England|France|Australia|English|Sunday|Monday|Mo|Lan|Nam|Tom|Mai)$/.test(x) ? x.toLowerCase() : x);
+    const C = [], L = low(W.slice()), BE = { is: "are", are: "is", am: "is", was: "were", were: "was" }, HAS = { has: "have", have: "has", does: "do", do: "does", can: "cans" }, AUX = /^(do|does|did|is|are|am|can|will|should|was|were|let's)$/i;
+    const bi = L.findIndex((x) => BE[x.toLowerCase()]);
+    if (bi >= 0) {
+      const a = L.slice();
+      a[bi] = BE[a[bi].toLowerCase()];
+      C.push(fix(a));
+    }
+    const hi = L.findIndex((x) => HAS[x.toLowerCase()]);
+    if (hi >= 0) {
+      const a = L.slice();
+      a[hi] = HAS[a[hi].toLowerCase()];
+      C.push(fix(a));
+    }
+    if (L.length > 2) {
+      const a = L.slice();
+      if (/^(i|we|they|you)$/i.test(a[0]) && /^[a-z]+$/.test(a[1]) && !/s$/.test(a[1]) && !BE[a[1]] && !HAS[a[1]] && !/^(can|will|should|must|love|'re)$/.test(a[1])) {
+        a[1] = a[1] + (/(sh|ch|x|o)$/.test(a[1]) ? "es" : "s");
+        C.push(fix(a));
+      } else if (/^(he|she|it|the|my|grandpa|grandma|mom|dad)$/i.test(a[0])) {
+        const k = a.findIndex((x, i) => i > 0 && /^[a-z]{3,}s$/.test(x) && !/(ss|us|is)$/.test(x) && !/^(was|has|does|this|always|pancakes|eggs|ears|clues|houses|pictures|tools|blocks)$/.test(x));
+        if (k > 0) {
+          a[k] = /(sh|ch|x|o)es$/.test(a[k]) ? a[k].slice(0, -2) : a[k].slice(0, -1);
+          C.push(fix(a));
+        }
+      }
+    }
+    if (L.length > 2 && !AUX.test(L[0]) && !AUX.test(L[1])) {
+      const a = L.slice();
+      [a[0], a[1]] = [a[1], a[0]];
+      C.push(fix(a));
+    }
+    if (L.length > 3) {
+      const a = L.slice(), k = a.length - 1;
+      const last = a.splice(k, 1)[0];
+      a.splice(1, 0, last);
+      C.push(fix(a));
+    }
+    if (L.length > 3) {
+      const a = L.slice();
+      const k = L.findIndex((x, i) => i > 0 && /^(the|a|an|my|in|on|at|to|with|for)$/i.test(x));
+      if (k > 0) {
+        a.splice(k, 1);
+        C.push(fix(a));
+      }
+    }
+    if (L.length > 2) {
+      const a = L.slice();
+      const k = a.findIndex((x) => /^(a|an)$/i.test(x));
+      if (k >= 0) {
+        a[k] = a[k].toLowerCase() === "a" ? "an" : "a";
+        C.push(fix(a));
+      }
+    }
+    if (L.length >= 2) C.push(fix(L.slice().reverse()));
+    C.push(fix(["Is", ...L, "yes"]));
+    C.push(fix([...L, "are"]));
+    const seen = /* @__PURE__ */ new Set([key(ex)]), out = [];
+    for (const c of C) {
+      const k = key(c);
+      if (!seen.has(k) && k) {
+        seen.add(k);
+        out.push(c);
+      }
+      if (out.length >= n) break;
+    }
+    return out;
   }, situation2 = function() {
     let S = SITU[U.name];
     if (!S) {
-      const [a, b] = pick(U.words, 2), ws = b.ex.split(" "), bad = ws.slice();
-      [bad[0], bad[1]] = [bad[1], bad[0]];
+      const [a, b] = pick(U.words, 2);
       S = [
         { c: "Con muốn hỏi bạn có thích “".concat(a.vi, "” không. Con nói:"), o: ["Do you like ".concat(a.w, "?"), "You like ".concat(a.w, " do?"), "".concat(cap(a.w), " like you?")], a: 0 },
-        { c: "Câu nào nói đúng?", o: [b.ex, cap(bad.join(" ").toLowerCase()), b.ex.replace(/\b(is|are|am)\b/, "be")], a: 0 }
+        { c: "Câu nào nói đúng?", o: [b.ex, ...wrongSents2(b.ex, 2)], a: 0 }
       ];
       S.forEach((s) => {
         const c = s.o[s.a];
@@ -3005,7 +3084,7 @@ try{
         }
         return a;
       }, (sc) => {
-        if (R[i].w !== w) return;
+        if (!R[i] || R[i].w !== w) return;
         record2(w.w, sc);
         if (sc >= 70) {
           right++;
@@ -4247,7 +4326,7 @@ try{
     };
     step();
   };
-  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, hear = hear2, record = record2, showScore = showScore2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2;
+  var unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, hear = hear2, record = record2, showScore = showScore2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, missW = missW2, reviewOk = reviewOk2, dueWords = dueWords2, startReview = startReview2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, wrongSents = wrongSents2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2;
   const RAW = [
     { lv: 0, name: "Đồ chơi của bé", d: ["ball|⚽|bɔːl|quả bóng|ball|0|I can kick the ball.", "bike|🚲|baɪk|xe đạp|bike|0|I ride my bike to school.", "book|📖|bʊk|quyển sách|book|0|This is my book.", "kite|🪁|kaɪt|con diều|kite|0|I fly a kite in the park."] },
     { lv: 0, name: "Con vật", d: ["cat|🐱|kæt|con mèo|cat|0|The cat is sleeping.", "dog|🐶|dɔːɡ|con chó|dog|0|My dog can run fast.", "fish|🐟|fɪʃ|con cá|fish|0|The fish can swim.", "duck|🦆|dʌk|con vịt|duck|0|The duck is in the pond."] },
@@ -4255,31 +4334,31 @@ try{
     { lv: 1, name: "Nghề nghiệp", d: ["doctor|🧑‍⚕️|ˈdɑːktər|bác sĩ|doc-tor|0|The doctor works in a hospital.", "chef|🧑‍🍳|ʃef|đầu bếp|chef|0|The chef cooks delicious food.", "firefighter|🧑‍🚒|ˈfaɪərfaɪtər|lính cứu hỏa|fire-fight-er|0|A firefighter is very brave.", "farmer|🧑‍🌾|ˈfɑːrmər|nông dân|farm-er|0|The farmer grows rice.", "pilot|🧑‍✈️|ˈpaɪlət|phi công|pi-lot|0|The pilot flies a plane.", "teacher|🧑‍🏫|ˈtiːtʃər|giáo viên|teach-er|0|My teacher is very kind."] },
     { lv: 1, name: "Thời tiết", d: ["sunny|☀️|ˈsʌni|có nắng|sun-ny|0|It is sunny today.", "rainy|🌧️|ˈreɪni|có mưa|rain-y|0|Take an umbrella on rainy days.", "cloudy|☁️|ˈklaʊdi|nhiều mây|cloud-y|0|The sky is cloudy.", "windy|🌬️|ˈwɪndi|có gió|wind-y|0|It is windy, so let's fly a kite.", "snowy|❄️|ˈsnoʊi|có tuyết|snow-y|0|It is snowy in winter.", "stormy|⛈️|ˈstɔːrmi|có bão|storm-y|0|Stay at home when it is stormy."] },
     { lv: 1, name: "Môn học", d: ["science|🔬|ˈsaɪəns|khoa học|sci-ence|0|I like science lessons.", "music|🎵|ˈmjuːzɪk|âm nhạc|mu-sic|0|We sing songs in music class.", "art|🎨|ɑːrt|mỹ thuật|art|0|I draw pictures in art class.", "history|📜|ˈhɪstəri|lịch sử|his-to-ry|0|History is about the past.", "geography|🌍|dʒiˈɑːɡrəfi|địa lý|ge-og-ra-phy|1|We study maps in geography.", "English|🔤|ˈɪŋɡlɪʃ|tiếng Anh|Eng-lish|0|I can speak English."] },
-    { lv: 1, name: "Sở thích", d: ["swimming|🏊|ˈswɪmɪŋ|bơi lội|swim-ming|0|I go swimming on Sundays.", "skating|⛸️|ˈskeɪtɪŋ|trượt băng|skat-ing|0|My sister likes skating.", "painting|🖌️|ˈpeɪntɪŋ|vẽ tranh|paint-ing|0|Painting is my hobby.", "cooking|🍳|ˈkʊkɪŋ|nấu ăn|cook-ing|0|My mom is cooking dinner.", "reading|📚|ˈriːdɪŋ|đọc sách|read-ing|0|I enjoy reading books.", "dancing|💃|ˈdænsɪŋ|nhảy múa|danc-ing|0|She is good at dancing."] },
+    { lv: 1, name: "Sở thích", d: ["swimming|🏊|ˈswɪmɪŋ|bơi lội|swim-ming|0|I go swimming on Sundays.", "skating|⛸️|ˈskeɪtɪŋ|trượt băng|skat-ing|0|My sister likes skating.", "painting|🖌️|ˈpeɪntɪŋ|vẽ tranh|paint-ing|0|Painting is my hobby.", "cooking|🍳|ˈkʊkɪŋ|nấu ăn|cook-ing|0|My mom is cooking dinner.", "reading|🤓|ˈriːdɪŋ|đọc sách|read-ing|0|I enjoy reading books.", "dancing|💃|ˈdænsɪŋ|nhảy múa|danc-ing|0|She is good at dancing."] },
     { lv: 1, name: "Nơi chốn", d: ["hospital|🏥|ˈhɑːspɪtl|bệnh viện|hos-pi-tal|0|My aunt works at the hospital.", "library|📚|ˈlaɪbreri|thư viện|li-brar-y|0|I borrow books from the library.", "museum|🏛️|mjuˈziːəm|bảo tàng|mu-se-um|1|We visited the museum last week.", "supermarket|🛒|ˈsuːpərmɑːrkɪt|siêu thị|su-per-mar-ket|0|Let's buy fruit at the supermarket.", "airport|🛫|ˈerpɔːrt|sân bay|air-port|0|The plane lands at the airport.", "bakery|🥐|ˈbeɪkəri|tiệm bánh|ba-ker-y|0|The bakery sells fresh bread."] },
     { lv: 1, name: "Động vật hoang dã", d: ["elephant|🐘|ˈelɪfənt|con voi|el-e-phant|0|The elephant has a long trunk.", "giraffe|🦒|dʒəˈræf|hươu cao cổ|gi-raffe|1|A giraffe has a long neck.", "kangaroo|🦘|ˌkæŋɡəˈruː|chuột túi|kan-ga-roo|2|The kangaroo can jump high.", "penguin|🐧|ˈpeŋɡwɪn|chim cánh cụt|pen-guin|0|Penguins can't fly.", "dolphin|🐬|ˈdɑːlfɪn|cá heo|dol-phin|0|Dolphins are very smart.", "crocodile|🐊|ˈkrɑːkədaɪl|cá sấu|croc-o-dile|0|The crocodile has sharp teeth."] },
     { lv: 1, name: "Đồ ăn, thức uống", d: ["sandwich|🥪|ˈsænwɪtʃ|bánh mì kẹp|sand-wich|0|I eat a sandwich for breakfast.", "noodles|🍜|ˈnuːdlz|mì, phở|noo-dles|0|I like chicken noodles.", "chocolate|🍫|ˈtʃɑːklət|sô-cô-la|choc-o-late|0|Chocolate is sweet.", "vegetables|🥦|ˈvedʒtəblz|rau củ|veg-e-ta-bles|0|Eat your vegetables!", "pineapple|🍍|ˈpaɪnæpl|quả dứa|pine-ap-ple|0|This pineapple is juicy.", "watermelon|🍉|ˈwɔːtərmelən|dưa hấu|wa-ter-mel-on|0|Watermelon is red inside."] },
     { lv: 1, name: "Thử thách trọng âm", d: ["banana|🍌|bəˈnænə|quả chuối|ba-na-na|1|Monkeys love bananas.", "tomato|🍅|təˈmeɪtoʊ|cà chua|to-ma-to|1|The tomato is red.", "potato|🥔|pəˈteɪtoʊ|khoai tây|po-ta-to|1|I like potato chips.", "guitar|🎸|ɡɪˈtɑːr|đàn ghi-ta|gui-tar|1|My brother plays the guitar.", "balloon|🎈|bəˈluːn|bóng bay|bal-loon|1|The balloon is flying away.", "volcano|🌋|vɑːlˈkeɪnoʊ|núi lửa|vol-ca-no|1|The volcano is very hot."] },
     { lv: 2, name: "Cảm xúc", d: ["happy|😄|ˈhæpi|vui vẻ|hap-py|0|I am happy to see you.", "excited|🤩|ɪkˈsaɪtɪd|hào hứng|ex-cit-ed|1|I'm excited about the school trip.", "nervous|😬|ˈnɜːrvəs|lo lắng, hồi hộp|ner-vous|0|I feel nervous before a test.", "surprised|😲|sərˈpraɪzd|ngạc nhiên|sur-prised|1|She was surprised by the gift.", "worried|😟|ˈwɜːrid|lo âu|wor-ried|0|Mom is worried about me.", "bored|🥱|bɔːrd|chán|bored|0|I'm bored at home.", "angry|😠|ˈæŋɡri|tức giận|an-gry|0|Please don't be angry with me.", "sleepy|😴|ˈsliːpi|buồn ngủ|sleep-y|0|The baby is sleepy."] },
     { lv: 2, name: "Thiên nhiên", d: ["mountain|⛰️|ˈmaʊntn|ngọn núi|moun-tain|0|We climbed a high mountain.", "river|🏞️|ˈrɪvər|dòng sông|riv-er|0|Fish swim in the river.", "forest|🌲|ˈfɔːrɪst|khu rừng|for-est|0|Many animals live in the forest.", "island|🏝️|ˈaɪlənd|hòn đảo|is-land|0|We visited a small island.", "desert|🏜️|ˈdezərt|sa mạc|des-ert|0|The desert is hot and dry.", "ocean|🌊|ˈoʊʃn|đại dương|o-cean|0|Whales live in the ocean.", "rainbow|🌈|ˈreɪnboʊ|cầu vồng|rain-bow|0|Look at the beautiful rainbow!", "beach|🏖️|biːtʃ|bãi biển|beach|0|We play on the beach in summer."] },
-    { lv: 2, name: "Phương tiện", d: ["helicopter|🚁|ˈhelɪkɑːptər|trực thăng|hel-i-cop-ter|0|The helicopter is very loud.", "motorbike|🏍️|ˈmoʊtərbaɪk|xe máy|mo-tor-bike|0|My dad rides a motorbike.", "ambulance|🚑|ˈæmbjələns|xe cứu thương|am-bu-lance|0|The ambulance goes to the hospital.", "rocket|🚀|ˈrɑːkɪt|tên lửa|rock-et|0|The rocket flies to the moon.", "train|🚆|treɪn|tàu hỏa|train|0|We travel by train.", "ship|🚢|ʃɪp|tàu thủy|ship|0|The ship sails on the sea.", "taxi|🚕|ˈtæksi|xe taxi|tax-i|0|Let's take a taxi.", "bicycle|🚲|ˈbaɪsɪkl|xe đạp|bi-cy-cle|0|I ride my bicycle to school."] },
+    { lv: 2, name: "Phương tiện", d: ["helicopter|🚁|ˈhelɪkɑːptər|trực thăng|hel-i-cop-ter|0|The helicopter is very loud.", "motorbike|🏍️|ˈmoʊtərbaɪk|xe máy|mo-tor-bike|0|My dad rides a motorbike.", "ambulance|🚑|ˈæmbjələns|xe cứu thương|am-bu-lance|0|The ambulance goes to the hospital.", "rocket|🚀|ˈrɑːkɪt|tên lửa|rock-et|0|The rocket flies to the moon.", "train|🚆|treɪn|tàu hỏa|train|0|We travel by train.", "ship|🚢|ʃɪp|tàu thủy|ship|0|The ship sails on the sea.", "taxi|🚕|ˈtæksi|xe taxi|tax-i|0|Let's take a taxi.", "bicycle|🚴‍♀️|ˈbaɪsɪkl|xe đạp (đi xe)|bi-cy-cle|0|I ride my bicycle to school."] },
     { lv: 2, name: "Thể thao", d: ["basketball|🏀|ˈbæskɪtbɔːl|bóng rổ|bas-ket-ball|0|He is tall, so he plays basketball.", "badminton|🏸|ˈbædmɪntən|cầu lông|bad-min-ton|0|We play badminton after school.", "volleyball|🏐|ˈvɑːlibɔːl|bóng chuyền|vol-ley-ball|0|They play volleyball on the beach.", "tennis|🎾|ˈtenɪs|quần vợt|ten-nis|0|My uncle plays tennis.", "karate|🥋|kəˈrɑːti|võ karate|ka-ra-te|1|I learn karate on Saturdays.", "chess|♟️|tʃes|cờ vua|chess|0|Chess is a game for smart kids.", "cycling|🚴|ˈsaɪklɪŋ|đạp xe|cy-cling|0|Cycling is good for your health.", "fishing|🎣|ˈfɪʃɪŋ|câu cá|fish-ing|0|Grandpa goes fishing every Sunday."] },
     { lv: 2, name: "Sinh vật biển", d: ["octopus|🐙|ˈɑːktəpəs|bạch tuộc|oc-to-pus|0|An octopus has eight arms.", "shark|🦈|ʃɑːrk|cá mập|shark|0|The shark has sharp teeth.", "whale|🐋|weɪl|cá voi|whale|0|The whale is very big.", "turtle|🐢|ˈtɜːrtl|con rùa|tur-tle|0|The turtle swims slowly.", "crab|🦀|kræb|con cua|crab|0|A crab walks sideways.", "lobster|🦞|ˈlɑːbstər|tôm hùm|lob-ster|0|The lobster turns red when cooked.", "squid|🦑|skwɪd|con mực|squid|0|We had squid for dinner.", "seal|🦭|siːl|hải cẩu|seal|0|The seal is playing with a ball."] },
     { lv: 2, name: "Đồ dùng học tập", d: ["scissors|✂️|ˈsɪzərz|cái kéo|scis-sors|0|Cut the paper with scissors.", "ruler|📏|ˈruːlər|thước kẻ|rul-er|0|Draw a line with a ruler.", "pencil|✏️|ˈpensl|bút chì|pen-cil|0|Can I borrow your pencil?", "notebook|📓|ˈnoʊtbʊk|quyển vở|note-book|0|Write the new words in your notebook.", "backpack|🎒|ˈbækpæk|ba lô|back-pack|0|My backpack is very heavy.", "crayon|🖍️|ˈkreɪɑːn|bút sáp màu|cray-on|0|I color the picture with a crayon.", "calendar|📅|ˈkælɪndər|lịch|cal-en-dar|0|Look at the calendar for the date.", "compass|🧭|ˈkʌmpəs|la bàn|com-pass|0|A compass shows the way north."] },
-    { lv: 2, name: "Bẫy trọng âm", d: ["computer|💻|kəmˈpjuːtər|máy tính|com-pu-ter|1|I use the computer to learn.", "umbrella|☂️|ʌmˈbrelə|cái ô|um-brel-la|1|Take your umbrella, it's raining.", "hotel|🏨|hoʊˈtel|khách sạn|ho-tel|1|We stayed at a nice hotel.", "dessert|🍨|dɪˈzɜːrt|món tráng miệng|des-sert|1|Ice cream is my favorite dessert.", "shampoo|🧴|ʃæmˈpuː|dầu gội|sham-poo|1|I wash my hair with shampoo.", "cartoon|📺|kɑːrˈtuːn|phim hoạt hình|car-toon|1|I watch cartoons on Sunday.", "afternoon|🌇|ˌæftərˈnuːn|buổi chiều|af-ter-noon|2|See you this afternoon.", "photographer|📸|fəˈtɑːɡrəfər|thợ chụp ảnh|pho-tog-ra-pher|1|The photographer takes nice pictures."] },
+    { lv: 2, name: "Bẫy trọng âm", d: ["computer|🖥️|kəmˈpjuːtər|máy tính|com-pu-ter|1|I use the computer to learn.", "umbrella|☂️|ʌmˈbrelə|cái ô|um-brel-la|1|Take your umbrella, it's raining.", "hotel|🏨|hoʊˈtel|khách sạn|ho-tel|1|We stayed at a nice hotel.", "dessert|🍨|dɪˈzɜːrt|món tráng miệng|des-sert|1|Ice cream is my favorite dessert.", "shampoo|🧴|ʃæmˈpuː|dầu gội|sham-poo|1|I wash my hair with shampoo.", "cartoon|📺|kɑːrˈtuːn|phim hoạt hình|car-toon|1|I watch cartoons on Sunday.", "afternoon|🌇|ˌæftərˈnuːn|buổi chiều|af-ter-noon|2|See you this afternoon.", "photographer|📸|fəˈtɑːɡrəfər|thợ chụp ảnh|pho-tog-ra-pher|1|The photographer takes nice pictures."] },
     { lv: 3, name: "Thế giới cổ tích", d: ["castle|🏰|ˈkæsl|lâu đài|cas-tle|0|The king lives in a big castle.", "dragon|🐉|ˈdræɡən|con rồng|drag-on|0|The dragon can breathe fire.", "princess|👸|ˈprɪnses|công chúa|prin-cess|0|The princess has a golden crown.", "prince|🤴|prɪns|hoàng tử|prince|0|The prince rides a white horse.", "wizard|🧙|ˈwɪzərd|phù thủy|wiz-ard|0|The wizard has a magic hat.", "fairy|🧚|ˈferi|nàng tiên|fair-y|0|A little fairy can fly.", "unicorn|🦄|ˈjuːnɪkɔːrn|kỳ lân|u-ni-corn|0|The unicorn has a horn on its head.", "treasure|💎|ˈtreʒər|kho báu|treas-ure|0|They found treasure in the cave."] },
     { lv: 3, name: "Vũ trụ", d: ["planet|🪐|ˈplænɪt|hành tinh|plan-et|0|Earth is our planet.", "astronaut|🧑‍🚀|ˈæstrənɔːt|phi hành gia|as-tro-naut|0|The astronaut flies into space.", "moon|🌙|muːn|mặt trăng|moon|0|The moon is bright tonight.", "star|⭐|stɑːr|ngôi sao|star|0|I can see a star in the sky.", "comet|☄️|ˈkɑːmɪt|sao chổi|com-et|0|A comet has a long tail.", "telescope|🔭|ˈtelɪskoʊp|kính thiên văn|tel-e-scope|0|I look at the stars with a telescope.", "alien|👽|ˈeɪliən|người ngoài hành tinh|a-li-en|0|The alien is green and friendly.", "satellite|🛰️|ˈsætəlaɪt|vệ tinh|sat-el-lite|0|A satellite goes around the Earth."] },
     { lv: 3, name: "Lễ hội", d: ["birthday|🎂|ˈbɜːrθdeɪ|sinh nhật|birth-day|0|Happy birthday to you!", "Christmas|🎄|ˈkrɪsməs|Giáng sinh|Christ-mas|0|We decorate a tree at Christmas.", "Halloween|🎃|ˌhæloʊˈiːn|lễ hội Halloween|hal-low-een|2|Children wear costumes on Halloween.", "firework|🎆|ˈfaɪərwɜːrk|pháo hoa|fire-work|0|The fireworks are so beautiful!", "lantern|🏮|ˈlæntərn|đèn lồng|lan-tern|0|I carry a lantern at the Mid-Autumn Festival.", "mooncake|🥮|ˈmuːnkeɪk|bánh trung thu|moon-cake|0|Grandma buys mooncakes for us.", "present|🎁|ˈpreznt|món quà|pres-ent|0|Thank you for the present!", "party|🥳|ˈpɑːrti|bữa tiệc|par-ty|0|Let's have a party!"] },
     { lv: 3, name: "Quần áo", d: ["jacket|🧥|ˈdʒækɪt|áo khoác|jack-et|0|Wear your jacket, it's cold.", "dress|👗|dres|váy đầm|dress|0|She wears a pink dress.", "shirt|👕|ʃɜːrt|áo sơ mi|shirt|0|My shirt is white.", "jeans|👖|dʒiːnz|quần jean|jeans|0|I like my blue jeans.", "sneakers|👟|ˈsniːkərz|giày thể thao|sneak-ers|0|I run fast in my sneakers.", "socks|🧦|sɑːks|đôi tất|socks|0|Where are my socks?", "scarf|🧣|skɑːrf|khăn quàng|scarf|0|My scarf keeps me warm.", "gloves|🧤|ɡlʌvz|găng tay|gloves|0|Put on your gloves in winter."] },
     { lv: 3, name: "Sức khỏe", d: ["headache|🤕|ˈhedeɪk|đau đầu|head-ache|0|I have a headache.", "fever|🤒|ˈfiːvər|sốt|fe-ver|0|He has a high fever.", "sneeze|🤧|sniːz|hắt hơi|sneeze|0|Cover your mouth when you sneeze.", "toothache|🦷|ˈtuːθeɪk|đau răng|tooth-ache|0|I have a toothache, so I see the dentist.", "medicine|💊|ˈmedɪsn|thuốc|med-i-cine|0|Take your medicine after lunch.", "bandage|🩹|ˈbændɪdʒ|băng dán vết thương|band-age|0|Put a bandage on your knee.", "vitamin|🥕|ˈvaɪtəmɪn|vitamin|vi-ta-min|0|Carrots have lots of vitamins.", "exercise|🏃|ˈeksərsaɪz|tập thể dục|ex-er-cise|0|I exercise every morning."] },
-    { lv: 3, name: "Ngôi nhà của em", d: ["sofa|🛋️|ˈsoʊfə|ghế sofa|so-fa|0|The cat sleeps on the sofa.", "mirror|🪞|ˈmɪrər|cái gương|mir-ror|0|I look in the mirror.", "window|🪟|ˈwɪndoʊ|cửa sổ|win-dow|0|Please open the window.", "door|🚪|dɔːr|cửa ra vào|door|0|Close the door, please.", "clock|🕰️|klɑːk|đồng hồ|clock|0|The clock is on the wall.", "shower|🚿|ˈʃaʊər|vòi sen|show-er|0|I take a shower every evening.", "kitchen|🍳|ˈkɪtʃɪn|nhà bếp|kitch-en|0|Mom is cooking in the kitchen.", "garden|🌻|ˈɡɑːrdn|khu vườn|gar-den|0|There are flowers in the garden."] },
+    { lv: 3, name: "Ngôi nhà của em", d: ["sofa|🛋️|ˈsoʊfə|ghế sofa|so-fa|0|The cat sleeps on the sofa.", "mirror|🪞|ˈmɪrər|cái gương|mir-ror|0|I look in the mirror.", "window|🪟|ˈwɪndoʊ|cửa sổ|win-dow|0|Please open the window.", "door|🚪|dɔːr|cửa ra vào|door|0|Close the door, please.", "clock|🕰️|klɑːk|đồng hồ|clock|0|The clock is on the wall.", "shower|🚿|ˈʃaʊər|vòi sen|show-er|0|I take a shower every evening.", "kitchen|🍲|ˈkɪtʃɪn|nhà bếp|kitch-en|0|Mom is cooking in the kitchen.", "garden|🌻|ˈɡɑːrdn|khu vườn|gar-den|0|There are flowers in the garden."] },
     { lv: 4, name: "Hành động", d: ["climb|🧗|klaɪm|leo trèo|climb|0|Monkeys can climb trees.", "whisper|🤫|ˈwɪspər|thì thầm|whis-per|0|Please whisper in the library.", "shout|📢|ʃaʊt|hét to|shout|0|Don't shout in the classroom.", "clap|👏|klæp|vỗ tay|clap|0|Let's clap our hands!", "hug|🤗|hʌɡ|ôm|hug|0|I hug my mom every day.", "wave|👋|weɪv|vẫy tay|wave|0|Wave goodbye to your friends.", "laugh|😂|læf|cười to|laugh|0|The clown makes us laugh.", "write|✍️|raɪt|viết|write|0|I write my name on the paper."] },
     { lv: 4, name: "Từ trái nghĩa", d: ["hot|🔥|hɑːt|nóng|hot|0|The soup is very hot.", "cold|🥶|koʊld|lạnh|cold|0|It's cold in winter.", "fast|🐆|fæst|nhanh|fast|0|A cheetah runs very fast.", "slow|🐌|sloʊ|chậm|slow|0|The snail is very slow.", "heavy|🏋️|ˈhevi|nặng|heav-y|0|This box is too heavy.", "light|🪶|laɪt|nhẹ|light|0|A feather is very light.", "old|👴|oʊld|già, cũ|old|0|My grandpa is old but strong.", "young|👶|jʌŋ|trẻ, nhỏ tuổi|young|0|The baby is very young."] },
-    { lv: 4, name: "Một ngày của em", d: ["breakfast|🥞|ˈbrekfəst|bữa sáng|break-fast|0|I eat breakfast at seven o'clock.", "lunch|🍱|lʌntʃ|bữa trưa|lunch|0|We have lunch at school.", "dinner|🍝|ˈdɪnər|bữa tối|din-ner|0|My family has dinner together.", "homework|📝|ˈhoʊmwɜːrk|bài tập về nhà|home-work|0|I do my homework after school.", "toothbrush|🪥|ˈtuːθbrʌʃ|bàn chải đánh răng|tooth-brush|0|My toothbrush is blue.", "alarm|⏰|əˈlɑːrm|chuông báo thức|a-larm|1|My alarm rings at six.", "morning|🌅|ˈmɔːrnɪŋ|buổi sáng|morn-ing|0|I get up early in the morning.", "bedtime|🛌|ˈbedtaɪm|giờ đi ngủ|bed-time|0|Bedtime is at nine o'clock."] },
+    { lv: 4, name: "Một ngày của em", d: ["breakfast|🥯|ˈbrekfəst|bữa sáng|break-fast|0|I eat breakfast at seven o'clock.", "lunch|🍱|lʌntʃ|bữa trưa|lunch|0|We have lunch at school.", "dinner|🍝|ˈdɪnər|bữa tối|din-ner|0|My family has dinner together.", "homework|📝|ˈhoʊmwɜːrk|bài tập về nhà|home-work|0|I do my homework after school.", "toothbrush|🪥|ˈtuːθbrʌʃ|bàn chải đánh răng|tooth-brush|0|My toothbrush is blue.", "alarm|⏰|əˈlɑːrm|chuông báo thức|a-larm|1|My alarm rings at six.", "morning|🌅|ˈmɔːrnɪŋ|buổi sáng|morn-ing|0|I get up early in the morning.", "bedtime|🛌|ˈbedtaɪm|giờ đi ngủ|bed-time|0|Bedtime is at nine o'clock."] },
     { lv: 4, name: "Côn trùng nhỏ", d: ["butterfly|🦋|ˈbʌtərflaɪ|con bướm|but-ter-fly|0|A butterfly has colorful wings.", "ladybug|🐞|ˈleɪdibʌɡ|con bọ rùa|la-dy-bug|0|The ladybug is red with black spots.", "bee|🐝|biː|con ong|bee|0|The bee makes honey.", "ant|🐜|ænt|con kiến|ant|0|An ant is small but strong.", "spider|🕷️|ˈspaɪdər|con nhện|spi-der|0|The spider makes a web.", "caterpillar|🐛|ˈkætərpɪlər|con sâu bướm|cat-er-pil-lar|0|The caterpillar eats green leaves.", "mosquito|🦟|məˈskiːtoʊ|con muỗi|mos-qui-to|1|A mosquito bit my arm.", "grasshopper|🦗|ˈɡræshɑːpər|con châu chấu|grass-hop-per|0|The grasshopper can jump very high."] },
     { lv: 4, name: "Âm nhạc", d: ["piano|🎹|piˈænoʊ|đàn piano|pi-an-o|1|My sister plays the piano.", "violin|🎻|ˌvaɪəˈlɪn|đàn vi-ô-lông|vi-o-lin|2|He plays the violin very well.", "drum|🥁|drʌm|cái trống|drum|0|Boom, boom! I play the drum.", "trumpet|🎺|ˈtrʌmpɪt|kèn trumpet|trum-pet|0|The trumpet is very loud.", "saxophone|🎷|ˈsæksəfoʊn|kèn saxophone|sax-o-phone|0|Dad likes the sound of the saxophone.", "microphone|🎤|ˈmaɪkrəfoʊn|cái micro|mi-cro-phone|0|Sing into the microphone.", "singer|🧑‍🎤|ˈsɪŋər|ca sĩ|sing-er|0|She wants to be a singer.", "accordion|🪗|əˈkɔːrdiən|đàn phong cầm|ac-cor-di-on|1|Grandpa plays the accordion."] },
     { lv: 4, name: "Bốn mùa", d: ["spring|🌸|sprɪŋ|mùa xuân|spring|0|Flowers bloom in spring.", "summer|🏄|ˈsʌmər|mùa hè|sum-mer|0|We go to the beach in summer.", "autumn|🍂|ˈɔːtəm|mùa thu|au-tumn|0|Leaves fall in autumn.", "winter|⛄|ˈwɪntər|mùa đông|win-ter|0|It is cold in winter.", "thunder|⚡|ˈθʌndər|sấm sét|thun-der|0|I can hear thunder outside.", "foggy|🌫️|ˈfɑːɡi|có sương mù|fog-gy|0|It is foggy this morning.", "snowman|☃️|ˈsnoʊmæn|người tuyết|snow-man|0|Let's build a snowman!", "leaf|🍁|liːf|chiếc lá|leaf|0|A red leaf falls from the tree."] },
-    { lv: 5, name: "Gia đình", d: ["grandfather|👴|ˈɡrænfɑːðər|ông|grand-fa-ther|0|My grandfather tells funny stories.", "grandmother|👵|ˈɡrænmʌðər|bà|grand-moth-er|0|My grandmother cooks delicious soup.", "parents|👪|ˈperənts|bố mẹ|par-ents|0|My parents work very hard.", "brother|👦|ˈbrʌðər|anh, em trai|broth-er|0|My brother is ten years old.", "sister|👧|ˈsɪstər|chị, em gái|sis-ter|0|My little sister likes dolls.", "uncle|🧔|ˈʌŋkl|chú, bác, cậu|un-cle|0|My uncle is a farmer.", "aunt|👩|ænt|cô, dì|aunt|0|My aunt lives near the sea.", "cousin|🧒|ˈkʌzn|anh chị em họ|cous-in|0|I play games with my cousin."] },
+    { lv: 5, name: "Gia đình", d: ["grandfather|🧓|ˈɡrænfɑːðər|ông|grand-fa-ther|0|My grandfather tells funny stories.", "grandmother|👵|ˈɡrænmʌðər|bà|grand-moth-er|0|My grandmother cooks delicious soup.", "parents|👪|ˈperənts|bố mẹ|par-ents|0|My parents work very hard.", "brother|👦|ˈbrʌðər|anh, em trai|broth-er|0|My brother is ten years old.", "sister|👧|ˈsɪstər|chị, em gái|sis-ter|0|My little sister likes dolls.", "uncle|🧔|ˈʌŋkl|chú, bác, cậu|un-cle|0|My uncle is a farmer.", "aunt|👩|ænt|cô, dì|aunt|0|My aunt lives near the sea.", "cousin|🧒|ˈkʌzn|anh chị em họ|cous-in|0|I play games with my cousin."] },
     { lv: 5, name: "Cơ thể", d: ["ear|👂|ɪr|tai|ear|0|I hear music with my ears.", "nose|👃|noʊz|mũi|nose|0|I smell flowers with my nose.", "eye|👁️|aɪ|mắt|eye|0|Close your eyes and sleep.", "hand|✋|hænd|bàn tay|hand|0|Raise your hand, please.", "foot|🦶|fʊt|bàn chân|foot|0|I kick the ball with my foot.", "leg|🦵|leɡ|chân|leg|0|A spider has eight legs.", "arm|💪|ɑːrm|cánh tay|arm|0|My arm is strong.", "brain|🧠|breɪn|bộ não|brain|0|Your brain helps you think."] },
     { lv: 5, name: "Bàn ăn", d: ["spoon|🥄|spuːn|cái thìa|spoon|0|I eat soup with a spoon.", "fork|🍴|fɔːrk|cái nĩa|fork|0|Use a fork for the salad.", "knife|🔪|naɪf|con dao|knife|0|Be careful with the knife.", "plate|🍽️|pleɪt|cái đĩa|plate|0|Put the rice on the plate.", "bowl|🥣|boʊl|cái bát|bowl|0|I have a bowl of noodles.", "chopsticks|🥢|ˈtʃɑːpstɪks|đôi đũa|chop-sticks|0|We eat rice with chopsticks.", "cup|☕|kʌp|cái cốc|cup|0|Dad drinks a cup of tea.", "teapot|🫖|ˈtiːpɑːt|ấm trà|tea-pot|0|The teapot is very hot."] },
     { lv: 5, name: "Rau củ", d: ["cabbage|🥬|ˈkæbɪdʒ|bắp cải|cab-bage|0|Rabbits love cabbage.", "onion|🧅|ˈʌnjən|củ hành|on-ion|0|Onions make me cry.", "garlic|🧄|ˈɡɑːrlɪk|củ tỏi|gar-lic|0|Garlic smells very strong.", "pepper|🌶️|ˈpepər|quả ớt|pep-per|0|This red pepper is very hot.", "mushroom|🍄|ˈmʌʃruːm|cây nấm|mush-room|0|I like mushroom soup.", "cucumber|🥒|ˈkjuːkʌmbər|dưa chuột|cu-cum-ber|0|A cucumber is long and green.", "avocado|🥑|ˌævəˈkɑːdoʊ|quả bơ|av-o-ca-do|2|I drink avocado smoothie.", "eggplant|🍆|ˈeɡplænt|cà tím|egg-plant|0|An eggplant is purple."] },
@@ -4294,14 +4373,14 @@ try{
     { lv: 5, name: "Ngoài trời", d: ["camping|🏕️|ˈkæmpɪŋ|cắm trại|camp-ing|0|We go camping in the forest.", "hiking|🥾|ˈhaɪkɪŋ|leo núi, đi bộ đường dài|hik-ing|0|Hiking makes my legs strong.", "skiing|⛷️|ˈskiːɪŋ|trượt tuyết|ski-ing|0|Skiing is fun in winter.", "boxing|🥊|ˈbɑːksɪŋ|quyền anh|box-ing|0|My uncle likes boxing.", "golf|⛳|ɡɑːlf|đánh gôn|golf|0|Grandpa plays golf on Sundays.", "bowling|🎳|ˈboʊlɪŋ|bowling|bowl-ing|0|Let's go bowling with friends.", "archery|🏹|ˈɑːrtʃəri|bắn cung|arch-er-y|0|Archery needs good eyes.", "rowing|🚣|ˈroʊɪŋ|chèo thuyền|row-ing|0|Rowing is hard work."] },
     { lv: 5, name: "Tính cách", d: ["brave|🦁|breɪv|dũng cảm|brave|0|The firefighter is very brave.", "kind|🤝|kaɪnd|tốt bụng|kind|0|Be kind to your friends.", "shy|🙈|ʃaɪ|nhút nhát|shy|0|The new girl is a little shy.", "funny|🤡|ˈfʌni|vui tính|fun-ny|0|My dad is very funny.", "clever|💡|ˈklevər|thông minh|clev-er|0|The fox is clever.", "lazy|😪|ˈleɪzi|lười biếng|la-zy|0|Don't be lazy, do your homework!", "friendly|😊|ˈfrendli|thân thiện|friend-ly|0|Our neighbor is very friendly.", "polite|🙇|pəˈlaɪt|lễ phép|po-lite|1|Say please and thank you. Be polite."] },
     { lv: 5, name: "Công nghệ", d: ["phone|📱|foʊn|điện thoại|phone|0|Mom calls me on the phone.", "laptop|💻|ˈlæptɑːp|máy tính xách tay|lap-top|0|Dad works on his laptop.", "camera|📷|ˈkæmərə|máy ảnh|cam-er-a|0|Smile at the camera!", "printer|🖨️|ˈprɪntər|máy in|print-er|0|The printer is out of paper.", "keyboard|⌨️|ˈkiːbɔːrd|bàn phím|key-board|0|Type your name on the keyboard.", "battery|🔋|ˈbætəri|pin|bat-ter-y|0|My robot needs a new battery.", "internet|🌐|ˈɪntərnet|mạng internet|in-ter-net|0|We learn English on the internet.", "email|📧|ˈiːmeɪl|thư điện tử|e-mail|0|I send an email to my teacher."] },
-    { lv: 5, name: "Mua sắm", d: ["menu|📜|ˈmenjuː|thực đơn|men-u|0|Can I see the menu, please?", "waiter|🤵|ˈweɪtər|người phục vụ|wait-er|0|The waiter brings our food.", "bill|🧾|bɪl|hóa đơn|bill|0|Dad pays the bill.", "money|💵|ˈmʌni|tiền|mon-ey|0|I save my money in a box.", "wallet|👛|ˈwɑːlɪt|cái ví|wal-let|0|Mom's wallet is red.", "basket|🧺|ˈbæskɪt|cái giỏ|bas-ket|0|Put the apples in the basket.", "price|🏷️|praɪs|giá tiền|price|0|What is the price of this toy?", "shopping|🛍️|ˈʃɑːpɪŋ|đi mua sắm|shop-ping|0|We go shopping on Saturday."] },
+    { lv: 5, name: "Mua sắm", d: ["menu|🗂️|ˈmenjuː|thực đơn|men-u|0|Can I see the menu, please?", "waiter|🤵|ˈweɪtər|người phục vụ|wait-er|0|The waiter brings our food.", "bill|🧾|bɪl|hóa đơn|bill|0|Dad pays the bill.", "money|💵|ˈmʌni|tiền|mon-ey|0|I save my money in a box.", "wallet|👛|ˈwɑːlɪt|cái ví|wal-let|0|Mom's wallet is red.", "basket|🧺|ˈbæskɪt|cái giỏ|bas-ket|0|Put the apples in the basket.", "price|🏷️|praɪs|giá tiền|price|0|What is the price of this toy?", "shopping|🛍️|ˈʃɑːpɪŋ|đi mua sắm|shop-ping|0|We go shopping on Saturday."] },
     { lv: 5, name: "Nơi chốn 2", d: ["school|🏫|skuːl|trường học|school|0|I walk to school every day.", "zoo|🦓|zuː|sở thú|zoo|0|We see zebras at the zoo.", "park|🌳|pɑːrk|công viên|park|0|Let's play in the park.", "station|🚉|ˈsteɪʃn|nhà ga|sta-tion|0|The train is at the station.", "theater|🎭|ˈθiːətər|nhà hát|the-a-ter|0|We watch a show at the theater.", "pharmacy|🏪|ˈfɑːrməsi|hiệu thuốc|phar-ma-cy|0|Mom buys medicine at the pharmacy.", "bank|🏦|bæŋk|ngân hàng|bank|0|Dad keeps money in the bank.", "factory|🏭|ˈfæktəri|nhà máy|fac-to-ry|0|My uncle works in a factory."] },
     { lv: 6, name: "Trái cây 2", d: ["strawberry|🍓|ˈstrɔːberi|dâu tây|straw-ber-ry|0|A strawberry is red and sweet.", "cherry|🍒|ˈtʃeri|quả anh đào|cher-ry|0|I put a cherry on my cake.", "peach|🍑|piːtʃ|quả đào|peach|0|This peach is soft and juicy.", "mango|🥭|ˈmæŋɡoʊ|quả xoài|man-go|0|Mangoes are yellow inside.", "coconut|🥥|ˈkoʊkənʌt|quả dừa|co-co-nut|0|I drink coconut water at the beach.", "kiwi|🥝|ˈkiːwi|quả kiwi|ki-wi|0|A kiwi is green inside.", "orange|🍊|ˈɔːrɪndʒ|quả cam|or-ange|0|I peel an orange for my sister.", "blueberry|🫐|ˈbluːberi|việt quất|blue-ber-ry|0|A blueberry is small and blue."] },
     { lv: 6, name: "Phép thuật", d: ["superhero|🦸|ˈsuːpərhɪroʊ|siêu anh hùng|su-per-he-ro|0|The superhero saves the city.", "ghost|👻|ɡoʊst|con ma|ghost|0|The little ghost says boo!", "vampire|🧛|ˈvæmpaɪər|ma cà rồng|vam-pire|0|The vampire sleeps in the day.", "genie|🧞|ˈdʒiːni|thần đèn|ge-nie|0|The genie gives you three wishes.", "mermaid|🧜|ˈmɜːrmeɪd|nàng tiên cá|mer-maid|0|The mermaid sings under the sea.", "elf|🧝|elf|chú yêu tinh|elf|0|The elf has pointy ears.", "zombie|🧟|ˈzɑːmbi|xác sống|zom-bie|0|The zombie walks very slowly.", "magic|✨|ˈmædʒɪk|phép thuật|mag-ic|0|The wizard does magic tricks."] },
     { lv: 6, name: "Dụng cụ", d: ["hammer|🔨|ˈhæmər|cái búa|ham-mer|0|Dad uses a hammer to fix the chair.", "saw|🪚|sɔː|cái cưa|saw|0|The builder cuts wood with a saw.", "screwdriver|🪛|ˈskruːdraɪvər|tua vít|screw-driv-er|0|I need a screwdriver to open the box.", "ladder|🪜|ˈlædər|cái thang|lad-der|0|Climb the ladder carefully.", "wrench|🔧|rentʃ|cờ lê|wrench|0|The mechanic uses a wrench.", "magnet|🧲|ˈmæɡnət|nam châm|mag-net|0|A magnet can pick up nails.", "flashlight|🔦|ˈflæʃlaɪt|đèn pin|flash-light|0|Use a flashlight in the dark.", "toolbox|🧰|ˈtuːlbɑːks|hộp dụng cụ|tool-box|0|Put the tools in the toolbox."] },
     { lv: 6, name: "Bánh ngọt", d: ["cupcake|🧁|ˈkʌpkeɪk|bánh cupcake|cup-cake|0|This cupcake has pink cream.", "pudding|🍮|ˈpʊdɪŋ|bánh flan|pud-ding|0|I love caramel pudding.", "pie|🥧|paɪ|bánh nướng nhân|pie|0|Grandma makes apple pie.", "waffle|🧇|ˈwɑːfl|bánh tổ ong|waf-fle|0|I eat a waffle with honey.", "pancake|🥞|ˈpænkeɪk|bánh kếp|pan-cake|0|Mom makes pancakes on Sunday.", "lollipop|🍭|ˈlɑːlipɑːp|kẹo mút|lol-li-pop|0|The lollipop is very big.", "bread|🍞|bred|bánh mì|bread|0|I buy bread at the bakery.", "pretzel|🥨|ˈpretsl|bánh quy xoắn|pret-zel|0|A pretzel looks like a knot."] },
     { lv: 6, name: "Các nước", d: ["Vietnam|🇻🇳|ˌviːetˈnɑːm|Việt Nam|Vi-et-nam|2|I live in Vietnam.", "Japan|🇯🇵|dʒəˈpæn|Nhật Bản|Ja-pan|1|Japan has many cherry trees.", "Korea|🇰🇷|kəˈriːə|Hàn Quốc|Ko-re-a|1|My cousin visited Korea.", "China|🇨🇳|ˈtʃaɪnə|Trung Quốc|Chi-na|0|China has a very long wall.", "America|🇺🇸|əˈmerɪkə|nước Mỹ|A-mer-i-ca|1|My uncle lives in America.", "England|🇬🇧|ˈɪŋɡlənd|nước Anh|Eng-land|0|People in England speak English.", "France|🇫🇷|fræns|nước Pháp|France|0|France is famous for bread.", "Australia|🇦🇺|ɔːˈstreɪliə|nước Úc|Aus-tra-li-a|1|Kangaroos live in Australia."] },
-    { lv: 6, name: "Lớp học", d: ["question|❓|ˈkwestʃən|câu hỏi|ques-tion|0|Can I ask a question?", "answer|💬|ˈænsər|câu trả lời|an-swer|0|Do you know the answer?", "student|🧑‍🎓|ˈstuːdnt|học sinh|stu-dent|0|I am a good student.", "lesson|📖|ˈlesn|bài học|les-son|0|Today's lesson is about animals.", "uniform|👔|ˈjuːnɪfɔːrm|đồng phục|u-ni-form|0|We wear a uniform to school.", "exam|📋|ɪɡˈzæm|bài thi|ex-am|1|I study hard for the exam.", "friend|🧑‍🤝‍🧑|frend|bạn bè|friend|0|She is my best friend.", "classmate|👫|ˈklæsmeɪt|bạn cùng lớp|class-mate|0|My classmate sits next to me."] },
+    { lv: 6, name: "Lớp học", d: ["question|❓|ˈkwestʃən|câu hỏi|ques-tion|0|Can I ask a question?", "answer|💬|ˈænsər|câu trả lời|an-swer|0|Do you know the answer?", "student|🧑‍🎓|ˈstuːdnt|học sinh|stu-dent|0|I am a good student.", "lesson|📕|ˈlesn|bài học|les-son|0|Today's lesson is about animals.", "uniform|👔|ˈjuːnɪfɔːrm|đồng phục|u-ni-form|0|We wear a uniform to school.", "exam|📋|ɪɡˈzæm|bài thi|ex-am|1|I study hard for the exam.", "friend|🧑‍🤝‍🧑|frend|bạn bè|friend|0|She is my best friend.", "classmate|👫|ˈklæsmeɪt|bạn cùng lớp|class-mate|0|My classmate sits next to me."] },
     { lv: 6, name: "Đồ dùng trong nhà", d: ["soap|🧼|soʊp|xà phòng|soap|0|Wash your hands with soap.", "sponge|🧽|spʌndʒ|miếng bọt biển|sponge|0|I wash the dishes with a sponge.", "tissue|🧻|ˈtɪʃuː|giấy lau|tis-sue|0|Can I have a tissue, please?", "bucket|🪣|ˈbʌkɪt|cái xô|buck-et|0|Fill the bucket with water.", "broom|🧹|bruːm|cái chổi|broom|0|I sweep the floor with a broom.", "key|🔑|kiː|chìa khóa|key|0|Don't lose your key.", "thermometer|🌡️|θərˈmɑːmɪtər|nhiệt kế|ther-mom-e-ter|1|The thermometer says it is hot.", "pillow|🛏️|ˈpɪloʊ|cái gối|pil-low|0|My pillow is soft."] }
   ];
   const UNITS = RAW.map((u) => ({ lv: u.lv, name: u.name, words: u.d.map((s) => {
@@ -5072,6 +5151,31 @@ try{
     { n: "Sinh tố", e: "🥤", steps: [["First, pour some milk into the blender.", "🥛"], ["Next, add a banana.", "🍌"], ["Then, add some strawberries.", "🍓"], ["Finally, put in some ice.", "🧊"]] },
     { n: "Bữa sáng", e: "🍳", steps: [["First, crack an egg into the pan.", "🥚"], ["Next, cook some bacon.", "🥓"], ["Then, make some toast.", "🍞"], ["Finally, pour a glass of orange juice.", "🧃"]] }
   ];
+  window.__bhT = (g, k) => {
+    if (cleanup) {
+      cleanup();
+      cleanup = null;
+    }
+    review = null;
+    play = g;
+    jday = null;
+    grFree = null;
+    UI = k;
+    U = UNITS[k];
+    GR = GRAM[k % GRAM.length];
+    const w = pick(U.words, 1)[0];
+    steps = [[g, w]];
+    idx = 0;
+    stars = 0;
+    firstOk = 0;
+    firstTotal = 0;
+    pron = [];
+    combo = 0;
+    gained = 0;
+    t0 = Date.now();
+    show2();
+    return U.name + " / " + w.w;
+  };
   home2();
 }
 
