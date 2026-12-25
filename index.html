@@ -225,6 +225,7 @@ svg[data-av]:not([data-full]){clip-path:inset(-20% -30% 0 -30%)}
 #netb{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#13254d;color:#fff;text-align:center;padding:8px;font-size:14px}button:disabled{opacity:.5}
 body[class*="se-"] .top .bar{background:#fff;border-radius:14px;padding:5px 10px}
 .me svg[data-av]{width:90px;height:150px}.act>.me{zoom:.8}.book .act>.me{zoom:.28}@media(max-width:480px){.act>.me{zoom:.6}.book .act>.me{zoom:.26}}
+#mic.rec{animation:pulse 1.1s infinite;background:var(--ok);box-shadow:0 5px 0 #0c6b45}.kl,.sent,.cm,.word{cursor:pointer}.rd1{animation:rd1 .6s}@keyframes rd1{30%{background:#fff0a8}}
 .note{font-size:15px;opacity:.8;text-align:center;margin-top:8px}
 .lvl{font-size:24px;margin:22px 0 4px;text-align:left}
 .unit{display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 10px;padding:10px 16px}
@@ -252,6 +253,42 @@ try{
       return (ODD.test(n) ? 1e3 : 0) + (k < 0 ? 50 : k) + (/^en[-_]us/i.test(v.lang) ? 0 : 20);
     };
     return Array.from(vs).filter((v) => /^en/i.test(v.lang)).sort((a, b) => rank(a) - rank(b));
+  }, loadClips2 = function() {
+    try {
+      fetch(ABASE() + "index.json").then((r) => r.ok ? r.json() : null).then((j) => {
+        clipIdx = j;
+      }).catch(() => {
+      });
+    } catch (e) {
+    }
+  }, getPack2 = function(n) {
+    if (!clipPk[n]) clipPk[n] = fetch(ABASE() + clipIdx.f[n]).then((r) => {
+      if (!r.ok) throw 0;
+      return r.arrayBuffer();
+    }).catch((e) => {
+      delete clipPk[n];
+      throw e;
+    });
+    return clipPk[n];
+  }, preload2 = function(texts) {
+    if (!clipIdx) return;
+    const s = /* @__PURE__ */ new Set();
+    texts.forEach((t) => {
+      const c = clipIdx.t[ckey(t)];
+      if (c) s.add(c[0]);
+    });
+    s.forEach((n) => getPack2(n).catch(() => {
+    }));
+  }, stopClip2 = function() {
+    if (curSrc) {
+      const s = curSrc;
+      curSrc = null;
+      try {
+        s.onended = null;
+        s.stop();
+      } catch (e) {
+      }
+    }
   }, speakAll2 = function(items, cb) {
     const tok = ++spkTok;
     let fired = false;
@@ -262,11 +299,39 @@ try{
       }
     };
     spokeAt = Date.now();
+    stopClip2();
     if (micOn) {
       const m = micOn;
       micOn = null;
       m();
     }
+    let wait = 0;
+    try {
+      if (speechSynthesis.speaking || speechSynthesis.pending) {
+        speechSynthesis.cancel();
+        wait = 120;
+      }
+    } catch (e) {
+    }
+    const since = Date.now() - micEnd;
+    if (since < 450) wait = Math.max(wait, 450 - since);
+    const run = () => {
+      if (tok !== spkTok) return;
+      if (items.every((i) => hasClip(i.t))) {
+        wakeAudio2();
+        if (ac) {
+          playClips(items, tok).then((n) => {
+            if (tok !== spkTok || n < 0) return;
+            n >= items.length ? fin() : speakDev2(items.slice(n), tok, fin);
+          });
+          return;
+        }
+      }
+      speakDev2(items, tok, fin);
+    };
+    if (wait) setTimeout(run, wait);
+    else run();
+  }, speakDev2 = function(items, tok, fin) {
     let s;
     try {
       s = window.speechSynthesis;
@@ -278,13 +343,13 @@ try{
     let round = 0;
     const go = () => {
       if (tok !== spkTok) return;
-      let ok = false;
+      let ok = false, used = "";
       sess2("playback");
       try {
         s.resume();
       } catch (e) {
       }
-      const vs = round === 0 ? enVoices2() : [];
+      const vs = round === 0 ? enVoices2().filter((v) => !badVoice[v.name]) : [];
       uKeep = [];
       try {
         items.forEach((it, i) => {
@@ -297,8 +362,9 @@ try{
           if (v) {
             u.voice = v;
             u.lang = v.lang;
+            used = v.name;
           }
-          u.onstart = () => {
+          u.onstart = u.onboundary = () => {
             ok = true;
             sndLog = "đã phát" + (v ? " · " + v.name : "");
           };
@@ -320,29 +386,31 @@ try{
       } catch (e) {
         sndLog = "lỗi " + (e && e.name);
       }
-      setTimeout(() => {
-        if (tok !== spkTok || ok || fired) return;
+      let looks = 0;
+      const look = () => {
+        if (tok !== spkTok || ok || fin.done) return;
+        let sp = false;
+        try {
+          sp = s.speaking && !s.pending;
+        } catch (e) {
+        }
+        if (sp && looks++ < 1) {
+          setTimeout(look, 1500);
+          return;
+        }
+        if (used) badVoice[used] = 1;
         try {
           s.cancel();
         } catch (e) {
         }
-        if (round++ < 1) setTimeout(go, 150);
+        if (round++ < 1) setTimeout(go, 180);
         else soundFail2(items, fin);
-      }, 1600);
+      };
+      setTimeout(look, 1300);
     };
-    let wait = 0;
-    try {
-      if (s.speaking || s.pending) {
-        s.cancel();
-        wait = 90;
-      }
-    } catch (e) {
-    }
-    const since = Date.now() - micEnd;
-    if (since < 450) wait = Math.max(wait, 450 - since);
-    if (wait) setTimeout(go, wait);
-    else go();
+    go();
   }, soundFail2 = function(items, fin) {
+    sndFail++;
     if (tts && ttsFails < 2) {
       sndLog = "chuyển sang giọng Claude";
       tts.speak(items.map((i) => i.t).join(" "), { language: "en", rate: 0.85 }).then(fin, () => {
@@ -452,6 +520,7 @@ try{
       cleanup();
       cleanup = null;
     }
+    actEnd2("Bỏ dở");
     review = null;
     play = null;
     lastZone = null;
@@ -473,7 +542,7 @@ try{
     app.innerHTML = '<div class="hud"><button class="avt big" id="avh" aria-label="Avatar">'.concat(avatarSVG2(70), '</button><div class="hx"><b>Cấp ').concat(L, " · ").concat(RANKS[Math.min(L - 1, RANKS.length - 1)], '</b><div class="track"><div class="fill" style="width:').concat(xp % 300 / 3, '%;background:var(--org)"></div></div><small>').concat(xp, " XP · còn ").concat(300 - xp % 300, ' XP lên cấp · <b style="color:var(--org)">🪙 ').concat(store.get("bhcoin"), ' xu</b></small></div><div class="fire">🔥 ').concat(st, '<small>ngày liên tiếp</small></div></div>\n  <div class="say">').concat(MASCOT, '<div class="bub"><span>').concat(nDue ? "Hello! Hôm nay có ".concat(nDue, " từ cần ôn. Mình ôn trước cho khỏi quên nhé!") : place ? "Hello! Sẵn sàng phiêu lưu tiếp chưa nào?" : "Hello! Mình là Mo. Làm bài kiểm tra nhỏ để Mo biết trình độ của con nhé!", '</span><button class="spk" id="hi">🔊</button></div></div>\n  ').concat(seasonCard2(), "\n  ").concat(journeyHomeCard2(), "\n  ").concat(hubHTML2(nDue), '\n  <div class="card2"><b>🎯 Nhiệm vụ hôm nay</b>').concat(QUESTS.map(([k, n, l]) => '<div class="qrow"><span>'.concat(l, "</span><b>").concat(Math.min(q[k] || 0, n), "/").concat(n, " ").concat((q[k] || 0) >= n ? "✅" : "", "</b></div>")).join(""), "\n   ").concat(questDone(q) && !q.claimed ? '<button class="big gr" id="qc" style="width:100%;margin-top:8px">🎁 Mở rương nhiệm vụ</button>' : q.claimed ? '<p class="note" style="margin:6px 0 0">Đã nhận rương hôm nay. Mai quay lại nhé!</p>' : "", '</div>\n  <div class="row" style="margin-top:12px">').concat(place ? "" : '<button class="big" id="pt">📝 Kiểm tra đầu vào</button>', "</div>\n  ").concat((() => {
       const pt = getPet2();
       return '<div class="duo2"><button class="hc" id="hpet"><span class="big2">'.concat(pt ? petEmoji(pt) : "🥚", "</span><b>Thú cưng</b><small>").concat(pt ? pt.full < 40 ? "Đang đói! 🍖" : pt.hap < 40 ? "Muốn chơi! ⚽" : "Đang vui 💖" : "Nhận trứng thôi!", " · 🍎 ").concat(store.get("bhfood"), '</small></button><button class="hc" id="hwh"><span class="big2').concat(canSpin() ? " spinme" : "", '">🎡</span><b>Vòng quay</b><small>').concat(canSpin() ? "Có lượt quay!" : "Mai quay tiếp", "</small></button></div>");
-    })(), '\n  <div class="card2"><b>🎪 Khu vui chơi</b> <small class="note">dùng từ con đã học</small><div class="zbtns"><button class="zbtn" data-z="speak"><span>🗣️</span>Khu luyện nói<small>8 trò nói</small></button><button class="zbtn" data-z="listen"><span>👂</span>Khu luyện nghe<small>12 trò nghe</small></button></div><div class="pg">').concat(PLAYS.map(([g, e, n]) => '<button data-g="'.concat(g, '"><span>').concat(e, "</span>").concat(n, "</button>")).join(""), "</div></div>\n  ").concat(order.map((lv) => known(lv) ? '<details class="card2"><summary>'.concat(LV[lv][0], " ").concat(LV[lv][1], ' · <b style="color:var(--ok)">Con đã biết ✓</b> (chạm để ôn)</summary>').concat(path(lv), "</details>") : '<h2 class="lvl">'.concat(LV[lv][0], " ").concat(LV[lv][1], "</h2>").concat(path(lv))).join(""), '\n  <details class="card2" id="shopd"><summary>🛍️ Cửa hàng của Mo · 🪙 ').concat(store.get("bhcoin"), " xu</summary>").concat(shopHTML2(), '</details>\n  <details class="card2"><summary>🏆 Bộ sưu tập: ').concat(badges ? badges.split("🏅").length - 1 : 0, " huy hiệu · ").concat(stk.length, ' sticker</summary><div class="coll">').concat(badges || '<span class="note">Hạ trùm cuối bài để nhận huy hiệu</span>', '</div><div class="coll">').concat(stk.join(" ") || "", '</div></details>\n  <details class="card2" id="bkd"><summary>💾 Sao lưu & chuyển máy</summary>').concat(backupHTML2(), '</details>\n  <details class="card2"><summary>⚙️ Âm thanh & micro</summary><div class="row" style="margin-top:10px"><button class="big" id="test">🔊 Thử loa</button><button class="big or" id="snh">🔈 Không nghe thấy tiếng?</button><button class="big lt" id="vc"></button><button class="big lt" id="rs"></button></div><div class="row"><button class="big or" id="mt">🎤 Kiểm tra micro</button></div><div class="note" id="mtr"></div>').concat(place ? '<div class="row"><button class="big lt" id="pt">📝 Làm lại kiểm tra đầu vào</button></div>' : "", '</details>\n  <div class="row"><button class="big lt" id="snh2">🔈 Không nghe thấy tiếng?</button></div>\n  <p class="note">Học mỗi ngày để giữ chuỗi 🔥. Hạ trùm cuối bài để nhận rương kho báu và huy hiệu.</p>');
+    })(), '\n  <div class="card2"><b>🎪 Khu vui chơi</b> <small class="note">dùng từ con đã học</small><div class="zbtns"><button class="zbtn" data-z="speak"><span>🗣️</span>Khu luyện nói<small>8 trò nói</small></button><button class="zbtn" data-z="listen"><span>👂</span>Khu luyện nghe<small>12 trò nghe</small></button></div><div class="pg">').concat(PLAYS.map(([g, e, n]) => '<button data-g="'.concat(g, '"><span>').concat(e, "</span>").concat(n, "</button>")).join(""), "</div></div>\n  ").concat(order.map((lv) => known(lv) ? '<details class="card2"><summary>'.concat(LV[lv][0], " ").concat(LV[lv][1], ' · <b style="color:var(--ok)">Con đã biết ✓</b> (chạm để ôn)</summary>').concat(path(lv), "</details>") : '<h2 class="lvl">'.concat(LV[lv][0], " ").concat(LV[lv][1], "</h2>").concat(path(lv))).join(""), '\n  <details class="card2" id="shopd"><summary>🛍️ Cửa hàng của Mo · 🪙 ').concat(store.get("bhcoin"), " xu</summary>").concat(shopHTML2(), '</details>\n  <details class="card2"><summary>🏆 Bộ sưu tập: ').concat(badges ? badges.split("🏅").length - 1 : 0, " huy hiệu · ").concat(stk.length, ' sticker</summary><div class="coll">').concat(badges || '<span class="note">Hạ trùm cuối bài để nhận huy hiệu</span>', '</div><div class="coll">').concat(stk.join(" ") || "", '</div></details>\n  <details class="card2" id="bkd"><summary>💾 Sao lưu & chuyển máy</summary>').concat(backupHTML2(), '</details>\n  <details class="card2"><summary>📡 Gửi số liệu cho bố mẹ</summary>').concat(syncHTML(), '</details>\n  <details class="card2"><summary>⚙️ Âm thanh & micro</summary><div class="row" style="margin-top:10px"><button class="big gr" id="vpk">⬇️ Tải giọng đọc để học không mạng (35 MB)</button></div><div class="note" id="vpm"></div><div class="row" style="margin-top:10px"><button class="big" id="test">🔊 Thử loa</button><button class="big or" id="snh">🔈 Không nghe thấy tiếng?</button><button class="big lt" id="vc"></button><button class="big lt" id="rs"></button></div><div class="row"><button class="big or" id="mt">🎤 Kiểm tra micro</button></div><div class="note" id="mtr"></div>').concat(place ? '<div class="row"><button class="big lt" id="pt">📝 Làm lại kiểm tra đầu vào</button></div>' : "", '</details>\n  <div class="row"><button class="big lt" id="snh2">🔈 Không nghe thấy tiếng?</button></div>\n  <p class="note">Học mỗi ngày để giữ chuỗi 🔥. Hạ trùm cuối bài để nhận rương kho báu và huy hiệu.</p>');
     app.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => {
       if (b.dataset.lock) {
         shake2(b);
@@ -497,6 +566,8 @@ try{
     };
     bindHub2();
     netBadge2();
+    bindSync2();
+    bindVoicePack2();
     $("grl").onclick = grammarPage2;
     bindSeason2();
     applySeason2();
@@ -586,6 +657,7 @@ try{
     gained = 0;
     t0 = Date.now();
     markDay2();
+    preload2(U.words.map((w) => w.w));
     show2();
   }, frame2 = function(title, body) {
     if (cleanup) {
@@ -628,7 +700,7 @@ try{
     mood2("sad");
     emote2("🤔");
     const sw = steps && steps[idx];
-    if (sw && sw[1] && sw[1].w) missW2(sw[1]);
+    if (sw && sw[1] && sw[1].w && Date.now() - asrAt > 1200) missW2(sw[1]);
     const m = $("msg");
     if (!m) return;
     m.className = "msg bad";
@@ -652,8 +724,17 @@ try{
     if (first) firstOk++;
     log2("n", 1);
     if (first) log2("ok", 1);
+    if (act) {
+      act.tot = (act.tot || 0) + 1;
+      if (first) act.ok = (act.ok || 0) + 1;
+    }
   }, show2 = function() {
     const [k, w] = steps[idx];
+    if (idx === 0 && !(act && act.steps === steps)) {
+      actStart2(review ? "Ôn tập" : play ? "Trò chơi" : jday ? "Hành trình" : grFree != null ? "Ngữ pháp" : seFree != null ? "Lễ hội" : "Bài học", play ? (PLAYS.find((x) => x[0] === play) || [0, 0, play])[2] + " · " + U.name : U.name);
+      act.steps = steps;
+    }
+    actStep2(k, idx, steps.length);
     ({ learn: learn2, listen: listen2, match: match2, drag: drag2, missing: missing2, arrange: arrange2, search: search2, speak: speak2, speakS: speakS2, spell: spell2, stress: stress2, sentence: sentence2, balloon: balloon2, trap: trap2, tf: tf2, build: build2, speed: speed2, pairs: pairs2, spellListen: spellListen2, story: story2, race: race2, sayIt: sayIt2, interview: interview2, dialog: dialog2, tale: tale2, buddy: buddy2, situation: situation2, boss: boss2, chant: chant2, bingo: bingo2, whack: whack2, rescue: rescue2, riddle: riddle2, quiz: quiz2, board: board2, chain: chain2, shadow: shadow2, minpair: minpair2, twister: twister2, qa: qa2, simon: simon2, numbers: numbers2, dictation: dictation2, puzzle: puzzle2, memory: memory2, grIntro: grIntro2, grQuiz: grQuiz2, grBuild: grBuild2, grSpeak: grSpeak2, ispy: ispy2, cooking: cooking2 })[k](w);
     if (w) app.querySelectorAll(".hero").forEach((h) => {
       h.style.cursor = "pointer";
@@ -924,11 +1005,19 @@ try{
       for (let j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j;
     }
     return d[a.length][b.length];
-  }, phon2 = function(w) {
-    let s = String(w).toLowerCase().replace(/[^a-z]/g, "");
-    if (!s) return "";
-    s = s.replace(/^kn/, "n").replace(/^wr/, "r").replace(/^wh/, "w").replace(/tch/g, "C").replace(/ch/g, "C").replace(/sh/g, "S").replace(/th/g, "T").replace(/ph/g, "f").replace(/gh/g, "").replace(/dge/g, "j").replace(/ck/g, "k").replace(/c(?=[eiy])/g, "s").replace(/c/g, "k").replace(/q/g, "k").replace(/x/g, "ks").replace(/z/g, "s").replace(/(.)\1+/g, "$1");
-    return s[0] + s.slice(1).replace(/[aeiouyw]/g, "");
+  }, g22 = function(w) {
+    if (_g[w] != null) return _g[w];
+    let s = w.replace(/[^a-z]/g, "");
+    s = s.replace(/ye$|ai$/, "I").replace(/^([^aeiouy]{1,2})y$/, "$1I").replace(/^kn|^gn/, "n").replace(/^wr/, "r").replace(/^wh/, "w").replace(/mb$/, "m").replace(/(tion|sion|cian)/g, "Sən").replace(/ture$/, "Cə").replace(/tch|ch/g, "C").replace(/sh/g, "S").replace(/ph/g, "f").replace(/th/g, "T").replace(/igh/g, "I").replace(/^gh/, "g").replace(/gh/g, "").replace(/dge|^j|j/g, "J").replace(/ge$/, "J").replace(/ng/g, "N").replace(/ck|q/g, "k").replace(/x/g, "ks").replace(/c(?=[eiy])/g, "s").replace(/c/g, "k").replace(/ai|ay|ei/g, "A").replace(/ee|ea|ie(?=.)/g, "E").replace(/oa|oe|ow$/g, "O").replace(/oo|ew|ue/g, "U").replace(/ou|ow/g, "W").replace(/a([bdfgkjlmnprstvzCTSJ])e(s?)$/, "A$1$2").replace(/i([bdfgkjlmnprstvzCTSJ])e(s?)$/, "I$1$2").replace(/o([bdfgkjlmnprstvzCTSJ])e(s?)$/, "O$1$2").replace(/u([bdfgkjlmnprstvzCTSJ])e(s?)$/, "U$1$2").replace(/ie$/, "I").replace(/(.)\1+/g, "$1").replace(/e$/, "").replace(/y$/, "E").replace(/^y/, "j").replace(/y/g, "i").replace(/z/g, "s");
+    return _g[w] = s;
+  }, pdist2 = function(a, b) {
+    const n = a.length, m = b.length, D = [];
+    const gap = (s, i) => isV(s[i]) ? 0.6 : i === s.length - 1 && s.length > 2 ? 0.5 : s[i] === "r" || s[i] === "h" ? 0.55 : 0.9;
+    for (let i = 0; i <= n; i++) {
+      D[i] = [];
+      for (let j = 0; j <= m; j++) D[i][j] = !i && !j ? 0 : Math.min(i ? D[i - 1][j] + gap(a, i - 1) : 9, j ? D[i][j - 1] + gap(b, j - 1) : 9, i && j ? D[i - 1][j - 1] + sub(a[i - 1], b[j - 1]) : 9);
+    }
+    return D[n][m];
   }, cands2 = function(ws) {
     const out = ws.slice();
     for (let i = 0; i < ws.length - 1; i++) {
@@ -939,20 +1028,30 @@ try{
     return out;
   }, wordMatch2 = function(h, x) {
     if (!h || !x) return 0;
-    if (same(h, x)) return 1;
-    const ph = phon2(h), px = phon2(x);
-    if (x.length >= 5 && h.length >= 3 && (ph === px || ph.replace(/r$/, "") === px || px.replace(/r$/, "") === ph)) return 0.9;
-    const r = sim(h, x);
-    if (h.length >= 4 && (h.includes(x) || x.includes(h)) && Math.min(h.length, x.length) / Math.max(h.length, x.length) >= 0.7) return 0.85;
-    return r >= 0.8 ? 0.82 : r >= 0.6 && x.length >= 5 ? 0.74 : r >= 0.66 && x.length >= 3 ? 0.72 : r * 0.7;
+    h = h.replace(/'/g, "");
+    x = x.replace(/'/g, "");
+    if (h === x || homo(h, x)) return 1;
+    if (x.length > 2 && same(h, x)) return 0.95;
+    const la = g22(h).length, lb = g22(x).length, n = Math.max(la, lb);
+    if (Math.min(la, lb) / n < 0.6) return 0;
+    const p = psim(h, x);
+    if (n >= 3 && h.length >= 6 && x.length >= 5 && (h.startsWith(x) || h.endsWith(x))) return 0.85;
+    if (p >= 0.95) return 0.92;
+    if (n <= 2) return p * 0.6;
+    if (p >= 0.85) return 0.85;
+    if (p >= 0.76) return 0.78;
+    if (p >= (n >= 6 ? 0.68 : 0.71)) return 0.73;
+    return p * 0.7;
   }, scoreWord2 = function(target, alts) {
-    const t = target.toLowerCase();
+    const tw = norm(target), t = tw.join("");
     let best = 0, heard = "";
     alts.forEach((a, i) => {
       cands2(norm(a.t)).forEach((h) => {
-        const m = wordMatch2(h, t);
-        let s = m === 1 ? a.c > 0 ? 80 + 20 * a.c : 92 : m >= 0.9 ? 84 : m >= 0.82 ? 78 : m >= 0.72 ? 72 : m * 75;
-        s -= i * 5;
+        let m = wordMatch2(h, t);
+        if (m < 0.92 && isVocab(h) && h !== t) m = Math.min(m, 0.6);
+        let s = m >= 0.99 ? 92 + 8 * Math.min(1, a.c || 0) : m >= 0.9 ? 90 : m >= 0.85 ? 84 : m >= 0.78 ? 78 : m >= 0.72 ? 72 : m * 75;
+        s -= Math.min(3, i * 0.3);
+        if (s >= 71 && s < 72 && m >= 0.72) s = 72;
         if (s > best) {
           best = s;
           heard = h;
@@ -961,17 +1060,24 @@ try{
     });
     return { score: Math.max(0, Math.round(best)), heard };
   }, scoreSent2 = function(target, alts) {
-    const want = norm(target);
-    let best = -1, miss = want;
-    alts.forEach((a, i) => {
-      const hw = cands2(norm(a.t)), m = want.filter((x) => !hw.some((h) => wordMatch2(h, x) >= 0.72));
-      let s = (1 - m.length / want.length) * 100 * (a.c > 0 ? 0.85 + 0.15 * a.c : 1) - i * 5;
-      if (s > best) {
-        best = s;
-        miss = m;
-      }
+    const want = norm(target), hw = /* @__PURE__ */ new Set();
+    alts.forEach((a) => {
+      const n = norm(a.t);
+      cands2(n).forEach((x) => hw.add(x));
+      n.forEach((x) => EXP[x] && EXP[x].split(" ").forEach((y) => hw.add(y)));
     });
-    return { score: Math.max(0, Math.round(best)), miss };
+    const L = [...hw], hit = (x) => L.some((h) => SMALL.test(x) && x.length < 3 ? h === x || homo(h, x) : wordMatch2(h, x) >= 0.72);
+    let tot = 0, got = 0;
+    const miss = [];
+    want.forEach((x) => {
+      const w = SMALL.test(x) ? 0.35 : 1;
+      tot += w;
+      if (hit(x) || EXP[x] && EXP[x].split(" ").every(hit)) got += w;
+      else miss.push(x);
+    });
+    let s = tot ? got / tot * 100 : 0;
+    const big = miss.filter((x) => !SMALL.test(x));
+    return { score: Math.max(0, Math.round(s)), miss: big.length || s < 95 ? miss : [] };
   }, addOverride2 = function(fn) {
   }, grabDict2 = function() {
     return new Promise((res) => {
@@ -988,159 +1094,228 @@ try{
         res(null);
       }
     });
-  }, hear2 = function(isSentence, cb) {
+  }, hear2 = function(isSentence, cb, ready, live) {
     if (!dict && !nativeOk && !dictTried) {
       dictTried = true;
       let stopped = false, inner = null;
       grabDict2().then(() => {
         if (stopped) return cb(null, "fatal");
-        inner = hear02(isSentence, cb);
+        inner = hear02(isSentence, cb, ready, live);
       });
       return () => {
         stopped = true;
         inner && inner();
       };
     }
-    return hear02(isSentence, cb);
-  }, hear02 = function(isSentence, cb) {
+    return hear02(isSentence, cb, ready, live);
+  }, hear02 = function(isSentence, cb, ready, live) {
     if (dict && !(nativeOk && !inFrame)) {
       let got = "";
       sink = (t) => {
         got += " " + t;
+        live && live(got);
       };
-      let timer;
+      let timer2;
       const stop = () => {
-        clearTimeout(timer);
+        clearTimeout(timer2);
         dict.stop().catch(() => {
         }).then(() => {
           sink = null;
           micEnd = Date.now();
           sess2("playback");
+          lastHeard = got.trim();
           cb([{ t: got, c: 0 }]);
         });
       };
       sess2("auto");
       dict.start().then(() => {
-        timer = setTimeout(stop, isSentence ? 9e3 : 6e3);
+        ready && ready();
+        timer2 = setTimeout(stop, isSentence ? 9e3 : 6e3);
       }).catch((e) => {
         sink = null;
         if (e && e.code === "not_granted") {
           dict = null;
           dictTried = false;
         }
-        if (nativeOk) return hear02(isSentence, cb);
+        if (nativeOk) return hear02(isSentence, cb, ready, live);
         cb(null, "fatal");
       });
       return stop;
     }
-    if (nativeOk) {
-      let alts = [], err = "", ended = false, r;
-      spkTok++;
-      try {
-        if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
-      } catch (e) {
-      }
-      try {
-        if (ac && ac.state === "running") ac.suspend();
-      } catch (e) {
-      }
-      sess2("auto");
-      const fin = () => {
-        if (ended) return;
-        ended = true;
-        clearTimeout(timer);
-        clearTimeout(guard);
-        clearTimeout(early);
-        micOn = null;
-        micEnd = Date.now();
-        try {
-          r && r.abort && r.abort();
-        } catch (e) {
-        }
-        sess2("playback");
-        try {
-          if (ac) ac.resume();
-        } catch (e) {
-        }
-        lastErr = err;
-        if (/not-allowed|service-not-allowed|audio-capture/.test(err)) {
-          nativeOk = false;
-          cb(null, "fatal");
-        } else cb(alts);
-      };
-      const LIM = isSentence ? 11e3 : 8e3;
-      let early = null;
-      const timer = setTimeout(() => {
-        try {
-          r.stop();
-        } catch (e) {
-        }
-      }, LIM);
-      const guard = setTimeout(fin, LIM + 2500);
-      try {
-        r = new SR();
-        r.lang = "en-US";
-        r.interimResults = true;
-        r.maxAlternatives = 5;
-        r.continuous = true;
-        r.onresult = (e) => {
-          alts = [];
-          for (let i = 0; i < e.results.length; i++) {
-            const res = e.results[i];
-            for (let j = 0; j < res.length; j++) {
-              if (!alts[j]) alts[j] = { t: "", c: 0, n: 0 };
-              alts[j].t += " " + res[j].transcript;
-              alts[j].c += res[j].confidence || 0;
-              alts[j].n++;
-            }
-          }
-          alts.forEach((x) => x.c = x.n ? x.c / x.n : 0);
-          const lr = e.results[e.results.length - 1];
-          if (lr && lr.isFinal && !early) early = setTimeout(() => {
-            try {
-              r.stop();
-            } catch (err2) {
-            }
-          }, isSentence ? 1500 : 1100);
-        };
-        r.onerror = (e) => {
-          err = e.error || "error";
-        };
-        r.onend = fin;
-        micOn = () => {
-          try {
-            r.abort ? r.abort() : r.stop();
-          } catch (e) {
-          }
-          fin();
-        };
-        r.start();
-      } catch (e) {
-        err = "start:" + (e && e.name || "");
-        clearTimeout(timer);
-        clearTimeout(guard);
-        ended = true;
-        micOn = null;
-        sess2("playback");
-        lastErr = err;
-        nativeOk = false;
-        cb(null, "fatal");
-        return () => {
-        };
-      }
+    if (!nativeOk) {
+      cb(null, "fatal");
       return () => {
-        try {
-          r.stop();
-        } catch (e) {
-        }
-        setTimeout(fin, 1500);
       };
     }
-    cb(null, "fatal");
-    return () => {
+    const LIM = isSentence ? 13e3 : 9e3, QUIET = isSentence ? 1800 : 1e3, H = [];
+    let last = "", err = "", done3 = false, byUser = false, r = null, again = 0, quiet, timer, rt, t02 = Date.now();
+    spkTok++;
+    stopClip2();
+    let wait = 0;
+    try {
+      if (speechSynthesis.speaking || speechSynthesis.pending) {
+        speechSynthesis.cancel();
+        wait = 200;
+      }
+    } catch (e) {
+    }
+    try {
+      if (ac && ac.state === "running") ac.suspend();
+    } catch (e) {
+    }
+    sess2("auto");
+    const add = (t, c) => {
+      t = t.replace(/\s+/g, " ").trim();
+      if (!t) return;
+      const o = H.find((x) => x.t.toLowerCase() === t.toLowerCase());
+      if (o) o.c = Math.max(o.c, c || 0);
+      else H.push({ t, c: c || 0 });
     };
+    const finish3 = () => {
+      if (done3) return;
+      done3 = true;
+      clearTimeout(quiet);
+      clearTimeout(timer);
+      clearTimeout(rt);
+      micOn = null;
+      micEnd = Date.now();
+      if (srLive && srLive === r) {
+        try {
+          r.abort();
+        } catch (e) {
+        }
+      }
+      sess2("playback");
+      try {
+        if (ac) ac.resume();
+      } catch (e) {
+      }
+      lastErr = err;
+      lastHeard = last;
+      if (!H.length && /not-allowed|service-not-allowed|audio-capture/.test(err)) {
+        nativeOk = false;
+        cb(null, "fatal");
+        return;
+      }
+      const top = H.filter((x) => x.t === last), rest = H.filter((x) => x.t !== last).reverse();
+      cb(top.concat(rest).slice(0, 30));
+    };
+    const stopRec = () => {
+      if (done3) return;
+      clearTimeout(quiet);
+      if (!r || srLive !== r) return finish3();
+      try {
+        r.stop();
+      } catch (e) {
+      }
+      setTimeout(finish3, H.length ? 700 : 1500);
+    };
+    const begin = () => {
+      if (done3) return;
+      const me = new SR();
+      r = me;
+      srLive = me;
+      me.lang = "en-US";
+      me.interimResults = true;
+      me.maxAlternatives = 5;
+      me.continuous = true;
+      const rd = () => {
+        if (r === me && !done3 && ready) {
+          const f = ready;
+          ready = null;
+          f();
+        }
+      };
+      me.onstart = () => {
+        rt = setTimeout(rd, 350);
+      };
+      me.onaudiostart = rd;
+      me.onresult = (e) => {
+        if (done3 || r !== me) return;
+        const J = [], C = [];
+        for (let i = 0; i < e.results.length; i++) {
+          const q = e.results[i];
+          for (let j = 0; j < q.length; j++) {
+            J[j] = (J[j] || "") + " " + q[j].transcript;
+            C[j] = Math.max(C[j] || 0, q[j].confidence || 0);
+          }
+        }
+        J.forEach((t, j) => add(t, C[j]));
+        const p = (J[0] || "").replace(/\s+/g, " ").trim();
+        if (!p) return;
+        if (p !== last) {
+          last = p;
+          live && live(p);
+          clearTimeout(quiet);
+          quiet = setTimeout(stopRec, QUIET);
+        }
+      };
+      me.onerror = (e) => {
+        err = e.error || "error";
+      };
+      me.onend = () => {
+        if (srLive === me) srLive = null;
+        if (done3 || r !== me) return;
+        if (!H.length && !byUser && !/not-allowed|audio-capture/.test(err) && again++ < 2 && Date.now() - t02 < LIM - 2500) {
+          setTimeout(begin, 250);
+          return;
+        }
+        finish3();
+      };
+      try {
+        me.start();
+      } catch (e) {
+        err = "start:" + (e && e.name || "");
+        srLive = null;
+        if (again++ < 2) setTimeout(begin, 400);
+        else finish3();
+      }
+    };
+    timer = setTimeout(stopRec, LIM);
+    micOn = () => {
+      byUser = true;
+      finish3();
+    };
+    if (srLive) {
+      const old = srLive;
+      try {
+        old.abort();
+      } catch (e) {
+      }
+      wait = Math.max(wait, 500);
+    }
+    if (wait) setTimeout(begin, wait);
+    else begin();
+    return () => {
+      byUser = true;
+      stopRec();
+    };
+  }, micUI2 = function(btn, on) {
+    if (on) {
+      btn.classList.add("rec");
+      btn.textContent = "⏳ Chờ một chút…";
+      return [() => {
+        if (document.body.contains(btn)) btn.textContent = "👂 Con nói đi! (chạm khi nói xong)";
+      }, (t) => {
+        const h = $("heard");
+        if (h && document.body.contains(btn)) h.textContent = "👂 " + clean(t);
+      }];
+    }
+    btn.classList.remove("rec");
+  }, noHear2 = function() {
+    noHearN++;
+    if (act) act.nh++;
+    const m = $("msg");
+    if (m) {
+      m.className = "msg";
+      m.textContent = noHearN >= 3 ? "Con đưa iPad lại gần miệng, nói to hơn một chút nhé. Nếu ồn quá thì sang chỗ yên tĩnh." : "Mo chưa nghe thấy. Chờ nút hiện “Con nói đi!” rồi hãy nói nhé!";
+    }
+    const h = $("heard");
+    if (h) h.textContent = "";
+    emote2("👂");
   }, record2 = function(label, score) {
     logPron2(label, score);
+    if (act && knownText(label)) act.sp.push({ l: label, h: clean(lastHeard).slice(0, 120), s: score });
     if (score >= 70) questAdd2("words");
     const old = pron.find((p) => p.l === label);
     if (old) old.s = Math.max(old.s, score);
@@ -1178,34 +1353,28 @@ try{
     });
   }, mic2 = function(target, isSentence, w) {
     const btn = $("mic"), label = isSentence ? target : w.w;
-    btn.textContent = "👂 Đang nghe… (bấm để dừng)";
+    const [rdy, liv] = micUI2(btn, 1);
     btn.disabled = false;
     let stop = null;
     btn.onclick = () => stop && stop();
     stop = hear2(isSentence, (alts, err) => {
       if (!document.body.contains(btn)) return;
+      micUI2(btn);
       btn.textContent = "🎤 Nói lại";
       btn.onclick = () => mic2(target, isSentence, w);
+      asrAt = Date.now();
       if (err === "fatal") {
         if (!dict && !nativeOk) parentMode2(target, label);
         else oops2("Máy chưa nghe được, con bấm 🎤 nói lại nhé");
         return;
       }
-      tries++;
       const any = alts && alts.some((a) => a.t.trim());
-      const ovr = () => addOverride2(() => {
-        record2(label, 80);
-        showScore2(80);
-        grade2(false);
-        tries = 0;
-        done2("Bố mẹ xác nhận con đọc đúng! 👍");
-      });
       if (!any) {
-        $("heard").textContent = "";
-        oops2("Máy chưa nghe thấy. Con chạm 🎤 rồi nói to, rõ ngay nhé!");
-        if (tries >= 2) ovr();
+        noHear2();
         return;
       }
+      noHearN = 0;
+      tries++;
       let sc, tip = "";
       if (isSentence) {
         const r = scoreSent2(target, alts);
@@ -1222,9 +1391,10 @@ try{
           else tip = "Nghe chậm rồi bắt chước khẩu hình nhé!";
         }
       }
+      if (sc >= 45 && sc < 70) sc = Math.min(74, sc + (tries - 1) * 10);
       record2(label, sc);
       showScore2(sc);
-      $("heard").textContent = "Máy nghe được: “" + alts[0].t.trim() + "”" + (tip ? " · " + tip : "");
+      $("heard").textContent = sc >= 70 ? sc < 85 && tip ? "💡 " + tip : "" : "Máy nghe được: “" + clean(alts[0].t) + "”" + (tip ? " · " + tip : "");
       if (sc >= 70) {
         grade2(tries === 1);
         tries = 0;
@@ -1235,9 +1405,9 @@ try{
       } else {
         oops2("Chưa chuẩn, nghe chậm rồi thử lại!");
         say2(target, true);
-        if (tries >= 2) ovr();
+        if (tries === 3 && w) missW2(w);
       }
-    });
+    }, rdy, liv);
   }, speak2 = function(w) {
     tries = 0;
     frame2("Nghe rồi nói theo. Máy sẽ chấm điểm phát âm", "".concat(wordBox(w)).concat(w.sy.length > 1 ? '<div class="ipa-l" style="margin:-6px 0 10px">'.concat(sylHTML(w), "</div>") : "").concat(playBtns, '<div class="row"><button class="big or" id="mic">🎤 Con nói</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>'));
@@ -1507,37 +1677,33 @@ try{
     };
   }, talk2 = function(btn, isSentence, judge, onScore) {
     const label = btn.textContent, h = btn.onclick;
-    btn.textContent = "👂 Đang nghe… (chạm để dừng)";
+    const [rdy, liv] = micUI2(btn, 1);
     let stop = null;
     btn.onclick = () => stop && stop();
     stop = hear2(isSentence, (alts, err) => {
       if (!document.body.contains(btn)) return;
+      micUI2(btn);
       btn.textContent = label;
       btn.onclick = h;
+      asrAt = Date.now();
       if (err === "fatal") {
         if (!dict && !nativeOk) parentBtns2(onScore);
         else oops2("Chưa nghe được, con chạm nói lại nhé");
         return;
       }
-      const ovr = () => {
-        if (++talkFail >= 2) addOverride2(() => {
-          talkFail = 0;
-          showScore2(85);
-          onScore(85, alts || []);
-        });
-      };
       if (!alts || !alts.some((a) => a.t.trim())) {
-        oops2("Máy chưa nghe thấy. Con chạm 🎤 rồi nói to, rõ ngay nhé!");
-        ovr();
+        noHear2();
         return;
       }
-      $("heard").textContent = "Máy nghe được: “" + alts[0].t.trim() + "”";
-      const sc = judge(alts);
+      noHearN = 0;
+      $("heard").textContent = "Máy nghe được: “" + clean(alts[0].t) + "”";
+      let sc = judge(alts);
+      if (sc >= 45 && sc < 70) sc = Math.min(74, sc + talkFail * 10);
       showScore2(sc);
       if (sc >= 70) talkFail = 0;
-      else ovr();
+      else talkFail++;
       onScore(sc, alts);
-    });
+    }, rdy, liv);
   }, pairs2 = function() {
     const R = 5, rounds = pick(PAIRS, R), timers = [];
     let r = 0, right = 0, cur, lock = false;
@@ -2444,7 +2610,7 @@ try{
     });
   }, chant2 = function() {
     const L = CHANTS[U.name] || U.words.slice(0, 4).map((w) => w.ex);
-    let cur = -1, tries2 = 0, first = true, playing = false;
+    let cur = -1, tries2 = 0, first = true, playing = false, run = 0;
     frame2("🎤 Karaoke cùng Mo: nghe Mo hát, rồi con đọc theo từng dòng", '<div class="kara" id="ka">'.concat(L.map((l, i) => '<div class="kl" id="k'.concat(i, '">').concat(esc(l), "</div>")).join(""), '</div>\n   <div class="row"><button class="big" id="kp">▶ Nghe Mo hát</button><button class="big lt" id="ks">🐢 Chậm</button></div>\n   <div class="row"><button class="big or" id="mic" hidden>🎤 Con đọc dòng này</button><button class="big lt" id="kl" hidden>🔊 Nghe dòng này</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>'));
     const mark = (i) => L.forEach((_, k) => {
       const e = $("k" + k);
@@ -2452,8 +2618,9 @@ try{
         e.classList.toggle("on", k === i);
       }
     });
-    const sing = (i, slow) => {
-      if (!$("ka")) return;
+    const sing = (i, slow, k) => {
+      if (k == null) k = ++run;
+      if (!$("ka") || k !== run) return;
       if (i >= L.length) {
         mark(-1);
         playing = false;
@@ -2461,7 +2628,7 @@ try{
         return;
       }
       mark(i);
-      sayCb2(L[i], () => sing(i + 1, slow), slow);
+      sayCb2(L[i], () => sing(i + 1, slow, k), slow);
     };
     const turn = (i) => {
       if (!$("ka")) return;
@@ -2492,6 +2659,13 @@ try{
       }
     };
     $("spk").onclick = $("kp").onclick;
+    L.forEach((l, i) => $("k" + i).onclick = () => {
+      run++;
+      playing = false;
+      mark(i);
+      say2(l);
+      if (cur < 0) turn(0);
+    });
     $("kl").onclick = () => {
       if (L[cur]) say2(L[cur], true);
     };
@@ -2515,7 +2689,9 @@ try{
       });
     };
     playing = true;
-    setTimeout(() => sing(0), 400);
+    setTimeout(() => {
+      if (playing) sing(0);
+    }, 400);
   }, bingo2 = function() {
     const ws = shuf(U.words).slice(0, 8), cells = ws.slice(0, 4).concat([null], ws.slice(4));
     while (cells.length < 9) cells.push(null);
@@ -3816,7 +3992,7 @@ try{
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (/^bh/.test(k)) o[k] = localStorage.getItem(k);
+        if (/^bh/.test(k) && !/^bhs(ync|q)/.test(k)) o[k] = localStorage.getItem(k);
       }
     } catch (e) {
     }
@@ -3971,9 +4147,9 @@ try{
     $("bkn").innerHTML = "Mã có <b>".concat(n, " bài đã học</b>, <b>").concat(+o.bhxp || 0, " XP</b>, <b>").concat(+o.bhcoin || 0, ' xu</b>. Tiến độ hiện tại trên máy này sẽ được thay bằng tiến độ trong mã.<div class="row" style="margin-top:8px"><button class="big or" id="bky">✓ Đồng ý khôi phục</button></div>');
     $("bky").onclick = () => {
       try {
-        Object.keys(localStorage).filter((k) => /^bh/.test(k) && k !== "bhta-voice" && k !== "bhrate").forEach((k) => localStorage.removeItem(k));
+        Object.keys(localStorage).filter((k) => /^bh/.test(k) && !["bhta-voice", "bhrate", "bhsync", "bhsynct", "bhsq"].includes(k)).forEach((k) => localStorage.removeItem(k));
         Object.keys(o).forEach((k) => {
-          if (/^bh/.test(k)) localStorage.setItem(k, String(o[k]));
+          if (/^bh/.test(k) && !/^bhs(ync|q)/.test(k)) localStorage.setItem(k, String(o[k]));
         });
       } catch (e) {
         $("bkn").textContent = "Máy này không cho lưu dữ liệu (có thể đang mở tab ẩn danh).";
@@ -4345,6 +4521,7 @@ try{
       }
     });
   }, finish2 = function() {
+    actEnd2("Xong");
     log2("l", 1);
     if (UI >= 0 && !play) learnDone2(UI);
     if (jday) {
@@ -4661,6 +4838,7 @@ try{
     setJ("bhsrs", m);
     store.set("bhsrsv", 1);
   }, missWord2 = function(name) {
+    if (act) act.miss.push(name);
     const u = WIDX2()[String(name).toLowerCase()];
     if (u == null) return;
     const w = UNITS[u].words.find((x) => x.w.toLowerCase() === String(name).toLowerCase()).w, m = lsJ("bhsrs", {}), o = m[w] || { u, b: 0, l: 0 };
@@ -4872,6 +5050,7 @@ try{
       return '<span class="act" style="left:'.concat(x, "%;bottom:").concat(y || 5, "%;font-size:").concat(Math.round((z || 60) * 0.75), "px;font-size:").concat((z || 60) / 5.4, "cqw;animation-delay:").concat(i * 0.18, 's">').concat(e === "ME" ? '<span class="me">'.concat(avatarSVG2(150, 1), "</span>") : e, "</span>");
     }).join(""), "</div>");
   }, freeMode2 = function(name) {
+    actEnd2("Bỏ dở");
     if (cleanup) {
       cleanup();
       cleanup = null;
@@ -4901,6 +5080,8 @@ try{
   }, playStory2 = function(si) {
     const S = STORIES[si];
     freeMode2(S.vi);
+    actStart2("Truyện", S.t);
+    let pgN = 0;
     t0 = Date.now();
     const read = /* @__PURE__ */ new Set();
     let auto = true;
@@ -4908,6 +5089,7 @@ try{
     const scene = (id) => {
       const [bg, ac2, t, vi, nx] = S.n[id], isEnd = typeof nx === "string" && nx[0] === "!";
       talkFail = 0;
+      actStep2("trang", pgN++, 0);
       app.innerHTML = topBar(esc(S.t), S.vi) + "".concat(sceneHTML2(bg, ac2), '<div class="stage" style="margin-top:12px"><div class="cap">').concat(t.split(" ").map((w) => '<span class="cw">'.concat(esc(w), "</span>")).join(" "), '</div>\n     <div class="row"><button class="big" id="pN">🔊 Nghe</button><button class="big lt" id="pS">🐢 Chậm</button><button class="big or" id="mic">🎤 Con đọc</button><button class="big lt" id="vv">🇻🇳 Nghĩa</button></div>\n     <div class="note" id="vt" hidden>').concat(vi, '</div><div class="score" id="score"></div><div id="heard" class="note"></div><div class="msg" id="msg"></div></div>\n     ').concat(Array.isArray(nx) ? '<div class="note" style="font-size:18px;margin:10px 0 0"><b>Con chọn thế nào?</b></div><div class="opts">'.concat(nx.map((c, i) => '<button class="opt" data-c="'.concat(i, '">').concat(esc(c[0]), '<small style="display:block;font-weight:500">').concat(c[1], "</small></button>")).join(""), "</div>") : '<button class="next" id="nx">'.concat(isEnd ? "🏁 Hết truyện" : "Trang sau ➜", "</button>"));
       scrollTo(0, 0);
       $("quit").onclick = storiesPage2;
@@ -4959,6 +5141,7 @@ try{
     const end = (ok, en, id) => {
       const bit = id === Object.keys(S.n).filter((k) => /^!/.test(S.n[k][4]))[0] ? 1 : 2, old = store.get("bhst" + si), neu = !(old & bit);
       store.set("bhst" + si, old | bit);
+      actEnd2("Xong");
       if (neu) addXP2(30);
       questAdd2("lesson");
       store.set("bhfood", store.get("bhfood") + 2);
@@ -4985,6 +5168,7 @@ try{
   }, runExam2 = function(ei) {
     const X = EXAMS[ei];
     freeMode2("Đề " + X.n);
+    actStart2("Luyện thi", X.n);
     t0 = Date.now();
     const Q = [];
     X.l1.forEach((q) => Q.push({ p: "L", k: "pic", d: q }));
@@ -5014,6 +5198,7 @@ try{
     const ask = (i) => {
       const { k, d } = Q[i];
       scrollTo(0, 0);
+      actStep2(k, i, Q.length);
       if (k === "pic" || k === "fill") {
         let left = 2;
         const lines = k === "pic" ? d[0].map((l) => ({ who: l[0], t: l[1] })) : null, pl = () => {
@@ -5093,6 +5278,11 @@ try{
         if (r.ok === 1) log2("ok", 1);
         if (r.ok === 0 && WIDX2()[r.right] != null) missWord2(r.right);
       });
+      if (act) {
+        act.tot = all.length;
+        act.ok = all.filter((x) => x.ok === 1).length;
+      }
+      actEnd2("Xong");
       addXP2(20 + pct);
       questAdd2("lesson");
       store.set("bhfood", store.get("bhfood") + 3);
@@ -5106,8 +5296,119 @@ try{
       $("home").onclick = home2;
     };
     ask(0);
+  }, qAdd2 = function(type, o) {
+    const q = lsJ("bhsq", []);
+    q.push(Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), at: (/* @__PURE__ */ new Date()).toISOString(), type, ver: VER }, o));
+    while (q.length > 200) q.shift();
+    setJ("bhsq", q);
+  }, actStart2 = function(kind, name) {
+    if (act) actEnd2("Bỏ dở");
+    act = { kind, name, t0: Date.now(), ok0: 0, step: "", n: 0, miss: [], sp: [], nh: 0, sf: sndFail };
+  }, actStep2 = function(k, i, n) {
+    if (!act) return;
+    act.step = k;
+    act.i = i + 1;
+    act.n = n;
+  }, actEnd2 = function(st) {
+    if (!act) return;
+    const a = act;
+    act = null;
+    const s = Math.round((Date.now() - a.t0) / 1e3);
+    if (st === "Bỏ dở" && s < 8) return;
+    const sc = a.sp.map((x) => x.s);
+    qAdd2("bai", { kind: a.kind, name: a.name, st, min: Math.round(s / 6) / 10, step: st === "Xong" ? "" : a.step + " " + (a.i || 0) + (a.n ? "/" + a.n : ""), ok: a.ok || 0, tot: a.tot || 0, pron: sc.length ? Math.round(sc.reduce((x, y) => x + y, 0) / sc.length) : "", nh: a.nh, snd: sndFail - a.sf, miss: [...new Set(a.miss)].join(", "), mic: lastErr || "" });
+    if (a.sp.length) qAdd2("noi", { rows: a.sp.slice(-40) });
+    sendSync2();
+  }, sendSync2 = function(say1) {
+    const url = syncURL(), q = lsJ("bhsq", []);
+    if (!url || syncing || !q.length && !say1 || navigator.onLine === false) {
+      say1 && say1(!url ? "Chưa có link." : "Đang mất mạng, app sẽ gửi sau.");
+      return;
+    }
+    syncing = true;
+    const part = q.slice(0, 40), ids = part.map((x) => x.id);
+    const st = {
+      xp: store.get("bhxp"),
+      coin: store.get("bhcoin"),
+      streak: streak2(),
+      mast: srsList2((o) => o.b >= 3).length,
+      learn: srsList2((o) => o.b < 3).length,
+      due: dueWords2().length,
+      weak: weakWords().slice(0, 15).map((w) => w.w).join(", "),
+      dev: /iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 ? "iPad" : /iPhone/.test(navigator.userAgent) ? "iPhone" : /Android/.test(navigator.userAgent) ? "Android" : "Máy tính",
+      snd: sndLog,
+      mic: nativeOk ? "có" : "không",
+      ver: VER
+    };
+    fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ v: 1, events: part, status: st }) }).then((r) => r.json()).then((j) => {
+      syncing = false;
+      if (!j || !j.ok) throw new Error(j && j.error || "bảng không nhận");
+      setJ("bhsq", lsJ("bhsq", []).filter((x) => !ids.includes(x.id)));
+      try {
+        localStorage.setItem("bhsynct", (/* @__PURE__ */ new Date()).toLocaleString("vi-VN"));
+      } catch (e) {
+      }
+      say1 && say1("✓ Đã gửi được vào Google Sheet.");
+      if (lsJ("bhsq", []).length) setTimeout(sendSync2, 1500);
+    }).catch((e) => {
+      syncing = false;
+      say1 && say1("Chưa gửi được. Anh kiểm tra link, và mục “Ai có quyền truy cập” phải chọn “Bất kỳ ai”. (" + (e && e.message || e) + ")");
+    });
+  }, bindSync2 = function() {
+    if (!$("syb")) return;
+    $("syb").onclick = () => {
+      const u = $("syu").value.trim();
+      if (!/^https:\/\/script\.google\.com\/macros\/.+\/exec$/.test(u)) {
+        $("sym").textContent = "Link chưa đúng. Link phải bắt đầu bằng https://script.google.com/macros/ và kết thúc bằng /exec.";
+        return;
+      }
+      try {
+        localStorage.setItem("bhsync", u);
+      } catch (e) {
+      }
+      $("sym").textContent = "Đang gửi thử…";
+      qAdd2("bai", { kind: "Gửi thử", name: "Kiểm tra kết nối", st: "Xong", min: 0, step: "", ok: 0, tot: 0, pron: "", nh: 0, snd: 0, miss: "", mic: "" });
+      sendSync2((m) => {
+        if ($("sym")) $("sym").textContent = m;
+      });
+    };
+    if ($("syx")) $("syx").onclick = () => {
+      try {
+        localStorage.removeItem("bhsync");
+      } catch (e) {
+      }
+      $("sym").textContent = "Đã tắt gửi số liệu.";
+    };
+  }, bindVoicePack2 = function() {
+    const b = $("vpk");
+    if (!b) return;
+    b.onclick = async () => {
+      if (!clipIdx) {
+        $("vpm").textContent = "Chưa tải được danh sách giọng đọc, anh thử lại khi có Wi-Fi.";
+        return;
+      }
+      b.disabled = true;
+      let ok = 0;
+      for (let i = 0; i < clipIdx.p; i++) {
+        try {
+          await getPack2(i);
+          ok++;
+        } catch (e) {
+        }
+        if ($("vpm")) $("vpm").textContent = "Đang tải ".concat(i + 1, "/").concat(clipIdx.p, "…");
+      }
+      if ($("vpm")) $("vpm").textContent = ok === clipIdx.p ? "✓ Đã tải đủ giọng đọc. Mất mạng vẫn nghe được." : "Tải được ".concat(ok, "/").concat(clipIdx.p, " phần, bấm lại để tải tiếp.");
+      b.disabled = false;
+    };
+  }, lineText2 = function(el) {
+    const c = el.cloneNode(true);
+    c.querySelectorAll(".vi,svg,button,small,.row,.mw").forEach((x) => x.remove());
+    let t = c.textContent.replace(/[^\x20-\x7e’‘“”À-ỹ]/g, " ").replace(/\s+/g, " ").trim();
+    t = t.replace(/^(Mo|Lan)\s*:\s*/, "");
+    if (!t || /_{2,}|[À-ỹ]/.test(t) || !/[A-Za-z]{2}/.test(t)) return "";
+    return t;
   };
-  var sess = sess2, enVoices = enVoices2, speakAll = speakAll2, soundFail = soundFail2, soundHelp = soundHelp2, wakeAudio = wakeAudio2, unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, phon = phon2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, grabDict = grabDict2, hear = hear2, hear0 = hear02, record = record2, showScore = showScore2, noMicHTML = noMicHTML2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, wrongSents = wrongSents2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2, seasonKey = seasonKey2, applySeason = applySeason2, seasonCard = seasonCard2, bindSeason = bindSeason2, startSeason = startSeason2, WIDX = WIDX2, seedSRS = seedSRS2, missWord = missWord2, missW = missW2, reviewOk = reviewOk2, learnDone = learnDone2, srsList = srsList2, dueWords = dueWords2, startReview = startReview2, reviewEnd = reviewEnd2, log = log2, logPron = logPron2, weekSum = weekSum2, advice = advice2, reportPage = reportPage2, hubHTML = hubHTML2, bindHub = bindHub2, netBadge = netBadge2, bgSVG = bgSVG2, sceneHTML = sceneHTML2, freeMode = freeMode2, storiesPage = storiesPage2, playStory = playStory2, examsPage = examsPage2, runExam = runExam2;
+  var sess = sess2, enVoices = enVoices2, loadClips = loadClips2, getPack = getPack2, preload = preload2, stopClip = stopClip2, speakAll = speakAll2, speakDev = speakDev2, soundFail = soundFail2, soundHelp = soundHelp2, wakeAudio = wakeAudio2, unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, g2 = g22, pdist = pdist2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, grabDict = grabDict2, hear = hear2, hear0 = hear02, micUI = micUI2, noHear = noHear2, record = record2, showScore = showScore2, noMicHTML = noMicHTML2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, wrongSents = wrongSents2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2, seasonKey = seasonKey2, applySeason = applySeason2, seasonCard = seasonCard2, bindSeason = bindSeason2, startSeason = startSeason2, WIDX = WIDX2, seedSRS = seedSRS2, missWord = missWord2, missW = missW2, reviewOk = reviewOk2, learnDone = learnDone2, srsList = srsList2, dueWords = dueWords2, startReview = startReview2, reviewEnd = reviewEnd2, log = log2, logPron = logPron2, weekSum = weekSum2, advice = advice2, reportPage = reportPage2, hubHTML = hubHTML2, bindHub = bindHub2, netBadge = netBadge2, bgSVG = bgSVG2, sceneHTML = sceneHTML2, freeMode = freeMode2, storiesPage = storiesPage2, playStory = playStory2, examsPage = examsPage2, runExam = runExam2, qAdd = qAdd2, actStart = actStart2, actStep = actStep2, actEnd = actEnd2, sendSync = sendSync2, bindSync = bindSync2, bindVoicePack = bindVoicePack2, lineText = lineText2;
   const RAW = [
     { lv: 0, name: "Đồ chơi của bé", d: ["ball|⚽|bɔːl|quả bóng|ball|0|I can kick the ball.", "bike|🚲|baɪk|xe đạp|bike|0|I ride my bike to school.", "book|📖|bʊk|quyển sách|book|0|This is my book.", "kite|🪁|kaɪt|con diều|kite|0|I fly a kite in the park."] },
     { lv: 0, name: "Con vật", d: ["cat|🐱|kæt|con mèo|cat|0|The cat is sleeping.", "dog|🐶|dɔːɡ|con chó|dog|0|My dog can run fast.", "fish|🐟|fɪʃ|con cá|fish|0|The fish can swim.", "duck|🦆|dʌk|con vịt|duck|0|The duck is in the pond."] },
@@ -5179,7 +5480,6 @@ try{
     return a;
   };
   const pick = (a, n) => shuf(a).slice(0, n);
-  const norm = (s) => s.toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean);
   const store = { get(k) {
     try {
       return +localStorage.getItem(k) || 0;
@@ -5219,6 +5519,56 @@ try{
   let unlocked = false, lastTts = 0, ttsFails = 0, micOn = null, micEnd = 0, spkTok = 0, spokeAt = 0, uKeep = [], sndLog = "chưa phát";
   const ODD = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
   const BEST = ["samantha", "ava", "allison", "joelle", "zoe", "susan", "nicky", "evan", "aria", "jenny", "google us english", "karen", "moira", "daniel"];
+  const ABASE = () => (inFrame ? APPURL : "") + "audio/";
+  let clipIdx = null, clipPk = {}, curSrc = null, badVoice = {}, sndFail = 0;
+  const ckey = (t) => String(t).replace(/\s+/g, " ").trim();
+  const hasClip = (t) => !!(clipIdx && clipIdx.t[ckey(t)]);
+  const within = (p, ms) => Promise.race([p, new Promise((_, x) => setTimeout(() => x(new Error("chậm")), ms))]);
+  const decode = (buf) => new Promise((ok, no) => {
+    try {
+      const p = ac.decodeAudioData(buf, ok, no);
+      if (p && p.catch) p.catch(no);
+    } catch (e) {
+      no(e);
+    }
+  });
+  async function playClips(items, tok) {
+    let i = 0;
+    try {
+      for (; i < items.length; i++) {
+        const it = items[i], c = clipIdx.t[ckey(it.t)], slow = it.rate <= 0.6 && c[3];
+        const pk = await within(getPack2(c[0]), 2500);
+        if (tok !== spkTok) return -1;
+        const b = await within(decode(slow ? pk.slice(c[3], c[3] + c[4]) : pk.slice(c[1], c[1] + c[2])), 2e3);
+        if (tok !== spkTok) return -1;
+        if (ac.state !== "running") {
+          ac.resume();
+          for (let k = 0; k < 8 && ac.state !== "running"; k++) await new Promise((z) => setTimeout(z, 50));
+          if (tok !== spkTok) return -1;
+          if (ac.state !== "running") throw new Error("loa " + ac.state);
+        }
+        await new Promise((z) => {
+          const s = ac.createBufferSource();
+          s.buffer = b;
+          s.playbackRate.value = (it.pitch > 1 ? 1.12 : 1) * (slow ? 1 : it.rate <= 0.6 ? 0.82 : it.rate < 0.75 ? 0.9 : 1);
+          s.connect(ac.destination);
+          curSrc = s;
+          const e = () => {
+            clearTimeout(w);
+            z();
+          };
+          const w = setTimeout(e, b.duration / s.playbackRate.value * 1e3 + 700);
+          s.onended = e;
+          s.start();
+          sndLog = "đã phát giọng thu sẵn";
+        });
+        if (tok !== spkTok) return -1;
+      }
+    } catch (e) {
+      sndLog = "giọng thu sẵn: " + (e && e.message || "lỗi");
+    }
+    return i;
+  }
   window.addEventListener("click", unlock2);
   window.addEventListener("keydown", unlock2);
   try {
@@ -5266,9 +5616,40 @@ try{
   })();
   const sim = (a, b) => 1 - lev2(a, b) / Math.max(a.length, b.length, 1);
   const same = (h, x) => h === x || h.replace(/s$/, "") === x.replace(/s$/, "");
+  const N1 = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"], N10 = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  const numW = (n) => n < 20 ? N1[n] : n < 100 ? N10[n / 10 | 0] + (n % 10 ? " " + N1[n % 10] : "") : n < 1e3 ? N1[n / 100 | 0] + " hundred" + (n % 100 ? " " + numW(n % 100) : "") : String(n);
+  const norm = (s) => String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/(\d+)(st|nd|rd|th)\b/g, "$1").replace(/\d+/g, (m) => " " + (m.length < 4 ? numW(+m) : m) + " ").replace(/%/g, " percent ").replace(/&/g, " and ").replace(/[^a-z' ]/g, " ").split(/\s+/).map((x) => x.replace(/^'+|'+$/g, "")).filter(Boolean);
+  const HOMO = {};
+  "two to too|four for|eight ate|one won|flour flower|sun son|sea see c|bear bare|pear pair pare|knight night|blue blew|red read|eye i aye|nose knows|hair hare|meat meet|week weak|plane plain|tail tale|deer dear|bee be b|ant aunt|sail sale|write right|wood would|hour our|their there they're|bored board|bread bred|pie pi|key quay|which witch|boy buoy|tea t tee|colour color|grey gray|favourite favorite|mum mom mam|pyjamas pajamas|theatre theater|centre center|judge jug|scarf scarfs|sauce source|bus buss|chef shef|kite kyte|kiwi keewee|bow beau|wear where|new knew|no know|hi high|by bye buy|horse hoarse|peas peace piece|soul sole|toe tow|rose rows|cent sent scent|ok okay|tv television|bike byke|donut doughnut|ladybug ladybird|cookie cooky|elf elfs|France french".toLowerCase().split("|").forEach((g, i) => g.split(" ").forEach((w) => HOMO[w] = (HOMO[w] || []).concat(i)));
+  const homo = (a, b) => !!(HOMO[a] && HOMO[b] && HOMO[a].some((x) => HOMO[b].includes(x)));
+  const _g = {};
+  const isV = (c) => /[aeiouAEIOUWə]/.test(c);
+  const NEAR = {};
+  ["bp", "dt", "gk", "vf", "vw", "fT", "Tt", "Td", "Ts", "sS", "sC", "SC", "CJ", "CT", "SJ", "Jd", "lr", "ln", "nN", "nm", "Nm", "lw", "rw", "ds", "jJ", "tC", "ts", "kh", "St", "fs", "fp"].forEach((p) => {
+    NEAR[p] = NEAR[p[1] + p[0]] = 1;
+  });
+  const sub = (a, b) => a === b ? 0 : isV(a) && isV(b) ? a.toLowerCase() === b.toLowerCase() ? 0.2 : 0.4 : isV(a) || isV(b) ? 1 : NEAR[a + b] ? 0.45 : 1;
+  const psim = (h, x) => {
+    const a = g22(h), b = g22(x);
+    if (!a || !b) return 0;
+    return 1 - pdist2(a, b) / Math.max(a.length, b.length);
+  };
+  const isVocab = (h) => {
+    try {
+      return WIDX2()[h] != null;
+    } catch (e) {
+      return false;
+    }
+  };
+  const SMALL = /^(a|an|the|is|are|am|to|in|on|at|of|and|it|its|i|my|he|she|we|they|you|his|her|for|with|was|do|does)$/;
+  const EXP = { "i'm": "i am", "it's": "it is", "he's": "he is", "she's": "she is", "that's": "that is", "what's": "what is", "let's": "let us", "don't": "do not", "doesn't": "does not", "can't": "can not", "isn't": "is not", "aren't": "are not", "we're": "we are", "you're": "you are", "they're": "they are", "i'll": "i will", "we'll": "we will", "didn't": "did not", "won't": "will not", "there's": "there is", "where's": "where is", "shouldn't": "should not" };
   let talkFail = 0;
   const APPURL = "https://gasitinhdxt007-cyber.github.io/be-hoc-tieng-anh/";
   let dictTried = false;
+  let srLive = null, lastHeard = "", noHearN = 0;
+  let asrAt = 0;
+  const BADW = /\b(bitch|fuck\w*|shit\w*|cunt|dick|ass|sex\w*|porn|damn|cock|pussy|bastard|whore|nigg\w*)\b/gi;
+  const clean = (t) => String(t).trim().replace(BADW, "…");
   let tries = 0;
   let ac = null;
   document.addEventListener("pointerdown", () => {
@@ -6278,6 +6659,43 @@ try{
   ];
   const shields = (p) => p >= 0.9 ? 5 : p >= 0.75 ? 4 : p >= 0.55 ? 3 : p >= 0.35 ? 2 : 1;
   const cln = (s) => String(s).toLowerCase().replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim();
+  let act = null, _ex = null;
+  const syncURL = () => lsGet("bhsync") || "";
+  const knownText = (l) => {
+    if (WIDX2()[String(l).toLowerCase()] != null) return true;
+    if (!_ex) {
+      _ex = /* @__PURE__ */ new Set();
+      UNITS.forEach((u) => u.words.forEach((w) => _ex.add(w.ex)));
+      STORIES.forEach((s) => Object.keys(s.n).forEach((k) => _ex.add(s.n[k][2])));
+    }
+    return _ex.has(l);
+  };
+  const VER = "2026-12-25";
+  let syncing = false;
+  window.addEventListener("online", () => setTimeout(sendSync2, 2e3));
+  setTimeout(sendSync2, 6e3);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && act && lsJ("bhsq", []).length) sendSync2();
+  });
+  let errN = 0;
+  window.addEventListener("error", (e) => {
+    if (errN++ < 3) qAdd2("loi", { msg: String(e.message || "").slice(0, 200), where: (U && U.name || "") + " " + (steps && steps[idx] ? steps[idx][0] : "") });
+  });
+  const syncHTML = () => '<p class="note" style="text-align:left">App tự gửi số liệu học vào Google Sheet riêng của bố mẹ sau mỗi bài. Không gửi âm giọng, tên hay câu trò chuyện của bé.</p><input class="inp" id="syu" style="font-size:16px;letter-spacing:0" placeholder="Dán link https://script.google.com/…/exec" value="'.concat(esc(syncURL()), '" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row" style="margin-top:8px"><button class="big gr" id="syb">💾 Lưu và gửi thử</button>').concat(syncURL() ? '<button class="big lt" id="syx">Tắt gửi</button>' : "", '</div><div class="note" id="sym">').concat(syncURL() ? "Đang bật · lần gửi gần nhất: " + (lsGet("bhsynct") || "chưa có") + " · chờ gửi: " + lsJ("bhsq", []).length : "Đang tắt", "</div>");
+  document.addEventListener("click", (e) => {
+    const T = e.target;
+    if (!T || !T.closest || T.closest("button,a,input,textarea,select,summary,.cw,.kl")) return;
+    const el = T.closest(".sent,.cm,.word,.ipa-l,.rl,.bub>span");
+    if (!el || micOn) return;
+    let t = el.classList.contains("ipa-l") && el.previousElementSibling && el.previousElementSibling.classList.contains("word") ? lineText2(el.previousElementSibling) : lineText2(el);
+    if (!t) return;
+    el.classList.remove("rd1");
+    void el.offsetWidth;
+    el.classList.add("rd1");
+    say2(t);
+  });
+  loadClips2();
+  window.__data = () => ({ UNITS, SEASONS, STORIES, EXAMS, GRAM, DIALOGS, TALES, SITU, BUDDY, RIDDLES, CHANTS, TWISTERS, PAIRS, GQ });
   window.__sc = () => {
     app.innerHTML = '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:1900px">'.concat(STORIES.flatMap((S) => Object.keys(S.n).map((k) => "<div>".concat(sceneHTML2(S.n[k][0], S.n[k][1]), "<small>").concat(S.n[k][2], "</small></div>"))).join(""), "</div>");
   };

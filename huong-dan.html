@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Cài gửi số liệu về Google Sheet</title><style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:20px 16px 60px;color:#13254d;background:#f3f8ff}h1{font-size:26px;line-height:1.25}h2{font-size:20px;margin:28px 0 6px}li{margin:6px 0}
+button{font:inherit;font-weight:700;background:#18a36b;color:#fff;border:0;border-radius:14px;padding:12px 20px;cursor:pointer}pre{background:#13254d;color:#e8f1ff;padding:14px;border-radius:14px;overflow:auto;max-height:260px;font-size:13px;line-height:1.45}.n{background:#fff4e0;border-left:4px solid #ffb35c;padding:10px 14px;border-radius:8px}</style></head><body>
+<h1>Cài gửi số liệu học về Google Sheet</h1><p>Làm một lần, khoảng 10 phút. Nên làm trên máy tính.</p>
+<h2>Bước 1. Tạo bảng và dán mã</h2><ol><li>Mở <b>sheets.new</b>, đặt tên bảng là <b>Nhật ký học tiếng Anh</b>.</li><li>Vào <b>Tiện ích mở rộng → Apps Script</b>.</li><li>Xóa hết chữ có sẵn, dán đoạn mã dưới đây vào, bấm biểu tượng 💾 để lưu.</li></ol>
+<p><button id="b">📋 Sao chép mã</button></p><pre id="c">/**
+ * NHẬT KÝ HỌC TIẾNG ANH
+ * Dán toàn bộ đoạn này vào Tiện ích mở rộng &gt; Apps Script của một Google Sheet mới,
+ * rồi Triển khai &gt; Ứng dụng web (Thực thi: Tôi · Quyền truy cập: Bất kỳ ai).
+ * Link chỉ cho phép gửi thêm số liệu, không xem được bảng.
+ */
+var BAI = [&#x27;Thời gian&#x27;, &#x27;Loại&#x27;, &#x27;Tên bài&#x27;, &#x27;Kết quả&#x27;, &#x27;Số phút&#x27;, &#x27;Dừng ở bước&#x27;, &#x27;Đúng lần đầu&#x27;, &#x27;Tổng câu&#x27;, &#x27;Điểm phát âm&#x27;, &#x27;Lần micro không nghe thấy&#x27;, &#x27;Lần loa lỗi&#x27;, &#x27;Từ làm sai&#x27;, &#x27;Lỗi micro&#x27;, &#x27;Phiên bản&#x27;, &#x27;Mã&#x27;];
+var NOI = [&#x27;Thời gian&#x27;, &#x27;Từ hoặc câu mẫu&#x27;, &#x27;Máy nghe được&#x27;, &#x27;Điểm&#x27;, &#x27;Mã&#x27;];
+var LOI = [&#x27;Thời gian&#x27;, &#x27;Lỗi&#x27;, &#x27;Ở đâu&#x27;, &#x27;Phiên bản&#x27;, &#x27;Mã&#x27;];
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    var d = JSON.parse(e.postData.contents);
+    if (d.v !== 1 || !Array.isArray(d.events) || d.events.length &gt; 60) throw new Error(&#x27;Dữ liệu không hợp lệ&#x27;);
+    var bai = tab(&#x27;Buổi học&#x27;, BAI), noi = tab(&#x27;Giọng nói&#x27;, NOI), loi = tab(&#x27;Lỗi app&#x27;, LOI);
+    var props = PropertiesService.getScriptProperties();
+    var seen = JSON.parse(props.getProperty(&#x27;seen&#x27;) || &#x27;[]&#x27;);
+    var A = [], B = [], C = [];
+    d.events.forEach(function (x) {
+      if (seen.indexOf(x.id) &gt;= 0) return;
+      seen.push(x.id);
+      var t = new Date(x.at);
+      if (x.type === &#x27;bai&#x27;) A.push([t, s(x.kind), s(x.name), s(x.st), x.min, s(x.step), x.ok, x.tot, x.pron, x.nh, x.snd, s(x.miss), s(x.mic), s(x.ver), s(x.id)]);
+      if (x.type === &#x27;noi&#x27;) (x.rows || []).forEach(function (r) { B.push([t, s(r.l), s(r.h), r.s, s(x.id)]); });
+      if (x.type === &#x27;loi&#x27;) C.push([t, s(x.msg), s(x.where), s(x.ver), s(x.id)]);
+    });
+    put(bai, A); put(noi, B); put(loi, C);
+    props.setProperty(&#x27;seen&#x27;, JSON.stringify(seen.slice(-400)));
+    if (d.status) status(d.status);
+    return out({ ok: true, added: A.length + B.length + C.length });
+  } catch (err) {
+    return out({ ok: false, error: String(err.message || err) });
+  } finally {
+    try { lock.releaseLock(); } catch (x) {}
+  }
+}
+function doGet() { return out({ ok: true, info: &#x27;Bảng nhận số liệu đang hoạt động&#x27; }); }
+
+/* Chuỗi bắt đầu bằng = + - @ được giữ là chữ, không chạy như công thức */
+function s(v) { v = v == null ? &#x27;&#x27; : String(v).slice(0, 400); return /^[=+\-@]/.test(v) ? &quot;&#x27;&quot; + v : v; }
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function tab(name, head) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight(&#x27;bold&#x27;).setBackground(&#x27;#cfe6ff&#x27;);
+    sh.setFrozenRows(1);
+    sh.getRange(&#x27;A2:A&#x27;).setNumberFormat(&#x27;dd/mm/yyyy hh:mm&#x27;);
+  }
+  return sh;
+}
+function put(sh, rows) { if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows); }
+function status(x) {
+  var sh = tab(&#x27;Hiện tại&#x27;, [&#x27;Mục&#x27;, &#x27;Giá trị&#x27;]);
+  var r = [[&#x27;Cập nhật lúc&#x27;, new Date()], [&#x27;Tổng XP&#x27;, x.xp], [&#x27;Xu&#x27;, x.coin], [&#x27;Chuỗi ngày học&#x27;, x.streak], [&#x27;Từ đã thuộc&#x27;, x.mast], [&#x27;Từ đang học&#x27;, x.learn], [&#x27;Từ cần ôn&#x27;, x.due], [&#x27;Từ còn yếu&#x27;, s(x.weak)], [&#x27;Thiết bị&#x27;, s(x.dev)], [&#x27;Loa&#x27;, s(x.snd)], [&#x27;Micro&#x27;, s(x.mic)], [&#x27;Phiên bản app&#x27;, s(x.ver)]];
+  sh.getRange(2, 1, r.length, 2).setValues(r);
+  sh.getRange(&#x27;B2&#x27;).setNumberFormat(&#x27;dd/mm/yyyy hh:mm&#x27;);
+}
+</pre>
+<h2>Bước 2. Lấy link nhận số liệu</h2><ol><li>Bấm <b>Triển khai → Tùy chọn triển khai mới</b> (góc trên bên phải).</li><li>Bấm bánh răng cạnh “Chọn loại”, chọn <b>Ứng dụng web</b>.</li><li><b>Thực thi bằng tên:</b> Tôi. <b>Người có quyền truy cập:</b> Bất kỳ ai.</li><li>Bấm <b>Triển khai</b>, rồi <b>Ủy quyền truy cập</b> và chọn tài khoản Google của mình.</li><li>Google có thể báo “ứng dụng chưa được xác minh”, vì đây là mã tự cài. Kiểm tra đúng là dự án vừa tạo, rồi bấm <b>Nâng cao → Đi tới…</b> và <b>Cho phép</b>.</li><li>Sao chép <b>URL ứng dụng web</b>, link kết thúc bằng <b>/exec</b>.</li></ol>
+<p class="n">Ai có link này có thể gửi thêm dòng vào bảng, nhưng không xem được bảng. Đừng đăng link lên nơi công khai.</p>
+<h2>Bước 3. Dán link vào iPad của bé</h2><ol><li>Mở app bằng Safari, kéo xuống mục <b>📡 Gửi số liệu cho bố mẹ</b>.</li><li>Dán link, bấm <b>Lưu và gửi thử</b>.</li><li>Hiện “✓ Đã gửi được vào Google Sheet” là xong. Bảng sẽ có dòng “Gửi thử”.</li></ol>
+<script>document.getElementById('b').onclick=function(){var b=this,t=document.getElementById('c').textContent;function s(){var r=document.createRange();r.selectNodeContents(document.getElementById('c'));var x=getSelection();x.removeAllRanges();x.addRange(r);b.textContent='Đã bôi đen, bấm Sao chép'}try{navigator.clipboard.writeText(t).then(function(){b.textContent='✓ Đã sao chép'},s)}catch(e){s()}}</script></body></html>
