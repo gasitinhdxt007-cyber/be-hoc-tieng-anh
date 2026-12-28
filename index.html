@@ -227,6 +227,27 @@ body[class*="se-"] .top .bar{background:#fff;border-radius:14px;padding:5px 10px
 .me svg[data-av]{width:90px;height:150px}.act>.me{zoom:.8}.book .act>.me{zoom:.28}@media(max-width:480px){.act>.me{zoom:.6}.book .act>.me{zoom:.26}}
 #mic.rec{animation:pulse 1.1s infinite;background:var(--ok);box-shadow:0 5px 0 #0c6b45}.kl,.sent,.cm,.word{cursor:pointer}.rd1{animation:rd1 .6s}@keyframes rd1{30%{background:#fff0a8}}
 .dlg{position:fixed;inset:0;z-index:60;background:#0b1430b3;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.dlg>div{background:#fff;color:#13254d;border-radius:24px;border:3px solid #13254d;padding:20px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}.dlg>div>b{font-size:22px}
+.mw.av.full .w-hat{top:5.4%;font-size:29%}.mw.av.full .w-cl{left:22%;top:21%;font-size:18%}.mw.av.full .w-cr{left:78%;top:21%;font-size:18%}.mw.av.full .w-ctl{left:23%;top:11.6%;font-size:17%}.mw.av.full .w-ctr{left:77%;top:11.6%;font-size:17%}.mw.av.full .w-eye{top:26.6%;font-size:29%}.mw.av.full .w-hand{left:82%;top:62%}
+.me svg[data-av]{width:100px!important}
+.petsvg .tl{transform-origin:78px 100px;animation:ptl 1.4s ease-in-out infinite alternate}@keyframes ptl{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}.petsvg .wgl{transform-origin:40px 84px;animation:pwl 1.1s ease-in-out infinite alternate}.petsvg .wgr{transform-origin:80px 84px;animation:pwr 1.1s ease-in-out infinite alternate}@keyframes pwl{to{transform:rotate(9deg)}}@keyframes pwr{to{transform:rotate(-9deg)}}.petsvg .ears{transform-origin:60px 26px;animation:ptl 1.8s ease-in-out infinite alternate}.pe-eyes{transform-origin:60px 52px;animation:pblink 4.2s infinite}@keyframes pblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}.pbody{transform-origin:60px 112px;animation:pbr 2.6s ease-in-out infinite}@keyframes pbr{50%{transform:scale(1.015,.985)}}.egg{transform-origin:60px 110px;animation:pegg 2.2s ease-in-out infinite}@keyframes pegg{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-6deg)}85%{transform:rotate(6deg)}}.aura path{animation:tw 1.6s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+:root{--edge:#c6d6f3}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--edge:#3b5390}}:root[data-theme=dark]{--edge:#3b5390}
+.app{max-width:620px}.homew .app{max-width:720px;padding-bottom:110px}
+.card2,.stage,.bub,.hud .hx,.avt.big,.star,.hc,.ht,.book,.rc,.zi,.jcard,.pbub,.secard{border-width:2px;border-color:var(--edge);box-shadow:0 4px 0 var(--edge)}.pg button,.si,.opt{border-width:2px;border-color:var(--edge);box-shadow:0 3px 0 var(--edge)}.zbtn{border-width:2px;border-color:#0002;box-shadow:0 5px 0 #0002}.x{border-width:2px;border-color:var(--edge)}.track{border-color:var(--edge)}.bub{box-shadow:none}
+.next,.big,.opt,.ht,.zbtn,.pg button,.si,.node{transition:transform .12s}.next:active,.ht:active,.zbtn:active,.pg button:active,.si:active,.opt:active{transform:translateY(2px) scale(.985)}
+.hst{background:var(--card);border:2px solid var(--edge);border-radius:18px;box-shadow:0 4px 0 var(--edge);padding:6px 12px;display:flex;flex-direction:column;justify-content:center;font-size:17px;white-space:nowrap}
+.hero2{position:relative;aspect-ratio:16/8;border-radius:26px;overflow:hidden;border:3px solid #fff;box-shadow:0 6px 18px #1b2f6b33;margin-top:4px}.h2a{position:absolute;left:33%;bottom:10%;transform:translateX(-50%)}.h2p{position:absolute;right:16%;bottom:11%;display:flex;flex-direction:column-reverse;align-items:center;line-height:0}.h2p small{background:#fff;color:#13254d;border-radius:12px;padding:3px 10px;font-size:14px;line-height:1.3;margin-bottom:2px;box-shadow:0 2px 6px #0003}
+.today{display:flex;align-items:center;gap:12px;width:calc(100% - 28px);margin:-22px 14px 0;position:relative;z-index:2;background:linear-gradient(180deg,#ffd75a,#ffc02e);color:#13254d;border-radius:24px;padding:14px 18px;text-align:left;box-shadow:0 6px 0 #d99a00,0 12px 22px #1b2f6b33}.today span{flex:1;display:flex;flex-direction:column;line-height:1.2}.today small{font-size:14px;font-weight:700;opacity:.8}.today b{font-size:23px}.today em{font-style:normal;font-size:14px}.today i{width:54px;height:54px;border-radius:50%;background:#fff;color:#ff6b3d;display:grid;place-items:center;font-style:normal;font-size:24px;flex:none}.today:active{transform:translateY(4px);box-shadow:0 2px 0 #d99a00}
+#tabs{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:#fff;border-radius:26px;box-shadow:0 8px 28px #13254d55;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;z-index:15}#tabs button{position:relative;border-radius:20px;padding:6px 2px;font-size:14px;font-weight:700;color:#5b6b92;line-height:1.2}#tabs span{display:block;font-size:26px}#tabs .on{background:#e4ecff;color:#2453e6}#tabs i{position:absolute;top:6px;right:26%;width:11px;height:11px;border-radius:50%;background:#ff4b4b}
+.lvl{background:var(--card);border-radius:16px;padding:6px 14px;display:inline-block;font-size:21px;margin:18px 0 6px}
+.hub.two{grid-template-columns:1fr 1fr}.hub.two .ht{padding:16px 6px}.hub.two .ht span{font-size:44px}.hub.two .ht b{font-size:18px}
+.reg summary{display:flex;align-items:center;gap:12px;list-style:none}.reg summary::-webkit-details-marker{display:none}.re{font-size:34px}.rn{flex:1;display:block}.rn .track{display:block;height:9px;margin-top:4px}.rn .fill{display:block;height:100%}
+.path{max-width:460px;margin:0 auto}
+.petsvg{display:block}.pet{line-height:0;font-size:0!important}.petbox{background:linear-gradient(#ffe9cf 0 70%,#e2b07c 70%);min-height:300px;padding:14px 10px 12px;display:flex;flex-direction:column-reverse;align-items:center;gap:8px}.pdl,.pdr{bottom:20px;font-size:54px}.pwin{position:absolute;left:8%;top:12%;width:88px;height:74px;border-radius:12px;border:7px solid #fff;background:linear-gradient(#9fd8ff,#e6f7ff);box-shadow:0 3px 8px #0002}.pwin::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:5px solid #fff;transform:translateX(-50%)}.pbub{position:relative;z-index:1}.pfood{position:absolute;left:50%;top:-10px;font-size:46px;line-height:1;animation:pfd .9s forwards}@keyframes pfd{to{transform:translate(-50%,86px) scale(.2);opacity:.2}from{transform:translateX(-50%)}}.ze .petsvg,.si .petsvg{margin:0 auto}
+.cmpb{margin-top:12px;text-align:center}.recon{background:#e8344a!important;color:#fff!important;box-shadow:0 5px 0 #a01e30!important;animation:pulse 1s infinite}.wv{display:flex;align-items:center;gap:10px;width:100%;border:2px solid var(--edge);border-radius:16px;padding:6px 12px;margin-top:8px;background:var(--soft)}.wv b{width:92px;text-align:left;font-size:15px;flex:none}.wv svg{flex:1;height:38px}#w3{margin-top:10px}
+.sndg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}.sndb{background:var(--card);border:2px solid var(--edge);border-radius:20px;box-shadow:0 4px 0 var(--edge);padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}.sndb b{font-size:30px;color:var(--blue)}.sndb span{font-size:16px}.sndb small{font-size:13px;opacity:.8}
+.mouth{display:block;width:min(260px,72%);margin:0 auto}.air{animation:airm 1.1s infinite}@keyframes airm{from{opacity:.2;transform:translateX(8px)}to{opacity:1;transform:translateX(-3px)}}.vib{animation:tw .5s infinite}.howt p{margin:8px 0;font-size:17px;text-align:left}.minih{font-size:15px;opacity:.85;text-align:center;margin:4px 0 8px}
+@media(max-width:480px){.hero2{aspect-ratio:16/10}.h2a{left:30%}.h2p{right:8%}.today b{font-size:20px}}
+.big.lt{box-shadow:0 5px 0 var(--edge)}.ch,.dot{border-width:2px!important}
 .note{font-size:15px;opacity:.8;text-align:center;margin-top:8px}
 .lvl{font-size:24px;margin:22px 0 4px;text-align:left}
 .unit{display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 10px;padding:10px 16px}
@@ -525,6 +546,7 @@ try{
     review = null;
     play = null;
     lastZone = null;
+    sndI = null;
     const xp = store.get("bhxp"), L = lvOf(xp), st = streak2(), place = store.get("bhplace"), q = quest2(), nDue = dueWords2().length;
     const LV = [["🏡", "Làng Cơ bản"], ["🌳", "Rừng Nâng cao · lớp 4"], ["🏝️", "Đảo Thử thách · lớp 5"], ["🏰", "Lâu đài Phiêu lưu"], ["🌈", "Đảo Cầu vồng"], ["🗺️", "Hành trình 30 ngày"], ["🔮", "Vườn Kỳ diệu"]];
     const order = [6, 5, 4, 3].concat(place === 1 ? [0, 1, 2] : place === 2 ? [1, 2, 0] : [2, 1, 0]);
@@ -540,10 +562,22 @@ try{
     };
     const known = (lv) => place >= 2 && lv === 0 || place >= 3 && lv === 1;
     const badges = UNITS.map((u, i) => store.get("bhbadge" + i) ? '<span title="'.concat(u.name, '">🏅').concat(u.words[0].e, "</span>") : "").join(""), stk = lsJ("bhstk", []);
-    app.innerHTML = '<div class="hud"><button class="avt big" id="avh" aria-label="Avatar">'.concat(avatarSVG2(70), '</button><div class="hx"><b>Cấp ').concat(L, " · ").concat(RANKS[Math.min(L - 1, RANKS.length - 1)], '</b><div class="track"><div class="fill" style="width:').concat(xp % 300 / 3, '%;background:var(--org)"></div></div><small>').concat(xp, " XP · còn ").concat(300 - xp % 300, ' XP lên cấp · <b style="color:var(--org)">🪙 ').concat(store.get("bhcoin"), ' xu</b></small></div><div class="fire">🔥 ').concat(st, '<small>ngày liên tiếp</small></div></div>\n  <div class="say">').concat(MASCOT, '<div class="bub"><span>').concat(nDue ? "Hello! Hôm nay có ".concat(nDue, " từ cần ôn. Mình ôn trước cho khỏi quên nhé!") : place ? "Hello! Sẵn sàng phiêu lưu tiếp chưa nào?" : "Hello! Mình là Mo. Làm bài kiểm tra nhỏ để Mo biết trình độ của con nhé!", '</span><button class="spk" id="hi">🔊</button></div></div>\n  ').concat(seasonCard2(), "\n  ").concat(journeyHomeCard2(), "\n  ").concat(hubHTML2(nDue), '\n  <div class="card2"><b>🎯 Nhiệm vụ hôm nay</b>').concat(QUESTS.map(([k, n, l]) => '<div class="qrow"><span>'.concat(l, "</span><b>").concat(Math.min(q[k] || 0, n), "/").concat(n, " ").concat((q[k] || 0) >= n ? "✅" : "", "</b></div>")).join(""), "\n   ").concat(questDone(q) && !q.claimed ? '<button class="big gr" id="qc" style="width:100%;margin-top:8px">🎁 Mở rương nhiệm vụ</button>' : q.claimed ? '<p class="note" style="margin:6px 0 0">Đã nhận rương hôm nay. Mai quay lại nhé!</p>' : "", '</div>\n  <div class="row" style="margin-top:12px">').concat(place ? "" : '<button class="big" id="pt">📝 Kiểm tra đầu vào</button>', "</div>\n  ").concat((() => {
-      const pt = getPet2();
-      return '<div class="duo2"><button class="hc" id="hpet"><span class="big2">'.concat(pt ? petEmoji(pt) : "🥚", "</span><b>Thú cưng</b><small>").concat(pt ? pt.full < 40 ? "Đang đói! 🍖" : pt.hap < 40 ? "Muốn chơi! ⚽" : "Đang vui 💖" : "Nhận trứng thôi!", " · 🍎 ").concat(store.get("bhfood"), '</small></button><button class="hc" id="hwh"><span class="big2').concat(canSpin() ? " spinme" : "", '">🎡</span><b>Vòng quay</b><small>').concat(canSpin() ? "Có lượt quay!" : "Mai quay tiếp", "</small></button></div>");
-    })(), '\n  <div class="card2"><b>🎪 Khu vui chơi</b> <small class="note">dùng từ con đã học</small><div class="zbtns"><button class="zbtn" data-z="speak"><span>🗣️</span>Khu luyện nói<small>8 trò nói</small></button><button class="zbtn" data-z="listen"><span>👂</span>Khu luyện nghe<small>12 trò nghe</small></button></div><div class="pg">').concat(PLAYS.map(([g, e, n]) => '<button data-g="'.concat(g, '"><span>').concat(e, "</span>").concat(n, "</button>")).join(""), "</div></div>\n  ").concat(order.map((lv) => known(lv) ? '<details class="card2"><summary>'.concat(LV[lv][0], " ").concat(LV[lv][1], ' · <b style="color:var(--ok)">Con đã biết ✓</b> (chạm để ôn)</summary>').concat(path(lv), "</details>") : '<h2 class="lvl">'.concat(LV[lv][0], " ").concat(LV[lv][1], "</h2>").concat(path(lv))).join(""), '\n  <details class="card2" id="shopd"><summary>🛍️ Cửa hàng của Mo · 🪙 ').concat(store.get("bhcoin"), " xu</summary>").concat(shopHTML2(), '</details>\n  <details class="card2"><summary>🏆 Bộ sưu tập: ').concat(badges ? badges.split("🏅").length - 1 : 0, " huy hiệu · ").concat(stk.length, ' sticker</summary><div class="coll">').concat(badges || '<span class="note">Hạ trùm cuối bài để nhận huy hiệu</span>', '</div><div class="coll">').concat(stk.join(" ") || "", '</div></details>\n  <details class="card2" id="bkd"><summary>💾 Sao lưu & chuyển máy</summary>').concat(backupHTML2(), '</details>\n  <details class="card2"><summary>📡 Gửi số liệu cho bố mẹ</summary>').concat(syncHTML(), '</details>\n  <details class="card2"><summary>⚙️ Âm thanh & micro</summary><div class="row" style="margin-top:10px"><button class="big gr" id="vpk">⬇️ Tải giọng đọc để học không mạng (35 MB)</button></div><div class="note" id="vpm"></div><div class="row" style="margin-top:10px"><button class="big" id="test">🔊 Thử loa</button><button class="big or" id="snh">🔈 Không nghe thấy tiếng?</button><button class="big lt" id="vc"></button><button class="big lt" id="rs"></button></div><div class="row"><button class="big or" id="mt">🎤 Kiểm tra micro</button></div><div class="note" id="mtr"></div>').concat(place ? '<div class="row"><button class="big lt" id="pt">📝 Làm lại kiểm tra đầu vào</button></div>' : "", '</details>\n  <div class="row"><button class="big lt" id="snh2">🔈 Không nghe thấy tiếng?</button></div>\n  <p class="note">Học mỗi ngày để giữ chuỗi 🔥. Hạ trùm cuối bài để nhận rương kho báu và huy hiệu.</p>');
+    const st0 = STORIES.reduce((a, _, i) => {
+      const g = store.get("bhst" + i);
+      return a + (g & 1) + (g >> 1 & 1);
+    }, 0), ex = EXAMS.filter((_, i) => store.get("bhex" + i)).length, sd = SOUNDS.filter((_, i) => store.get("bhsd" + i)).length;
+    let opened = false;
+    const region = (lv) => {
+      const L0 = UNITS.map((u, i) => u.lv === lv ? i : -1).filter((i) => i >= 0), dn = L0.filter((i) => store.get("bhta" + i) > 0).length, op = !opened && !known(lv) && dn < L0.length;
+      if (op) opened = true;
+      return '<details class="card2 reg"'.concat(op ? " open" : "", '><summary><span class="re">').concat(LV[lv][0], '</span><span class="rn"><b>').concat(LV[lv][1], '</b><span class="track"><span class="fill" style="width:').concat(dn / L0.length * 100, '%"></span></span></span><small>').concat(known(lv) && !dn ? "Đã biết ✓" : dn + "/" + L0.length, "</small></summary>").concat(path(lv), "</details>");
+    };
+    app.innerHTML = '<div class="hud"><button class="avt big" id="avh" aria-label="Avatar">'.concat(avatarSVG2(62), '</button><div class="hx"><b>Cấp ').concat(L, " · ").concat(RANKS[Math.min(L - 1, RANKS.length - 1)], '</b><div class="track"><div class="fill" style="width:').concat(xp % 300 / 3, '%;background:var(--org)"></div></div><small>').concat(xp, " XP · còn ").concat(300 - xp % 300, ' XP lên cấp</small></div><div class="hst"><span>🔥 <b>').concat(st, "</b></span><span>🪙 <b>").concat(store.get("bhcoin"), '</b></span></div></div>\n  <div class="tabp" data-t="hoc">\n   ').concat(heroHTML2(nDue), '\n   <div class="say">').concat(MASCOT, '<div class="bub"><span>').concat(nDue ? "Hello! Hôm nay có ".concat(nDue, " từ cần ôn. Mình ôn trước cho khỏi quên nhé!") : place ? "Hello! Sẵn sàng phiêu lưu tiếp chưa nào?" : "Hello! Mình là Mo. Làm bài kiểm tra nhỏ để Mo biết trình độ của con nhé!", '</span><button class="spk" id="hi" aria-label="Nghe Mo nói">🔊</button></div></div>\n   ').concat(place ? "" : '<button class="big" id="pt" style="width:100%">📝 Kiểm tra đầu vào</button>', "\n   ").concat(seasonCard2(), "\n   ").concat(journeyHomeCard2(), '\n   <div class="card2"><b>🎯 Nhiệm vụ hôm nay</b>').concat(QUESTS.map(([k, n, l]) => '<div class="qrow"><span>'.concat(l, "</span><b>").concat(Math.min(q[k] || 0, n), "/").concat(n, " ").concat((q[k] || 0) >= n ? "✅" : "", "</b></div>")).join(""), "\n    ").concat(questDone(q) && !q.claimed ? '<button class="big gr" id="qc" style="width:100%;margin-top:8px">🎁 Mở rương nhiệm vụ</button>' : q.claimed ? '<p class="note" style="margin:6px 0 0">Đã nhận rương hôm nay. Mai quay lại nhé!</p>' : "", '</div>\n   <h2 class="lvl">🗺️ Bản đồ bài học</h2>\n   ').concat(order.map(region).join(""), '\n  </div>\n  <div class="tabp" data-t="choi" hidden>\n   <h2 class="lvl">🎮 Chơi mà học</h2>\n   <div class="hub two">').concat(tile("hst", "📚", "Truyện tranh", "".concat(st0, "/").concat(STORIES.length * 2, " cái kết"))).concat(tile("hwh", "🎡", "Vòng quay", canSpin() ? "Có lượt quay!" : "Mai quay tiếp", canSpin() ? "hot" : ""), '</div>\n   <div class="zbtns"><button class="zbtn" data-z="speak"><span>🗣️</span>Khu luyện nói<small>8 trò nói</small></button><button class="zbtn" data-z="listen"><span>👂</span>Khu luyện nghe<small>12 trò nghe</small></button></div>\n   <div class="card2"><b>🎪 Trò chơi</b> <small class="note">dùng từ con đã học</small><div class="pg">').concat(PLAYS.map(([g, e, n]) => '<button data-g="'.concat(g, '"><span>').concat(e, "</span>").concat(n, "</button>")).join(""), '</div></div>\n  </div>\n  <div class="tabp" data-t="on" hidden>\n   <h2 class="lvl">🔁 Ôn và luyện</h2>\n   <div class="hub two">').concat(tile("rv", "🔁", "Ôn từ vựng", nDue ? "".concat(nDue, " từ cần ôn") : "Xong hôm nay ✓", nDue ? "hot" : "")).concat(tile("hsn", "👄", "Luyện âm khó", "".concat(sd, "/").concat(SOUNDS.length, " âm"))).concat(tile("grl", "📘", "Ngữ pháp", "".concat(GRAM.length, " bài"))).concat(tile("hex", "🛡️", "Luyện thi", "".concat(ex, "/").concat(EXAMS.length, " đề")), "</div>\n   ").concat(weakWords().length ? '<div class="card2"><b>Từ con hay quên</b><div class="chips">'.concat(weakWords().slice(0, 10).map((w) => '<button data-say="'.concat(esc(w.w), '">').concat(w.e, " ").concat(esc(w.w), "</button>")).join(""), "</div></div>") : "", '\n  </div>\n  <div class="tabp" data-t="me" hidden>\n   <h2 class="lvl">👧 Góc của con</h2>\n   <details class="card2" id="shopd" open><summary>🛍️ Tủ đồ & cửa hàng · 🪙 ').concat(store.get("bhcoin"), " xu</summary>").concat(shopHTML2(), '</details>\n   <details class="card2"><summary>🏆 Bộ sưu tập: ').concat(badges ? badges.split("🏅").length - 1 : 0, " huy hiệu · ").concat(stk.length, ' sticker</summary><div class="coll">').concat(badges || '<span class="note">Hạ trùm cuối bài để nhận huy hiệu</span>', '</div><div class="coll">').concat(stk.join(" ") || "", '</div></details>\n   <h2 class="lvl">👨‍👩‍👧 Dành cho bố mẹ</h2>\n   <button class="big" id="hrp" style="width:100%">📊 Xem báo cáo học tập</button>\n   <details class="card2" id="bkd"><summary>💾 Sao lưu & chuyển máy</summary>').concat(backupHTML2(), '</details>\n   <details class="card2"><summary>📡 Gửi số liệu cho bố mẹ</summary>').concat(syncHTML(), '</details>\n   <details class="card2"><summary>⚙️ Âm thanh & micro</summary><div class="row" style="margin-top:10px"><button class="big gr" id="vpk">⬇️ Tải giọng đọc để học không mạng</button></div><div class="note" id="vpm"></div><div class="row" style="margin-top:10px"><button class="big" id="test">🔊 Thử loa</button><button class="big or" id="snh">🔈 Không nghe thấy tiếng?</button><button class="big lt" id="vc"></button><button class="big lt" id="rs"></button></div><div class="row"><button class="big or" id="mt">🎤 Kiểm tra micro</button></div><div class="note" id="mtr"></div>').concat(place ? '<div class="row"><button class="big lt" id="pt">📝 Làm lại kiểm tra đầu vào</button></div>' : "", '</details>\n  </div>\n  <div class="row"><button class="big lt" id="snh2">🔈 Không nghe thấy tiếng?</button></div>\n  <nav id="tabs">').concat(TABS.map(([k, e, n]) => '<button data-t="'.concat(k, '"><span>').concat(e, "</span>").concat(n).concat(k === "on" && nDue ? "<i></i>" : "", "</button>")).join(""), "</nav>");
+    document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => setTab2(b.dataset.t));
+    setTab2(homeTab, 1);
+    $("go").onclick = todayPlan2(nDue).go;
+    $("hsn").onclick = soundsPage2;
+    app.querySelectorAll("[data-say]").forEach((b) => b.onclick = () => say2(b.dataset.say));
     app.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => {
       if (b.dataset.lock) {
         shake2(b);
@@ -576,11 +610,7 @@ try{
     $("hwh").onclick = wheelPage2;
     $("hj").onclick = journeyPage2;
     bindBackup2();
-    $("avh").onclick = () => {
-      const d = $("shopd");
-      d.open = true;
-      d.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
+    $("avh").onclick = openShop2;
     app.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => startPlay2(b.dataset.g));
     app.querySelectorAll("[data-z]").forEach((b) => b.onclick = () => zone2(b.dataset.z));
     bindShop2();
@@ -732,11 +762,11 @@ try{
   }, show2 = function() {
     const [k, w] = steps[idx];
     if (idx === 0 && !(act && act.steps === steps)) {
-      actStart2(review ? "Ôn tập" : play ? "Trò chơi" : jday ? "Hành trình" : grFree != null ? "Ngữ pháp" : seFree != null ? "Lễ hội" : "Bài học", play ? (PLAYS.find((x) => x[0] === play) || [0, 0, play])[2] + " · " + U.name : U.name);
+      actStart2(review ? "Ôn tập" : play ? "Trò chơi" : jday ? "Hành trình" : grFree != null ? "Ngữ pháp" : seFree != null ? "Lễ hội" : sndI != null ? "Luyện âm" : "Bài học", play ? (PLAYS.find((x) => x[0] === play) || [0, 0, play])[2] + " · " + U.name : U.name);
       act.steps = steps;
     }
     actStep2(k, idx, steps.length);
-    ({ learn: learn2, listen: listen2, match: match2, drag: drag2, missing: missing2, arrange: arrange2, search: search2, speak: speak2, speakS: speakS2, spell: spell2, stress: stress2, sentence: sentence2, balloon: balloon2, trap: trap2, tf: tf2, build: build2, speed: speed2, pairs: pairs2, spellListen: spellListen2, story: story2, race: race2, sayIt: sayIt2, interview: interview2, dialog: dialog2, tale: tale2, buddy: buddy2, situation: situation2, boss: boss2, chant: chant2, bingo: bingo2, whack: whack2, rescue: rescue2, riddle: riddle2, quiz: quiz2, board: board2, chain: chain2, shadow: shadow2, minpair: minpair2, twister: twister2, qa: qa2, simon: simon2, numbers: numbers2, dictation: dictation2, puzzle: puzzle2, memory: memory2, grIntro: grIntro2, grQuiz: grQuiz2, grBuild: grBuild2, grSpeak: grSpeak2, ispy: ispy2, cooking: cooking2 })[k](w);
+    ({ learn: learn2, listen: listen2, match: match2, drag: drag2, missing: missing2, arrange: arrange2, search: search2, speak: speak2, speakS: speakS2, spell: spell2, stress: stress2, sentence: sentence2, balloon: balloon2, trap: trap2, tf: tf2, build: build2, speed: speed2, pairs: pairs2, spellListen: spellListen2, story: story2, race: race2, sayIt: sayIt2, interview: interview2, dialog: dialog2, tale: tale2, buddy: buddy2, situation: situation2, boss: boss2, chant: chant2, bingo: bingo2, whack: whack2, rescue: rescue2, riddle: riddle2, quiz: quiz2, board: board2, chain: chain2, shadow: shadow2, minpair: minpair2, twister: twister2, qa: qa2, simon: simon2, numbers: numbers2, dictation: dictation2, puzzle: puzzle2, memory: memory2, grIntro: grIntro2, grQuiz: grQuiz2, grBuild: grBuild2, grSpeak: grSpeak2, ispy: ispy2, cooking: cooking2, sndHow: sndHow2, sndEar: sndEar2, sndSay: sndSay2, sndSent: sndSent2 })[k](w);
     if (w) app.querySelectorAll(".hero").forEach((h) => {
       h.style.cursor = "pointer";
       h.onclick = () => say2(w.w);
@@ -1009,7 +1039,7 @@ try{
   }, g22 = function(w) {
     if (_g[w] != null) return _g[w];
     let s = w.replace(/[^a-z]/g, "");
-    s = s.replace(/ye$|ai$/, "I").replace(/^([^aeiouy]{1,2})y$/, "$1I").replace(/^kn|^gn/, "n").replace(/^wr/, "r").replace(/^wh/, "w").replace(/mb$/, "m").replace(/(tion|sion|cian)/g, "Sən").replace(/ture$/, "Cə").replace(/tch|ch/g, "C").replace(/sh/g, "S").replace(/ph/g, "f").replace(/th/g, "T").replace(/igh/g, "I").replace(/^gh/, "g").replace(/gh/g, "").replace(/dge|^j|j/g, "J").replace(/ge$/, "J").replace(/ng/g, "N").replace(/ck|q/g, "k").replace(/x/g, "ks").replace(/c(?=[eiy])/g, "s").replace(/c/g, "k").replace(/ai|ay|ei/g, "A").replace(/ee|ea|ie(?=.)/g, "E").replace(/oa|oe|ow$/g, "O").replace(/oo|ew|ue/g, "U").replace(/ou|ow/g, "W").replace(/a([bdfgkjlmnprstvzCTSJ])e(s?)$/, "A$1$2").replace(/i([bdfgkjlmnprstvzCTSJ])e(s?)$/, "I$1$2").replace(/o([bdfgkjlmnprstvzCTSJ])e(s?)$/, "O$1$2").replace(/u([bdfgkjlmnprstvzCTSJ])e(s?)$/, "U$1$2").replace(/ie$/, "I").replace(/(.)\1+/g, "$1").replace(/e$/, "").replace(/y$/, "E").replace(/^y/, "j").replace(/y/g, "i").replace(/z/g, "s");
+    s = s.replace(/^g(?=iraf|eni|iant|ym)/, "J").replace(/ye$|ai$/, "I").replace(/^([^aeiouy]{1,2})y$/, "$1I").replace(/^kn|^gn/, "n").replace(/^wr/, "r").replace(/^wh/, "w").replace(/mb$/, "m").replace(/(tion|sion|cian)/g, "Sən").replace(/ture$/, "Cə").replace(/tch|ch/g, "C").replace(/sh/g, "S").replace(/ph/g, "f").replace(/th/g, "T").replace(/igh/g, "I").replace(/^gh/, "g").replace(/gh/g, "").replace(/dge|^j|j/g, "J").replace(/ge$/, "J").replace(/ng/g, "N").replace(/ck|q/g, "k").replace(/x/g, "ks").replace(/c(?=[eiy])/g, "s").replace(/c/g, "k").replace(/ai|ay|ei/g, "A").replace(/ee|ea|ie(?=.)/g, "E").replace(/oa|oe|ow$/g, "O").replace(/oo|ew|ue/g, "U").replace(/ou|ow/g, "W").replace(/a([bdfgkjlmnprstvzCTSJ])e(s?)$/, "A$1$2").replace(/i([bdfgkjlmnprstvzCTSJ])e(s?)$/, "I$1$2").replace(/o([bdfgkjlmnprstvzCTSJ])e(s?)$/, "O$1$2").replace(/u([bdfgkjlmnprstvzCTSJ])e(s?)$/, "U$1$2").replace(/ie$/, "I").replace(/(.)\1+/g, "$1").replace(/e$/, "").replace(/y$/, "E").replace(/^y/, "j").replace(/y/g, "i").replace(/z/g, "s");
     return _g[w] = s;
   }, pdist2 = function(a, b) {
     const n = a.length, m = b.length, D = [];
@@ -1411,13 +1441,15 @@ try{
     }, rdy, liv);
   }, speak2 = function(w) {
     tries = 0;
-    frame2("Nghe rồi nói theo. Máy sẽ chấm điểm phát âm", "".concat(wordBox(w)).concat(w.sy.length > 1 ? '<div class="ipa-l" style="margin:-6px 0 10px">'.concat(sylHTML(w), "</div>") : "").concat(playBtns, '<div class="row"><button class="big or" id="mic">🎤 Con nói</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>'));
+    frame2("Nghe rồi nói theo. Máy sẽ chấm điểm phát âm", "".concat(wordBox(w)).concat(w.sy.length > 1 ? '<div class="ipa-l" style="margin:-6px 0 10px">'.concat(sylHTML(w), "</div>") : "").concat(playBtns, '<div class="row"><button class="big or" id="mic">🎤 Con nói</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>').concat(cmpHTML()));
     bindPlay2(w.w);
+    bindCmp2(w.w);
     $("mic").onclick = () => mic2(w.w, false, w);
   }, speakS2 = function(w) {
     tries = 0;
-    frame2("Đọc to cả câu. Máy sẽ chấm điểm", '<div class="hero" style="font-size:70px">'.concat(w.e, '</div><div class="sent" id="sent">').concat(w.ex, "</div>").concat(playBtns.replace("Nghe mẫu", "Nghe câu"), '<div class="row"><button class="big or" id="mic">🎤 Con đọc</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>'));
+    frame2("Đọc to cả câu. Máy sẽ chấm điểm", '<div class="hero" style="font-size:70px">'.concat(w.e, '</div><div class="sent" id="sent">').concat(w.ex, "</div>").concat(playBtns.replace("Nghe mẫu", "Nghe câu"), '<div class="row"><button class="big or" id="mic">🎤 Con đọc</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>').concat(cmpHTML()));
     bindPlay2(w.ex);
+    bindCmp2(w.ex);
     $("mic").onclick = () => mic2(w.ex, true, w);
   }, balloon2 = function() {
     const ws = pick(U.words, 3), timers = [];
@@ -3180,11 +3212,12 @@ try{
     if (k === "cape") return '<path d="M16 47 Q6 70 4 92 L56 92 Q54 70 44 47 Z" fill="#8f2fd0" '.concat(S, '/><path d="M18 50 Q10 70 9 90 M42 50 Q50 70 51 90" stroke="#b979f0" stroke-width="1.5" fill="none"/>');
     if (k === "wng") return '<ellipse cx="9" cy="42" rx="11" ry="7.5" transform="rotate(-30 9 42)" fill="#9fdcff" '.concat(S, '/><ellipse cx="51" cy="42" rx="11" ry="7.5" transform="rotate(30 51 42)" fill="#9fdcff" ').concat(S, '/><ellipse cx="10" cy="54" rx="7.5" ry="5" transform="rotate(20 10 54)" fill="#ffc2e6" ').concat(S, '/><ellipse cx="50" cy="54" rx="7.5" ry="5" transform="rotate(-20 50 54)" fill="#ffc2e6" ').concat(S, '/><path d="M4 40 Q8 38 12 41 M56 40 Q52 38 48 41" stroke="#fff" stroke-width="1.4" fill="none"/>');
     return "";
-  }, bodySVG2 = function(wl, dc) {
+  }, bodySVG2 = function(wl, dc, G) {
     const S = 'stroke="'.concat(K, '" stroke-width="1.6" stroke-linejoin="round"'), SK = "#ffe2cf", P = PK;
     const top = (wl.find((x) => x[3] === "top") || [])[4] || "def", bot = (wl.find((x) => x[3] === "bottom") || [])[4], sho = (wl.find((x) => x[3] === "shoes") || [])[4] || "def", one = top === "def" || ONEP.includes(top);
     const TC = { xsw: "#1f9d55", adai: "#e8453c", def: dc, tee: "#ffd54a", hood: "#ff8fc7", shirt: "#ffffff", swt: "#ff6b6b", dpr: "#c9a7ff", dfl: "#ffe27a", dtu: "#ff9fd0" }[top];
-    const legs = '<rect x="20.5" y="80" width="6" height="14" rx="2.5" fill="'.concat(SK, '" ').concat(S, '/><rect x="33.5" y="80" width="6" height="14" rx="2.5" fill="').concat(SK, '" ').concat(S, "/>");
+    const KS = 'stroke="#c98a72" stroke-width=".8" stroke-linejoin="round"', KF = 'fill="url(#'.concat(G, 'k)" ').concat(KS);
+    const legs = '<path d="M20.4 76 L28 76 Q28 86 26.4 95 L21.6 95 Q19.8 86 20.4 76 Z M32 76 L39.6 76 Q40.2 86 38.4 95 L33.6 95 Q32 86 32 76 Z" '.concat(KF, '/><path d="M22.4 85.4 q1.6 1 3 0 M34.6 85.4 q1.6 1 3 0" stroke="#d99a80" stroke-width=".7" fill="none"/>');
     const shoe = (c) => '<path d="M18 97 Q18 91.5 23.5 91.5 Q28 91.5 28.5 97 Z" fill="'.concat(c, '" ').concat(S, '/><path d="M31.5 97 Q32 91.5 36.5 91.5 Q42 91.5 42 97 Z" fill="').concat(c, '" ').concat(S, "/>");
     const shoes = sho === "sn" ? shoe("#ffffff") + '<path d="M20 94.5 L27 94.5 M33 94.5 L40 94.5" stroke="#ff5fa2" stroke-width="1.6"/>' : sho === "fl" ? shoe("#ff9fd0") + '<circle cx="25.5" cy="92.5" r="1.3" fill="'.concat(P, '"/><circle cx="34.5" cy="92.5" r="1.3" fill="').concat(P, '"/>') : sho === "bt" ? '<path d="M19.5 85 L27 85 L27.5 97 L18 97 Q18 93 19.5 92 Z M33 85 L40.5 85 L40.5 92 Q42 93 42 97 L32.5 97 Z" fill="#8a5a2b" '.concat(S, '/><path d="M19.5 88 L27 88 M33 88 L40.5 88" stroke="#c8915a" stroke-width="1.3"/>') : sho === "sb" ? '<path d="M19.5 85 L27 85 L27.5 97 L18 97 Q18 93 19.5 92 Z M33 85 L40.5 85 L40.5 92 Q42 93 42 97 L32.5 97 Z" fill="#8f5fe8" '.concat(S, "/>") + [[21.5, 88], [25, 91], [22, 94.5], [35, 88], [38.5, 91], [35.5, 94.5]].map(([x, y]) => '<circle cx="'.concat(x, '" cy="').concat(y, '" r=".9" fill="#fff"/>')).join("") : shoe("#e8453c") + '<path d="M21 92.5 L26 92.5 M34 92.5 L39 92.5" stroke="'.concat(K, '" stroke-width="1"/>');
     let bottom = "";
@@ -3193,16 +3226,84 @@ try{
       bottom = b === "jn" ? '<path d="M15.5 67 L15 91 L28.5 91 L30 75 L31.5 91 L45 91 L44.5 67 Z" fill="#3f6fd8" '.concat(S, '/><path d="M22 70 L22 90 M38 70 L38 90" stroke="#7fa6ff" stroke-width="1" stroke-dasharray="2 1.5"/>') : b === "wtr" ? '<path d="M15.5 67 L15 91 L28.5 91 L30 75 L31.5 91 L45 91 L44.5 67 Z" fill="#fff8ec" '.concat(S, "/>") : b === "sh" ? '<path d="M15.5 67 L15 80 L28.5 80 L30 74 L31.5 80 L45 80 L44.5 67 Z" fill="#ff8f5a" '.concat(S, "/>") : b === "sk" ? '<path d="M15 67 L10 84 Q30 88 50 84 L45 67 Z" fill="#3b4bb3" '.concat(S, '/><path d="M20 68 L17 85 M25 68 L23.5 86 M30 68 L30 86.5 M35 68 L36.5 86 M40 68 L43 85" stroke="#7f8ff0" stroke-width="1"/>') : '<path d="M15 67 L11 83 Q30 87 49 83 L45 67 Z" fill="#4a5bd1" '.concat(S, "/>");
     }
     const skirt = top === "adai" ? '<path d="M15.5 66 L14 88 Q21 90 28.5 88 L29 66 Z M31 66 L31.5 88 Q39 90 46 88 L44.5 66 Z" fill="#e8453c" '.concat(S, '/><path d="M18 72 l2 2 l2 -2 l-2 -2 Z M38 72 l2 2 l2 -2 l-2 -2 Z M21 82 l1.6 1.6 l1.6 -1.6 l-1.6 -1.6 Z M37 82 l1.6 1.6 l1.6 -1.6 l-1.6 -1.6 Z" fill="#ffd54a"/>') : top === "dpr" ? '<path d="M15 65 L3 89 Q30 96 57 89 L45 65 Z" fill="#e3d3ff" '.concat(S, '/><path d="M15 65 L9 89 M22 66 L19 92 M30 66 L30 93 M38 66 L41 92 M45 65 L51 89" stroke="#c9a7ff" stroke-width="1"/>') + [[12, 84], [24, 88], [36, 89], [48, 84], [18, 77], [42, 77]].map(([x, y]) => '<path d="M'.concat(x, " ").concat(y - 1.6, " L").concat(x + 0.6, " ").concat(y, " L").concat(x, " ").concat(y + 1.6, " L").concat(x - 0.6, " ").concat(y, ' Z" fill="#fff"/>')).join("") : top === "dfl" ? '<path d="M15 66 L8 86 Q30 91 52 86 L45 66 Z" fill="#ffe27a" '.concat(S, "/>") + [[15, 80], [23, 84], [31, 78], [39, 84], [46, 79], [27, 72], [36, 71]].map(([x, y]) => '<circle cx="'.concat(x, '" cy="').concat(y, '" r="1.6" fill="#ff8f5a"/><circle cx="').concat(x, '" cy="').concat(y, '" r=".6" fill="#fff"/>')).join("") : top === "dtu" ? '<path d="M14 66 Q8 72 6 78 Q12 76 15 80 Q20 74 25 80 Q30 75 35 80 Q40 74 45 80 Q48 76 54 78 Q52 72 46 66 Z" fill="#ffd1ec" '.concat(S, '/><path d="M15 66 Q11 70 9 74 Q15 72 18 75 Q24 70 30 75 Q36 70 42 75 Q45 72 51 74 Q49 70 45 66 Z" fill="#ffb3dd" ').concat(S, "/>") : top === "def" ? '<path d="M14.5 66 L9 84 Q30 89 51 84 L45.5 66 Z" fill="'.concat(dc, '" ').concat(S, '/><path d="M12 80 Q30 85 48 80" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" fill="none"/>') : "";
-    const torso = '<path d="M14 70 L13.5 55 Q13 47 30 47 Q47 47 46.5 55 L46 70 Z" fill="'.concat(TC, '" ').concat(S, "/>");
+    const torso = '<path d="M15.6 70.4 Q17.4 62 14.6 55.4 Q14.4 48.4 24.4 47 L35.6 47 Q45.6 48.4 45.4 55.4 Q42.6 62 44.4 70.4 Z" fill="'.concat(TC, '" ').concat(S, "/>");
     const deco = top === "xsw" ? '<path d="M14 56 l4 3 l4 -3 l4 3 l4 -3 l4 3 l4 -3 l4 3 l4 -3" stroke="#fff" stroke-width="1.5" fill="none"/><path d="M30 58.5 L35 66 L25 66 Z" fill="#0b6b35" stroke="#fff" stroke-width="1"/><circle cx="30" cy="58" r="1.3" fill="#ffd54a"/><circle cx="28" cy="63" r=".9" fill="#ff5f5f"/><circle cx="32" cy="64" r=".9" fill="#ffd54a"/>' : top === "adai" ? '<path d="M25 47.5 L25 50.5 Q30 52 35 50.5 L35 47.5" fill="#e8453c" '.concat(S, '/><path d="M30 51.5 Q37 53 38.5 58" stroke="#ffd54a" stroke-width="1.4" fill="none"/><circle cx="24" cy="60" r="2.2" fill="#ffd54a"/><circle cx="36" cy="64" r="2.2" fill="#ffd54a"/>') : top === "tee" ? '<path d="M30 54 L31.6 57.6 L35.4 57.9 L32.5 60.3 L33.4 64 L30 62 L26.6 64 L27.5 60.3 L24.6 57.9 L28.4 57.6 Z" fill="#ff8f5a" stroke="'.concat(K, '" stroke-width="1"/>') : top === "hood" ? '<path d="M21 47.5 Q30 53 39 47.5" stroke="'.concat(K, '" stroke-width="1.6" fill="#ffb3dd"/><rect x="23" y="60" width="14" height="6" rx="2.5" fill="#ffb3dd" ').concat(S, '/><path d="M27.5 50 L27 56 M32.5 50 L33 56" stroke="#fff" stroke-width="1.2"/>') : top === "shirt" ? '<path d="M19 50 L19 70 M24 48 L24 70 M36 48 L36 70 M41 50 L41 70" stroke="#7fb3ff" stroke-width="1.6"/><path d="M24 47.5 L30 53 L36 47.5" fill="#fff" '.concat(S, '/><circle cx="30" cy="57" r=".9" fill="').concat(K, '"/><circle cx="30" cy="62" r=".9" fill="').concat(K, '"/><circle cx="30" cy="67" r=".9" fill="').concat(K, '"/>') : top === "swt" ? '<path d="M13.6 53 L46.4 53 L46.4 57 L13.6 57 Z" fill="#ffd54a"/><path d="M13.6 57 L46.4 57 L46.3 61 L13.7 61 Z" fill="#7fd37f"/><path d="M13.7 61 L46.3 61 L46.2 65 L13.8 65 Z" fill="#7fb3ff"/><path d="M13.8 65 L46.2 65 L46.1 69.2 L13.9 69.2 Z" fill="#b9a6ff"/>' : top === "def" ? '<path d="M22.5 47.5 Q26 52.5 30 48.5 Q34 52.5 37.5 47.5" fill="#fff" stroke="'.concat(K, '" stroke-width="1.5" stroke-linejoin="round"/><path d="M30 50 l-3.2 -2 0 4 Z M30 50 l3.2 -2 0 4 Z" fill="').concat(P, '" stroke="').concat(K, '" stroke-width="1"/><circle cx="30" cy="50" r="1.1" fill="').concat(P, '"/>') : top === "dpr" ? '<path d="M14 64 L46 64" stroke="#ff9fd0" stroke-width="3"/><circle cx="30" cy="64" r="2.2" fill="#ff5fa2" '.concat(S, '/><path d="M24 48 Q30 52 36 48" stroke="#fff" stroke-width="1.6" fill="none"/>') : top === "dfl" ? '<path d="M22.5 47.5 Q30 52 37.5 47.5" fill="#fff" '.concat(S, '/><circle cx="22" cy="58" r="1.4" fill="#ff8f5a"/><circle cx="38" cy="60" r="1.4" fill="#ff8f5a"/>') : '<path d="M24 48 Q30 52 36 48" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="30" cy="56" r="1.6" fill="#fff"/>';
-    const arms = '<rect x="9.4" y="52" width="6.6" height="15" rx="3.2" fill="'.concat(SK, '" ').concat(S, '/><rect x="44" y="52" width="6.6" height="15" rx="3.2" fill="').concat(SK, '" ').concat(S, '/><circle cx="12.7" cy="67.5" r="3.4" fill="').concat(SK, '" ').concat(S, '/><circle cx="47.3" cy="67.5" r="3.4" fill="').concat(SK, '" ').concat(S, "/>") + (top === "hood" || top === "swt" || top === "shirt" || top === "xsw" || top === "adai" ? '<rect x="9.4" y="51" width="6.6" height="13" rx="3.2" fill="'.concat(TC, '" ').concat(S, '/><rect x="44" y="51" width="6.6" height="13" rx="3.2" fill="').concat(TC, '" ').concat(S, "/>") : "") + '<circle cx="16.5" cy="52" r="4.2" fill="'.concat(TC, '" stroke="').concat(K, '" stroke-width="1.8"/><circle cx="43.5" cy="52" r="4.2" fill="').concat(TC, '" stroke="').concat(K, '" stroke-width="1.8"/>');
-    return "".concat(legs).concat(shoes).concat(bottom).concat(skirt, '<rect x="26.5" y="43" width="7" height="5" fill="#ffd2bb"/>').concat(arms).concat(torso).concat(deco);
+    const lng = ["hood", "swt", "shirt", "xsw", "adai"].includes(top), TT = tone(TC, -0.35);
+    const arms = '<path d="M14.4 50 Q9.8 56 9.4 64.4 Q9.2 69.6 11.8 70.6 Q14.8 70.8 15.2 66 Q15.8 59 18.6 54 Z M45.6 50 Q50.2 56 50.6 64.4 Q50.8 69.6 48.2 70.6 Q45.2 70.8 44.8 66 Q44.2 59 41.4 54 Z" '.concat(KF, '/><path d="M14.6 67.2 q1.6 .4 1.7 2.2 M45.4 67.2 q-1.6 .4 -1.7 2.2" stroke="#c98a72" stroke-width="1.5" fill="none" stroke-linecap="round"/>') + (lng ? '<path d="M15 48.6 Q9.4 54 8.6 65 L15.4 66 Q16 59 19.4 54 Z M45 48.6 Q50.6 54 51.4 65 L44.6 66 Q44 59 40.6 54 Z" fill="'.concat(TC, '" stroke="').concat(TT, '" stroke-width=".9" stroke-linejoin="round"/>') : '<path d="M17 47.8 Q11 50 10.6 57 Q14 59.6 17.6 58 L20 52 Z M43 47.8 Q49 50 49.4 57 Q46 59.6 42.4 58 L40 52 Z" fill="'.concat(TC, '" stroke="').concat(TT, '" stroke-width=".9" stroke-linejoin="round"/>'));
+    return "".concat(legs).concat(shoes).concat(bottom).concat(skirt, '<path d="M26.4 40 H33.6 V47.6 Q30 51 26.4 47.6 Z" fill="#f2c0a4"/>').concat(arms).concat(torso, '<clipPath id="').concat(G, 't"><path d="M15.6 70.4 Q17.4 62 14.6 55.4 Q14.4 48.4 24.4 47 L35.6 47 Q45.6 48.4 45.4 55.4 Q42.6 62 44.4 70.4 Z"/></clipPath><g clip-path="url(#').concat(G, 't)">').concat(deco, '</g><path d="M15.6 70.4 Q17.4 62 14.6 55.4 Q14.4 48.4 24.4 47 L35.6 47 Q45.6 48.4 45.4 55.4 Q42.6 62 44.4 70.4 Z" fill="url(#').concat(G, 's)"/>');
+  }, hairSVG2 = function(hs, hc, G) {
+    const F = 'fill="url(#'.concat(G, 'h)" stroke="').concat(tone(hc, -0.45), '" stroke-width=".9" stroke-linejoin="round"'), L = 'stroke="'.concat(tone(hc, 0.45), '" stroke-opacity=".6" stroke-width=".8" fill="none" stroke-linecap="round"'), D = 'stroke="'.concat(tone(hc, -0.4), '" stroke-opacity=".5" stroke-width=".7" fill="none" stroke-linecap="round"'), tie = (x, y) => '<circle cx="'.concat(x, '" cy="').concat(y, '" r="2.1" fill="#ff5fa2" stroke="#b8326f" stroke-width=".6"/>');
+    const cap2 = '<path d="M13.4 31 Q11.4 10.4 30 10 Q48.6 10.4 46.6 31 L44 33 L16 33 Z" '.concat(F, "/>");
+    const B = [
+      '<path d="M14 27 Q5 29 4.6 38 Q4.4 46 8.6 51 Q10.6 45 12.6 41 Q15 36 15.4 31 Z M46 27 Q55 29 55.4 38 Q55.6 46 51.4 51 Q49.4 45 47.4 41 Q45 36 44.6 31 Z" '.concat(F, '/><path d="M12 30 Q7.4 34 7.6 44 M48 30 Q52.6 34 52.4 44" ').concat(L, "/>").concat(tie(13.4, 29.4)).concat(tie(46.6, 29.4)),
+      '<circle cx="30" cy="7.6" r="7.4" '.concat(F, '/><path d="M25.4 9 Q27 3.6 32 3.4 M29 12 Q34.6 10.6 35 5.6" ').concat(L, '/><path d="M24.6 13 Q30 15.4 35.4 13" stroke="#ff5fa2" stroke-width="2" fill="none" stroke-linecap="round"/>'),
+      '<path d="M13 27 Q8.6 45 12.6 60 Q17 64 21 60 L39 60 Q43 64 47.4 60 Q51.4 45 47 27 Z" '.concat(F, '/><path d="M13.6 38 Q12.4 50 15.4 59 M46.4 38 Q47.6 50 44.6 59" ').concat(L, '/><path d="M17.4 40 Q16.6 52 19 60 M42.6 40 Q43.4 52 41 60" ').concat(D, "/>"),
+      '<path d="M13 26 Q9.6 38 13 45.6 Q17 48.6 20 46 L40 46 Q43 48.6 47 45.6 Q50.4 38 47 26 Z" '.concat(F, '/><path d="M13.6 34 Q12.8 40 15 45 M46.4 34 Q47.2 40 45 45" ').concat(L, "/>"),
+      '<path d="M38 13 Q56 9 55.4 28 Q55 42 48.4 52 Q48.4 40 45.6 32 Q43 22 36 17 Z" '.concat(F, '/><path d="M44 16 Q53 19 52 32 Q51.4 41 49.4 47" ').concat(L, '/><path d="M37 12.4 Q42 13.6 41.4 18.6" stroke="#ff5fa2" stroke-width="2.4" fill="none" stroke-linecap="round"/>'),
+      '<path d="M14 24 Q6.6 28 9.4 34 Q5.4 38 9 43 Q5.8 48 10.4 52 Q10 58 16 58 Q19.6 61 22.4 57 L37.6 57 Q40.4 61 44 58 Q50 58 49.6 52 Q54.2 48 51 43 Q54.6 38 50.6 34 Q53.4 28 46 24 Z" '.concat(F, '/><path d="M11 34 Q14 37 11 43 Q14 47 13 53 M49 34 Q46 37 49 43 Q46 47 47 53" ').concat(L, "/>"),
+      '<path d="M42 28 Q50 34 47.6 41 Q51.6 45 48.6 50 Q51.4 55 47 61 Q43.4 57 44.4 52 Q41 48 43.4 43 Q40.6 38 40.4 32 Z" '.concat(F, '/><path d="M46.4 41 Q43.6 42 43.8 44.4 M48.2 50 Q45 50.4 44.6 53" ').concat(D, '/><path d="M43.6 57.4 Q46.4 58.8 49.2 57.6" stroke="#ff5fa2" stroke-width="2" fill="none" stroke-linecap="round"/>')
+    ][hs] || "";
+    const fr = '<path d="M14.2 31 Q12.6 11.6 30 11.4 Q47.4 11.6 45.8 31 Q44.4 25.6 41.4 22.6 Q38.6 24.4 35.6 23.8 Q36.6 21.8 36.4 20 Q32.4 24.6 25.4 24.8 Q26.6 23 26.8 21.2 Q21.6 24.2 18.4 24.6 Q15.4 27 14.2 31 Z" '.concat(F, '/><path d="M18.6 19.6 Q22.6 14.4 29 13.8 M22 21.4 Q26 18.4 28.6 15.4 M38.6 20.6 Q36.6 16.4 32.8 14.4" ').concat(L, '/><path d="M41.2 22.4 Q39.8 17.8 36.4 15.4 M26.8 21.2 Q29.4 19 30.6 16" ').concat(D, "/>");
+    const far = [2, 3, 5].includes(hs);
+    return { far: far ? B : "", back: cap2 + (far ? "" : B), front: fr };
   }, avatarSVG2 = function(sz, full) {
-    const a = lsJ("bhav", { hs: 0, hc: 0, dc: 0 }), hc = AV_HC[a.hc] || AV_HC[0], dc = AV_DC[a.dc] || AV_DC[0], P = PK;
-    const wl = wearing2().map(itemOf).filter((x) => x && x[4]), lay = (sl) => wl.filter((x) => x[3] === sl).map((x) => '<g class="it it-'.concat(x[4], '">').concat(itemSVG2(x[4], hc), "</g>")).join("");
-    const hatSvg = wl.find((x) => x[3] === "hat");
-    const back = a.hs === 1 ? '<circle cx="17" cy="13" r="7.5" fill="'.concat(hc, '" stroke="').concat(K, '" stroke-width="2"/><circle cx="43" cy="13" r="7.5" fill="').concat(hc, '" stroke="').concat(K, '" stroke-width="2"/><path d="M14 10 Q16 8 19 9 M40 9 Q43 8 45 10" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" fill="none" stroke-linecap="round"/>') : a.hs === 2 ? '<path d="M12 28 Q10 50 17 55 L43 55 Q50 50 48 28 Z" fill="'.concat(hc, '" stroke="').concat(K, '" stroke-width="2" stroke-linejoin="round"/>') : '<path d="M13 26 Q3 33 7 47 Q11 42 15 37 Z M47 26 Q57 33 53 47 Q49 42 45 37 Z" fill="'.concat(hc, '" stroke="').concat(K, '" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 26 l-4.5 -3.5 0 7 Z M11.5 26 l4.5 -3.5 0 7 Z M48.5 26 l-4.5 -3.5 0 7 Z M48.5 26 l4.5 -3.5 0 7 Z" fill="').concat(P, '" stroke="').concat(K, '" stroke-width="1.2" stroke-linejoin="round"/><circle cx="11.5" cy="26" r="1.6" fill="').concat(P, '" stroke="').concat(K, '" stroke-width="1"/><circle cx="48.5" cy="26" r="1.6" fill="').concat(P, '" stroke="').concat(K, '" stroke-width="1"/>');
-    return '<svg data-av="1"'.concat(full ? ' data-full="1"' : "", ' viewBox="0 0 60 ').concat(full ? 100 : 60, '" width="').concat(full ? Math.round(sz * 0.6) : sz, '" height="').concat(sz, '" aria-label="Avatar của bé" style="overflow:visible">').concat(lay("back")).concat(a.hs === 1 && !(hatSvg && /cat|bun|hp/.test(hatSvg[4])) ? back : a.hs === 1 ? "" : '<g class="tails">'.concat(back, "</g>"), "\n   ").concat(bodySVG2(wl, dc)).concat(lay("neck"), '\n   <circle cx="30" cy="29.5" r="16" fill="#ffe2cf" stroke="').concat(K, '" stroke-width="2"/>\n   <path d="M14 29 Q13.5 11.5 30 11.5 Q46.5 11.5 46 29 Q41 20.5 34 22 Q31 16.5 27 22 Q20 19.5 14 29 Z" fill="').concat(hc, '" stroke="').concat(K, '" stroke-width="2" stroke-linejoin="round"/>\n   <path d="M19.5 19 Q23 14.5 28.5 14" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>\n   <g class="eyes"><ellipse cx="24" cy="31" rx="3.2" ry="3.9" fill="').concat(K, '"/><ellipse cx="36" cy="31" rx="3.2" ry="3.9" fill="').concat(K, '"/>\n   <circle cx="25.2" cy="29.6" r="1.3" fill="#fff"/><circle cx="37.2" cy="29.6" r="1.3" fill="#fff"/><circle cx="23.1" cy="32.6" r=".6" fill="#fff"/><circle cx="35.1" cy="32.6" r=".6" fill="#fff"/>\n   <path d="M20.6 28.6 l-1.6 -1.1 M39.4 28.6 l1.6 -1.1" stroke="').concat(K, '" stroke-width="1.3" stroke-linecap="round"/></g>\n   <ellipse cx="19.5" cy="36" rx="3" ry="2" fill="#ff9fb2" opacity=".8"/><ellipse cx="40.5" cy="36" rx="3" ry="2" fill="#ff9fb2" opacity=".8"/>\n   <path d="M27 36.8 Q30 40.8 33 36.8 Z" fill="#e8546f" stroke="').concat(K, '" stroke-width="1.5" stroke-linejoin="round"/>').concat(lay("eye")).concat(lay("hat"), "</svg>");
+    const a = lsJ("bhav", { hs: 0, hc: 0, dc: 0 }), hc = AV_HC[a.hc] || AV_HC[0], dc = AV_DC[a.dc] || AV_DC[0], G = "g" + ++_gid + "_";
+    const wl = wearing2().map(itemOf).filter((x) => x && x[4]), lay = (sl) => wl.filter((x) => x[3] === sl).map((x) => '<g class="it it-'.concat(x[4], '">').concat(itemSVG2(x[4], hc), "</g>")).join(""), H = hairSVG2(a.hs, hc, G), hat = wl.find((x) => x[3] === "hat");
+    const backH = a.hs === 1 && hat && /cat|bun|hp|santa|ant|tia|flw|uni/.test(hat[4]) ? H.back.replace(/<circle cx="30" cy="7.6"[\s\S]*$/, "") : H.back;
+    const SK = 'stroke="#c98a72" stroke-width=".8"';
+    const eye = (x) => '<path d="M'.concat(x - 3.9, " 31.6 Q").concat(x - 1.6, " 27.6 ").concat(x + 1.6, " 28.2 Q").concat(x + 3.6, " 28.8 ").concat(x + 3.9, " 31.8 Q").concat(x + 1.8, " 34.6 ").concat(x - 0.4, " 34.6 Q").concat(x - 2.8, " 34.4 ").concat(x - 3.9, ' 31.6 Z" fill="#fff"/><circle cx="').concat(x, '" cy="31.4" r="2.75" fill="url(#').concat(G, 'e)"/><circle cx="').concat(x, '" cy="31.5" r="1.35" fill="#1d1210"/><circle cx="').concat(x + 1, '" cy="30.3" r=".95" fill="#fff"/><circle cx="').concat(x - 1, '" cy="32.8" r=".45" fill="#fff" opacity=".8"/><path d="M').concat(x - 4.1, " 31.5 Q").concat(x - 1.6, " 27.3 ").concat(x + 1.6, " 27.9 Q").concat(x + 3.7, " 28.6 ").concat(x + 4.1, ' 31.6" stroke="#2c1a16" stroke-width="1.15" fill="none" stroke-linecap="round"/>');
+    const HT = full ? ' transform="translate(30 47.6) scale(.76) translate(-30 -47)"' : "", BT = ' transform="translate(30 47) scale('.concat(full ? ".88 1.16" : ".92 1", ') translate(-30 -47)"');
+    const head = '<g class="hd"'.concat(HT, '><g class="').concat(a.hs === 0 || a.hs === 4 || a.hs === 6 ? "tails" : "", '">').concat(backH, '</g>\n   <ellipse cx="14.6" cy="32" rx="2.4" ry="3.2" fill="#ffd3b8" ').concat(SK, '/><ellipse cx="45.4" cy="32" rx="2.4" ry="3.2" fill="#ffd3b8" ').concat(SK, '/>\n   <path d="M15.2 27 Q14.8 39.4 23.4 44.6 Q30 48 36.6 44.6 Q45.2 39.4 44.8 27 Q44 13.4 30 13.4 Q16 13.4 15.2 27 Z" fill="url(#').concat(G, 'f)" ').concat(SK, "/>\n   ").concat(H.front, '\n   <g class="eyes">').concat(eye(23.6)).concat(eye(36.4), '<path d="M19.6 30.4 l-1.3 -.9 M40.4 30.4 l1.3 -.9" stroke="#2c1a16" stroke-width=".8" stroke-linecap="round"/></g>\n   <path d="M20.4 25.9 Q23.4 24.3 26.4 25.7 M33.6 25.7 Q36.6 24.3 39.6 25.9" stroke="').concat(tone(hc, -0.3), '" stroke-width="1" fill="none" stroke-linecap="round"/>\n   <ellipse cx="19.8" cy="37" rx="3.4" ry="2.1" fill="url(#').concat(G, 'c)"/><ellipse cx="40.2" cy="37" rx="3.4" ry="2.1" fill="url(#').concat(G, 'c)"/>\n   <path d="M28.9 36 Q30 37 31.1 36" stroke="#c98068" stroke-width=".9" fill="none" stroke-linecap="round"/>\n   <path d="M25.9 39 Q30 40.2 34.1 39 Q32.8 43.2 30 43.2 Q27.2 43.2 25.9 39 Z" fill="#a83a4a"/><path d="M26.9 39.5 Q30 40.4 33.1 39.5 L32.6 40.6 Q30 41.4 27.4 40.6 Z" fill="#fff"/><path d="M28 42.3 Q30 41.3 32 42.3 Q31.2 43.2 30 43.2 Q28.8 43.2 28 42.3 Z" fill="#f0808c"/><path d="M25.6 38.8 Q30 40.2 34.4 38.8" stroke="#8c2f3d" stroke-width=".7" fill="none" stroke-linecap="round"/>\n   ').concat(lay("eye")).concat(lay("hat"), "</g>");
+    return soften('<svg data-av="1"'.concat(full ? ' data-full="1"' : "", ' viewBox="').concat(full ? "0 10 60 97" : "0 0 60 60", '" width="').concat(full ? Math.round(sz * 60 / 97) : sz, '" height="').concat(sz, '" aria-label="Avatar của bé" style="overflow:visible"><defs><radialGradient id="').concat(G, 'f" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fff0e4"/><stop offset=".7" stop-color="#ffdcc4"/><stop offset="1" stop-color="#f3bfa2"/></radialGradient><linearGradient id="').concat(G, 'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="').concat(tone(hc, 0.28), '"/><stop offset=".5" stop-color="').concat(hc, '"/><stop offset="1" stop-color="').concat(tone(hc, -0.28), '"/></linearGradient><radialGradient id="').concat(G, 'e" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#b0713c"/><stop offset="1" stop-color="#4a2812"/></radialGradient><radialGradient id="').concat(G, 'c"><stop offset="0" stop-color="#ff8f9e" stop-opacity=".75"/><stop offset="1" stop-color="#ff8f9e" stop-opacity="0"/></radialGradient><linearGradient id="').concat(G, 's" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1030" stop-opacity=".22"/></linearGradient><linearGradient id="').concat(G, 'k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9da"/><stop offset="1" stop-color="#f2c0a4"/></linearGradient></defs>\n   ').concat(full ? '<ellipse cx="30" cy="105" rx="16" ry="2.2" fill="#0002"/>' : "", "<g").concat(BT, ">").concat(lay("back"), "</g><g").concat(HT, ">").concat(H.far, "</g><g").concat(BT, ">").concat(bodySVG2(wl, dc, G), "</g><g").concat(full ? ' transform="translate(30 47) scale(.86) translate(-30 -47)"' : "", ">").concat(lay("neck"), "</g>").concat(head, "</svg>"));
+  }, petSVG2 = function(t, st, o) {
+    o = o || {};
+    const [c, d, b] = PSP[t] || PSP[0], G = "p" + ++_gid + "_", sz = o.sz || 180, mood3 = o.mood || "ok", ln = 'stroke="'.concat(tone(d, -0.3), '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"'), F = 'fill="url(#'.concat(G, 'b)" ').concat(ln), DD = 'fill="'.concat(d, '" ').concat(ln);
+    const defs = '<defs><radialGradient id="'.concat(G, 'b" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="').concat(tone(c, 0.45), '"/><stop offset=".55" stop-color="').concat(c, '"/><stop offset="1" stop-color="').concat(t === 2 || t === 6 ? "#dcd3e2" : tone(d, 0.15), '"/></radialGradient><radialGradient id="').concat(G, 'e" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="').concat(["#3f8f6a", "#5f9a3a", "#c25a86", "#5a3a20", "#35507a", "#a0561f", "#4a4a5a", "#24608f", "#7a5a20"][t], '"/><stop offset="1" stop-color="#1a1220"/></radialGradient></defs>');
+    const wrap = (x2) => '<svg viewBox="0 0 120 120" width="'.concat(sz, '" height="').concat(sz, '" class="petsvg" aria-hidden="true" style="overflow:visible">').concat(defs).concat(x2, "</svg>"), sh = (w) => '<ellipse cx="60" cy="113" rx="'.concat(w, '" ry="5" fill="#0002"/>');
+    if (st === 0) return wrap("".concat(sh(26), '<g class="egg"><path d="M60 24 Q92 40 90 78 Q88 111 60 111 Q32 111 30 78 Q28 40 60 24 Z" ').concat(F, '/><g fill="').concat(d, '" opacity=".55"><circle cx="46" cy="60" r="7"/><circle cx="74" cy="50" r="5"/><circle cx="70" cy="82" r="9"/><circle cx="43" cy="88" r="5"/></g><path d="M42 48 Q46 36 56 33" stroke="#fff" stroke-width="5" stroke-opacity=".7" fill="none" stroke-linecap="round"/><path d="M32 74 L42 68 L50 77 L59 67 L68 76 L78 67 L88 74" fill="none" stroke="').concat(tone(d, -0.3), '" stroke-width="1.8" stroke-linejoin="round" opacity=".7"/></g>'));
+    const big = st >= 2, sup = st === 3, k = st === 1 ? 0.86 : st === 2 ? 1 : 1.06, W = (s, x2) => '<g class="'.concat(s, '">').concat(x2, "</g>");
+    const eye = (x2) => mood3 === "sad" ? '<path d="M'.concat(x2 - 6, " 53 Q").concat(x2, " 48 ").concat(x2 + 6, ' 53" fill="none" stroke="#241a2c" stroke-width="2.6" stroke-linecap="round"/><path d="M').concat(x2 + (x2 < 60 ? -3 : 3), ' 57 q2 5 0 7 q-3 -2 0 -7" fill="#7fd3ff"/>') : '<ellipse cx="'.concat(x2, '" cy="52" rx="6.6" ry="7.6" fill="url(#').concat(G, 'e)"/><circle cx="').concat(x2 + 2.2, '" cy="48.8" r="2.7" fill="#fff"/><circle cx="').concat(x2 - 2.2, '" cy="55.6" r="1.3" fill="#fff" opacity=".85"/>');
+    const eyes = W("pe-eyes", eye(47) + eye(73)) + (mood3 === "hungry" ? '<path d="M40 43.4 L51 39.6 M80 43.4 L69 39.6" fill="none" '.concat(ln, "/>") : ""), blush = '<ellipse cx="38" cy="62" rx="5.6" ry="3.4" fill="#ff7f96" opacity=".45"/><ellipse cx="82" cy="62" rx="5.6" ry="3.4" fill="#ff7f96" opacity=".45"/>';
+    const smile = (y, open2) => open2 ? '<path d="M53.5 '.concat(y, " Q60 ").concat(y + 2.5, " 66.5 ").concat(y, " Q65 ").concat(y + 9, " 60 ").concat(y + 9, " Q55 ").concat(y + 9, " 53.5 ").concat(y, ' Z" fill="#9c3346"/><path d="M56.4 ').concat(y + 6.4, " Q60 ").concat(y + 3.8, " 63.6 ").concat(y + 6.4, " Q62 ").concat(y + 9, " 60 ").concat(y + 9, " Q58 ").concat(y + 9, " 56.4 ").concat(y + 6.4, ' Z" fill="#ff8fa0"/>') : '<path d="M54 '.concat(y, " Q57 ").concat(y + 4, " 60 ").concat(y, " Q63 ").concat(y + 4, " 66 ").concat(y, '" fill="none" stroke="#4a2c35" stroke-width="1.7" stroke-linecap="round"/>');
+    const nose = (y, cl) => '<path d="M56.6 '.concat(y, " Q60 ").concat(y - 2, " 63.4 ").concat(y, " Q62 ").concat(y + 3.6, " 60 ").concat(y + 3.6, " Q58 ").concat(y + 3.6, " 56.6 ").concat(y, ' Z" fill="').concat(cl, '"/>'), open = mood3 === "ok" && t !== 2;
+    const mouthS = mood3 === "sad" ? '<path d="M55 69 Q60 65 65 69" fill="none" stroke="#4a2c35" stroke-width="1.7" stroke-linecap="round"/>' : null;
+    const body = '<path d="M60 70 Q84 72 84 95 Q83 112 60 112 Q37 112 36 95 Q36 72 60 70 Z" '.concat(F, "/>"), belly = '<ellipse cx="60" cy="96" rx="15.5" ry="14" fill="'.concat(b, '" opacity=".95"/>'), feet = (c2) => '<ellipse cx="47" cy="110" rx="9.5" ry="5.6" fill="'.concat(c2, '" ').concat(ln, '/><ellipse cx="73" cy="110" rx="9.5" ry="5.6" fill="').concat(c2, '" ').concat(ln, "/>"), arms = (c2) => '<path d="M40 82 Q29 88 33 98 Q39 100 44 90 Z" fill="'.concat(c2, '" ').concat(ln, '/><path d="M80 82 Q91 88 87 98 Q81 100 76 90 Z" fill="').concat(c2, '" ').concat(ln, "/>"), headE = '<path d="M60 20 Q95 21 95 50 Q94 77 60 77 Q26 77 25 50 Q25 21 60 20 Z" '.concat(F, "/>"), shine = '<path d="M37 37 Q43 27 55 25.6" stroke="#fff" stroke-width="4" stroke-opacity=".6" fill="none" stroke-linecap="round"/>';
+    const muz = '<ellipse cx="60" cy="65" rx="13" ry="9.5" fill="'.concat(b, '"/>'), U1 = "url(#".concat(G, "b)");
+    let x = "";
+    if (t === 0) {
+      x = (big ? W("wgl", '<path d="M38 80 Q14 60 8 74 Q17 76 14 84 Q23 82 24 90 Q32 86 39 94 Z" fill="#ffd27a" '.concat(ln, "/>")) + W("wgr", '<path d="M82 80 Q106 60 112 74 Q103 76 106 84 Q97 82 96 90 Q88 86 81 94 Z" fill="#ffd27a" '.concat(ln, "/>")) : "") + W("tl", '<path d="M80 100 Q100 106 104 92 L110 84 L98 86 Q96 95 80 92 Z" '.concat(F, "/>")) + feet(U1) + body + belly + '<path d="M47 90 H73 M46 97 H74 M49 104 H71" stroke="'.concat(tone(b, -0.2), '" stroke-width="1.5"/>') + arms(U1) + '<path d="M39 28 L33 9 L50 21 Z M81 28 L87 9 L70 21 Z" fill="#fff0c4" '.concat(ln, '/><path d="M53 22 L56 10 L60 19 L64 10 L67 22 Z" ').concat(DD, "/>") + headE + shine + '<path d="M26 50 L13 43 L18 56 L14 64 L28 60 Z M94 50 L107 43 L102 56 L106 64 L92 60 Z" '.concat(DD, "/>") + muz + '<circle cx="55.6" cy="61.6" r="1.4" fill="'.concat(tone(d, -0.3), '"/><circle cx="64.4" cy="61.6" r="1.4" fill="').concat(tone(d, -0.3), '"/>') + (mouthS || smile(65.6, 1));
+    }
+    if (t === 1 || t === 5) {
+      const fx = t === 5;
+      x = W("tl", fx ? '<path d="M78 104 Q104 112 108 86 Q109 74 101 68 Q100 80 90 86 Q80 92 76 98 Z" '.concat(F, '/><path d="M108 86 Q109 74 101 68 Q100 78 95 83 Q101 87 108 86 Z" fill="#fff" ').concat(ln, "/>") : '<path d="M79 102 Q100 106 101 88 Q101 76 93 77 Q95 88 88 92 Q83 94 78 94 Z" '.concat(F, "/>")) + feet(fx ? "#5a3324" : U1) + body + belly + arms(fx ? "#5a3324" : U1) + '<path d="M28 44 L'.concat(fx ? "22 4" : "27 10", " L55 23 Z M92 44 L").concat(fx ? "98 4" : "93 10", ' L65 23 Z" ').concat(F, '/><path d="M33 35 L').concat(fx ? "29 14" : "33 19", " L47 25 Z M87 35 L").concat(fx ? "91 14" : "87 19", ' L73 25 Z" fill="').concat(fx ? "#5a3324" : "#ffb7c4", '"/>') + headE + shine + (fx ? '<path d="M25 52 Q34 58 44 57 Q52 58 60 56 Q68 58 76 57 Q86 58 95 52 Q93 77 60 77 Q27 77 25 52 Z" fill="#fff"/>' : '<path d="M60 21 V32 M50 22.6 L52 31 M70 22.6 L68 31 M26 48 L36 50 M26 56 L35 56 M94 48 L84 50 M94 56 L85 56" stroke="'.concat(d, '" stroke-width="3.4" stroke-linecap="round"/>') + muz) + nose(61, fx ? "#2c1c1c" : "#ff8095") + (mouthS || smile(65.4, open)) + '<path d="M30 63 L18 60 M30 67 L19 69 M90 63 L102 60 M90 67 L101 69" stroke="#8a6a5a" stroke-width="1.1" stroke-linecap="round"/>';
+    }
+    if (t === 2) {
+      x = '<circle cx="84" cy="102" r="8" fill="#fff" '.concat(ln, "/>") + feet("#fff") + body + belly + arms(U1) + W("ears", '<path d="M46 27 Q28 -14 42 -16 Q56 -14 56 24 Z" '.concat(F, '/><path d="M74 27 Q92 -14 78 -16 Q64 -14 64 24 Z" ').concat(F, '/><path d="M47.6 20 Q37 -7 43 -9 Q51 -6 52 19 Z M72.4 20 Q83 -7 77 -9 Q69 -6 68 19 Z" fill="#ffb7cd"/>')) + headE + shine + '<ellipse cx="54.6" cy="65" rx="7" ry="5.6" fill="#fff"/><ellipse cx="65.4" cy="65" rx="7" ry="5.6" fill="#fff"/>' + nose(60, "#ff86a4") + (mouthS || smile(64.6, 0) + '<path d="M57.4 67 h5.2 v4.6 q-2.6 1.4 -5.2 0 Z" fill="#fff" stroke="#c9b3bd" stroke-width=".9"/><path d="M60 67 v5" stroke="#c9b3bd" stroke-width=".9"/>');
+    }
+    if (t === 3) {
+      x = '<path d="M50 104 V112 M44 113 H55 M70 104 V112 M65 113 H76" stroke="#f08a24" stroke-width="3.4" stroke-linecap="round"/>' + W("tl", '<path d="M82 98 Q98 96 100 84 Q92 86 80 88 Z" '.concat(F, "/>")) + body + belly + W("wgl", '<path d="M38 80 Q20 84 24 100 Q34 104 44 92 Z" '.concat(F, "/>")) + W("wgr", '<path d="M82 80 Q100 84 96 100 Q86 104 76 92 Z" '.concat(F, "/>")) + '<path d="M52 22 Q46 8 55 10 Q58 2 62 9 Q71 5 68 21 Z" fill="'.concat(big ? "#ff6b5a" : c, '" ').concat(ln, "/>") + headE + shine + '<path d="M50 62 Q60 55 70 62 Q60 67 50 62 Z" fill="#ff9d3b" '.concat(ln, "/>") + (mood3 === "ok" ? '<path d="M52.6 63.4 Q60 74 67.4 63.4 Q60 67 52.6 63.4 Z" fill="#e87722" '.concat(ln, "/>") : "");
+    }
+    if (t === 4) {
+      x = feet("#ffa43b") + body + '<ellipse cx="60" cy="94" rx="18.5" ry="17" fill="#fff"/>' + W("wgl", '<path d="M38 79 Q24 88 27 104 Q37 100 43 90 Z" '.concat(DD, "/>")) + W("wgr", '<path d="M82 79 Q96 88 93 104 Q83 100 77 90 Z" '.concat(DD, "/>")) + headE + shine + '<path d="M60 40 Q50 31 40 36 Q30 43 33 58 Q38 74 60 74.6 Q82 74 87 58 Q90 43 80 36 Q70 31 60 40 Z" fill="#fff"/>' + '<path d="M53 62 Q60 56 67 62 Q60 69 53 62 Z" fill="#ffa43b" '.concat(ln, "/>") + (mood3 === "ok" ? '<path d="M55 64.4 Q60 72 65 64.4 Q60 67.6 55 64.4 Z" fill="#e37b18" '.concat(ln, "/>") : "");
+    }
+    if (t === 6) {
+      x = feet(d) + body + '<path d="M37 88 Q38 72 60 70 Q82 72 83 88 Q72 80 60 80 Q48 80 37 88 Z" fill="'.concat(d, '"/>') + arms(d) + '<circle cx="33" cy="26" r="11" '.concat(DD, '/><circle cx="87" cy="26" r="11" ').concat(DD, '/><circle cx="33" cy="27" r="5" fill="#6a6a78"/><circle cx="87" cy="27" r="5" fill="#6a6a78"/>') + headE + shine + '<ellipse cx="46" cy="53" rx="11" ry="12.6" transform="rotate(18 46 53)" fill="'.concat(d, '"/><ellipse cx="74" cy="53" rx="11" ry="12.6" transform="rotate(-18 74 53)" fill="').concat(d, '"/><circle cx="47" cy="52" r="7.6" fill="#fff"/><circle cx="73" cy="52" r="7.6" fill="#fff"/>') + nose(62, "#2a2a33") + (mouthS || smile(66.4, open));
+    }
+    if (t === 7) {
+      x = W("tl", '<path d="M60 106 Q40 104 28 116 Q44 120 60 113 Q76 120 92 116 Q80 104 60 106 Z" '.concat(F, "/>")) + body + '<path d="M60 74 Q74 76 74 94 Q72 110 60 111 Q48 110 46 94 Q46 76 60 74 Z" fill="'.concat(b, '"/>') + W("wgl", '<path d="M39 82 Q20 86 22 100 Q34 102 44 93 Z" '.concat(F, "/>")) + W("wgr", '<path d="M81 82 Q100 86 98 100 Q86 102 76 93 Z" '.concat(F, "/>")) + '<path d="M52 22 Q56 4 70 4 Q65 12 70 23 Z" '.concat(F, "/>") + headE + shine + '<path d="M27 56 Q42 60 60 58 Q78 60 93 56 Q90 77 60 77 Q30 77 27 56 Z" fill="'.concat(b, '"/><path d="M46 63 Q60 54 74 63 Q72 72 60 72.6 Q48 72 46 63 Z" ').concat(F, "/>") + (mouthS || '<path d="M48 65.4 Q60 72 72 65.4" fill="none" stroke="#24507a" stroke-width="1.7" stroke-linecap="round"/>');
+    }
+    if (t === 8) {
+      x = W("tl", '<path d="M78 104 Q104 114 114 94 Q100 98 82 90 Z" '.concat(F, '/><path d="M92 96 L97 87 L101 97 Z M102 98 L108 90 L109 99 Z" ').concat(DD, "/>")) + feet(U1) + body + belly + '<path d="M47 90 H73 M46 97 H74 M49 104 H71" stroke="'.concat(tone(b, -0.16), '" stroke-width="1.5"/>') + arms(U1) + '<path d="M40 25 L42 9 L52 20 L60 4 L68 20 L78 9 L80 25 Z" fill="#ffb347" '.concat(ln, "/>") + headE + shine + '<g fill="'.concat(d, '" opacity=".45"><circle cx="34" cy="42" r="3.4"/><circle cx="87" cy="44" r="3"/><circle cx="80" cy="34" r="2.4"/></g><ellipse cx="60" cy="66" rx="17" ry="9.6" fill="').concat(tone(c, 0.35), '"/><circle cx="54" cy="61.6" r="1.4" fill="#26564c"/><circle cx="66" cy="61.6" r="1.4" fill="#26564c"/>') + (mouthS || smile(66, 1) + '<path d="M55.4 66.4 l1.4 2.6 l1.6 -2 M61.8 67 l1.6 2 l1.4 -2.6" fill="#fff"/>');
+    }
+    const A = {
+      a1: '<path d="M60 23 L43 12 Q39 23 44 31 Z M60 23 L77 12 Q81 23 76 31 Z" fill="#ff5fa2" stroke="#b8326f" stroke-width="1.6" stroke-linejoin="round"/><circle cx="60" cy="23" r="5" fill="#ff8fc0" stroke="#b8326f" stroke-width="1.6"/>',
+      a2: '<g transform="translate(83 27)">'.concat([0, 72, 144, 216, 288].map((q) => '<ellipse cx="0" cy="-7.4" rx="5" ry="6.6" transform="rotate('.concat(q, ')" fill="#ff6f8f" stroke="#b8324f" stroke-width="1.2"/>')).join(""), '<circle r="3.8" fill="#ffd54a"/></g>'),
+      a3: '<ellipse cx="60" cy="22" rx="24" ry="5" fill="#2b2540"/><path d="M45 21 L47 -4 H73 L75 21 Z" fill="#3a3258" stroke="#1c1730" stroke-width="1.6"/><path d="M45.6 15 H74.4 L75 21 H45 Z" fill="#ff5fa2"/>',
+      a4: '<path d="M34 46 H58 Q58 61 46 61 Q34 61 34 46 Z M62 46 H86 Q86 61 74 61 Q62 61 62 46 Z" fill="#241c38" stroke="#0f0b1c" stroke-width="1.6"/><path d="M57 48 H63 M34 47 L26 44 M86 47 L94 44" stroke="#0f0b1c" stroke-width="2.4"/><path d="M38 49.6 L46 49.6 L40 56 Z M66 49.6 L74 49.6 L68 56 Z" fill="#fff" opacity=".35"/>',
+      a5: '<path d="M40 24 L36 4 L48 13 L60 0 L72 13 L84 4 L80 24 Q60 30 40 24 Z" fill="#ffcf3f" stroke="#b57f08" stroke-width="1.8" stroke-linejoin="round"/><circle cx="60" cy="16.6" r="3.4" fill="#ff5fa2"/><circle cx="47" cy="18.6" r="2.4" fill="#5fc8ff"/><circle cx="73" cy="18.6" r="2.4" fill="#5fc8ff"/>'
+    }[o.acc] || "";
+    const aura = sup ? '<g class="aura">'.concat([[12, 30], [108, 26], [8, 72], [113, 70], [24, 8], [97, 6]].map(([px, py], i) => '<path d="M'.concat(px, " ").concat(py - 6, " L").concat(px + 1.8, " ").concat(py - 1.8, " L").concat(px + 6, " ").concat(py, " L").concat(px + 1.8, " ").concat(py + 1.8, " L").concat(px, " ").concat(py + 6, " L").concat(px - 1.8, " ").concat(py + 1.8, " L").concat(px - 6, " ").concat(py, " L").concat(px - 1.8, " ").concat(py - 1.8, ' Z" fill="').concat(i % 2 ? "#ffd54a" : "#ff9fd0", '" style="animation-delay:').concat(i * 0.3, 's"/>')).join(""), '</g><path d="M42 74 Q60 84 78 74 L79 81 Q60 91 41 81 Z" fill="#e8453c" stroke="#9c231c" stroke-width="1.4"/><path d="M60 80 l2.4 4.8 5.2.6 -3.9 3.5 1.1 5.2 -4.8 -2.7 -4.8 2.7 1.1 -5.2 -3.9 -3.5 5.2 -.6 Z" fill="#ffd54a" stroke="#b57f08" stroke-width="1"/>') : "";
+    return wrap("".concat(sh(30 * k), '<g transform="translate(60 112) scale(').concat(k, ') translate(-60 -112)"><g class="pbody">').concat(x).concat(eyes).concat(blush).concat(aura).concat(A, "</g></g>"));
   }, dress2 = function() {
     const wl = wearing2().map(itemOf).filter((x) => x && !x[4]);
     document.querySelectorAll('#app svg[data-av], #app svg[viewBox="0 0 60 60"]').forEach((s) => {
@@ -3228,14 +3329,10 @@ try{
       return '<button class="si'.concat(on ? " on" : "", '" data-e="').concat(e, '"><span>').concat(e, "</span><small>").concat(n, "</small><b>").concat(on ? "✓ Đang đeo" : has ? "Đeo" : "🪙 ".concat(p), "</b></button>");
     }).join(""), "</div>")).join(""), "\n   ").concat(own.length ? '<div class="row" style="margin-top:10px"><button class="big lt" id="wall">✨ Đeo tất cả</button><button class="big lt" id="wnone">Tháo hết</button></div>' : "", '\n   <p class="note" style="margin:6px 0 0">Con có 🪙 ').concat(coin, " xu. Học bài, chơi trò chơi để nhận thêm xu.</p>");
   }, reopenShop2 = function() {
+    const y = window.scrollY;
+    homeTab = "me";
     home2();
-    setTimeout(() => {
-      const d = document.getElementById("shopd");
-      if (d) {
-        d.open = true;
-        d.scrollIntoView({ block: "start" });
-      }
-    }, 50);
+    scrollTo(0, y);
   }, bindShop2 = function() {
     app.querySelectorAll(".wd button").forEach((b) => b.onclick = () => {
       const a = lsJ("bhav", { hs: 0, hc: 0, dc: 0 });
@@ -3705,7 +3802,7 @@ try{
     if (pStage(p) > s0) {
       confetti2();
       sfx2("win");
-      toast2("Wow! Thú cưng đã lớn: ".concat(PSTAGE[pStage(p)], " ").concat(petEmoji(p)));
+      toast2("Wow! Thú cưng đã lớn: ".concat(PSTAGE[pStage(p)]));
     }
     return p;
   }, petPage2 = function() {
@@ -3717,7 +3814,7 @@ try{
     play = null;
     let p = getPet2();
     if (!p) {
-      app.innerHTML = '<div class="top"><button class="x" id="quit">←</button><div class="bar"><b style="font-size:22px">🐾 Chọn thú cưng</b></div></div>\n    <div class="say">'.concat(MASCOT, '<div class="bub"><span>Chọn một quả trứng. Con học càng chăm, thú cưng càng lớn nhanh!</span></div></div>\n    <div class="zl">').concat(PETS.slice(0, 4).map((x, i) => '<button class="zi" data-p="'.concat(i, '"><span class="ze">🥚</span><span class="zn"><b>').concat(x[0], "</b><small>Lớn lên thành ").concat(x[1].slice(1).join(" → "), "</small></span></button>")).join(""), "</div>");
+      app.innerHTML = '<div class="top"><button class="x" id="quit">←</button><div class="bar"><b style="font-size:22px">🐾 Chọn thú cưng</b></div></div>\n    <div class="say">'.concat(MASCOT, '<div class="bub"><span>Chọn một quả trứng. Con học càng chăm, thú cưng càng lớn nhanh!</span></div></div>\n    <div class="zl">').concat(PETS.slice(0, 4).map((x, i) => '<button class="zi" data-p="'.concat(i, '"><span class="ze">').concat(petSVG2(i, 0, { sz: 56 }), '</span><span class="zn"><b>').concat(x[0], "</b><small>Lớn lên sẽ thành:</small></span><span>").concat(petSVG2(i, 2, { sz: 80 }), "</span></button>")).join(""), "</div>");
       $("quit").onclick = home2;
       app.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => {
         setJ("bhpet", { t: +b.dataset.p, xp: 0, full: 70, hap: 70, last: todayS() });
@@ -3729,7 +3826,7 @@ try{
     }
     const st = pStage(p), next = PTH[st + 1], food = store.get("bhfood");
     const talkLine = p.full < 40 ? ["I'm hungry! Can I have some food?", "Mình đói rồi! Cho mình ăn nhé."] : p.hap < 40 ? ["I'm bored. Let's play!", "Mình buồn chán, chơi với mình đi!"] : ["I love you! You are my best friend!", "Mình thương con lắm!"];
-    app.innerHTML = '<div class="top"><button class="x" id="quit">←</button><div class="bar"><b style="font-size:22px">🐾 '.concat(PETS[p.t][0], '</b><small style="display:block">').concat(PSTAGE[st]).concat(next ? " · còn ".concat(next - p.xp, " điểm nữa để lớn") : " · đã lớn tối đa!", '</small></div><span class="avt">').concat(avatarSVG2(48), '</span></div>\n   <div class="petbox" style="').concat(petDecor2().style, '">').concat(petDecor2().deco, '<span class="pwrap"><span class="pet st').concat(st, '" id="pe">').concat(petEmoji(p), "</span>").concat(petDecor2().acc, '</span><div class="pbub" id="pb">').concat(esc(talkLine[0]), "<small>").concat(esc(talkLine[1]), '</small></div></div>\n   <div class="card2"><div class="qrow"><span>🍖 No bụng</span><div class="track pbar"><div class="fill" style="width:').concat(p.full, '%;background:#ff9f43"></div></div></div>\n    <div class="qrow"><span>😊 Vui vẻ</span><div class="track pbar"><div class="fill" style="width:').concat(p.hap, '%;background:#ff5fa2"></div></div></div>\n    <div class="qrow"><span>⭐ Lớn lên</span><div class="track pbar"><div class="fill" style="width:').concat(next ? Math.min(100, (p.xp - PTH[st]) / (next - PTH[st]) * 100) : 100, '%;background:var(--ok)"></div></div></div></div>\n   <div class="row" style="margin-top:12px"><button class="big or" id="pf">🍎 Cho ăn (').concat(food, ')</button><button class="big" id="pp">⚽ Chơi cùng</button><button class="big gr" id="pt">🛁 Tắm</button><button class="big lt" id="ps">🛒 Cửa hàng</button></div>\n   <div class="stage" id="pa" style="min-height:0"><p class="note">Học bài và chơi trò chơi để nhận thêm 🍎 thức ăn.</p></div><div class="msg" id="msg"></div>');
+    app.innerHTML = '<div class="top"><button class="x" id="quit">←</button><div class="bar"><b style="font-size:22px">🐾 '.concat(PETS[p.t][0], '</b><small style="display:block">').concat(PSTAGE[st]).concat(next ? " · còn ".concat(next - p.xp, " điểm nữa để lớn") : " · đã lớn tối đa!", '</small></div><span class="avt">').concat(avatarSVG2(48), '</span></div>\n   <div class="petbox" style="').concat(petDecor2().style, '">').concat(petDecor2().deco, '<span class="pwrap"><span class="pet st').concat(st, '" id="pe">').concat(petPic(p, st ? 210 : 170), '</span></span><div class="pbub" id="pb">').concat(esc(talkLine[0]), "<small>").concat(esc(talkLine[1]), '</small></div></div>\n   <div class="card2"><div class="qrow"><span>🍖 No bụng</span><div class="track pbar"><div class="fill" style="width:').concat(p.full, '%;background:#ff9f43"></div></div></div>\n    <div class="qrow"><span>😊 Vui vẻ</span><div class="track pbar"><div class="fill" style="width:').concat(p.hap, '%;background:#ff5fa2"></div></div></div>\n    <div class="qrow"><span>⭐ Lớn lên</span><div class="track pbar"><div class="fill" style="width:').concat(next ? Math.min(100, (p.xp - PTH[st]) / (next - PTH[st]) * 100) : 100, '%;background:var(--ok)"></div></div></div></div>\n   <div class="row" style="margin-top:12px"><button class="big or" id="pf">🍎 Cho ăn (').concat(food, ')</button><button class="big" id="pp">⚽ Chơi cùng</button><button class="big gr" id="pt">🛁 Tắm</button><button class="big lt" id="ps">🛒 Cửa hàng</button></div>\n   <div class="stage" id="pa" style="min-height:0"><p class="note">Học bài và chơi trò chơi để nhận thêm 🍎 thức ăn.</p></div><div class="msg" id="msg"></div>');
     say2(talkLine[0]);
     $("quit").onclick = home2;
     $("ps").onclick = () => {
@@ -3783,7 +3880,12 @@ try{
         if (x === want) {
           store.set("bhfood", store.get("bhfood") - 1);
           sfx2("ok");
-          $("pe").textContent = x[1];
+          const fd = document.createElement("span");
+          fd.className = "pfood";
+          fd.textContent = x[1];
+          $("pe").parentNode.appendChild(fd);
+          setTimeout(() => fd.remove(), 900);
+          hop();
           setTimeout(() => {
             p = petGain2(getPet2(), 10, 25, 5);
             hearts("😋");
@@ -4206,6 +4308,7 @@ try{
     if (/^#k=/.test(h)) {
       const o = readShort2(h.slice(3));
       if (o) {
+        setTab2("me", 1);
         const d = $("bkd");
         d.open = true;
         $("bki").value = h.slice(3);
@@ -4450,7 +4553,7 @@ try{
     show3();
   }, petDecor2 = function() {
     const bg = PSHOP.find((x) => x[0] === lsGet("bhpbg")), acc = PSHOP.find((x) => x[0] === lsGet("bhpacc"));
-    return { style: bg ? "background:".concat(bg[6][0]) : "", deco: bg ? '<span class="pdl">'.concat(bg[6][1], '</span><span class="pdr">').concat(bg[6][2], "</span>") : "", acc: acc ? '<span class="pacc">'.concat(acc[1], "</span>") : "" };
+    return { style: bg ? "background:linear-gradient(transparent 74%,#0000001c 74%),".concat(bg[6][0]) : "", deco: !bg ? '<span class="pdl">🪴</span><span class="pdr">🧸</span><span class="pwin"></span>' : bg ? '<span class="pdl">'.concat(bg[6][1], '</span><span class="pdr">').concat(bg[6][2], "</span>") : "", acc: acc ? '<span class="pacc">'.concat(acc[1], "</span>") : "" };
   }, petShop2 = function(p, A, refresh) {
     const own = pOwn(), coin = store.get("bhcoin"), acc = lsGet("bhpacc"), bg = lsGet("bhpbg"), mine = ownedPets(p);
     A.innerHTML = '<div class="sent" style="font-size:18px">🛒 Cửa hàng thú cưng · con có 🪙 '.concat(coin, " xu</div>") + PCAT.map(([c, n]) => '<div class="wd"><b>'.concat(n, '</b></div><div class="shop">').concat(PSHOP.filter((x) => x[5] === c).map((x) => {
@@ -4462,7 +4565,7 @@ try{
         if (x[6] === p.t) st = "✓ Đang nuôi";
         else if (mine.includes(x[6])) st = "Chọn nuôi";
       }
-      return '<button class="si'.concat(st.startsWith("✓") ? " on" : "", '" data-s="').concat(x[0], '"><span>').concat(x[1], "</span><small>").concat(x[2], "</small><b>").concat(st, "</b></button>");
+      return '<button class="si'.concat(st.startsWith("✓") ? " on" : "", '" data-s="').concat(x[0], '"><span>').concat(c === "pet" ? petSVG2(x[6], 2, { sz: 62 }) : x[1], "</span><small>").concat(x[2], "</small><b>").concat(st, "</b></button>");
     }).join(""), "</div>")).join("");
     A.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => {
       const it = PSHOP.find((x) => x[0] === b.dataset.s), o = pOwn(), c = store.get("bhcoin");
@@ -4544,6 +4647,10 @@ try{
         return;
       }
       setTimeout(() => toast2(msg), 1600);
+    }
+    if (sndI != null) {
+      sndFinish2();
+      return;
     }
     if (seFree != null) {
       const k = seFree;
@@ -4992,13 +5099,6 @@ try{
       else cp();
     };
     scrollTo(0, 0);
-  }, hubHTML2 = function(nDue) {
-    const st = STORIES.reduce((a, _, i) => {
-      const g = store.get("bhst" + i);
-      return a + (g & 1) + (g >> 1 & 1);
-    }, 0), ex = EXAMS.filter((_, i) => store.get("bhex" + i)).length;
-    const T = (id, e, n, s, c) => '<button class="ht '.concat(c || "", '" id="').concat(id, '"><span>').concat(e, "</span><b>").concat(n, "</b><small>").concat(s, "</small></button>");
-    return '<div class="hub">'.concat(T("rv", "🔁", "Ôn tập", nDue ? "".concat(nDue, " từ cần ôn") : "Xong hôm nay ✓", nDue ? "hot" : "")).concat(T("hst", "📚", "Truyện tranh", "".concat(st, "/").concat(STORIES.length * 2, " kết"))).concat(T("hex", "🛡️", "Luyện thi", "".concat(ex, "/").concat(EXAMS.length, " đề"))).concat(T("grl", "📘", "Ngữ pháp", "".concat(GRAM.length, " bài"))).concat(T("hrp", "📊", "Báo cáo", "cho bố mẹ")).concat(T("hsh", "🛍️", "Cửa hàng", store.get("bhcoin") + " xu"), "</div>");
   }, bindHub2 = function() {
     $("rv").onclick = () => startReview2();
     $("hst").onclick = storiesPage2;
@@ -5006,11 +5106,6 @@ try{
     $("hrp").onclick = () => {
       repW = 0;
       reportPage2();
-    };
-    $("hsh").onclick = () => {
-      const d = $("shopd");
-      d.open = true;
-      d.scrollIntoView({ behavior: "smooth", block: "start" });
     };
   }, netBadge2 = function() {
     let b = $("netb");
@@ -5061,6 +5156,7 @@ try{
     jday = null;
     grFree = null;
     seFree = null;
+    sndI = null;
     lastZone = null;
     UI = -5;
     steps = [];
@@ -5091,13 +5187,14 @@ try{
       const [bg, ac2, t, vi, nx] = S.n[id], isEnd = typeof nx === "string" && nx[0] === "!";
       talkFail = 0;
       actStep2("trang", pgN++, 0);
-      app.innerHTML = topBar(esc(S.t), S.vi) + "".concat(sceneHTML2(bg, ac2), '<div class="stage" style="margin-top:12px"><div class="cap">').concat(t.split(" ").map((w) => '<span class="cw">'.concat(esc(w), "</span>")).join(" "), '</div>\n     <div class="row"><button class="big" id="pN">🔊 Nghe</button><button class="big lt" id="pS">🐢 Chậm</button><button class="big or" id="mic">🎤 Con đọc</button><button class="big lt" id="vv">🇻🇳 Nghĩa</button></div>\n     <div class="note" id="vt" hidden>').concat(vi, '</div><div class="score" id="score"></div><div id="heard" class="note"></div><div class="msg" id="msg"></div></div>\n     ').concat(Array.isArray(nx) ? '<div class="note" style="font-size:18px;margin:10px 0 0"><b>Con chọn thế nào?</b></div><div class="opts">'.concat(nx.map((c, i) => '<button class="opt" data-c="'.concat(i, '">').concat(esc(c[0]), '<small style="display:block;font-weight:500">').concat(c[1], "</small></button>")).join(""), "</div>") : '<button class="next" id="nx">'.concat(isEnd ? "🏁 Hết truyện" : "Trang sau ➜", "</button>"));
+      app.innerHTML = topBar(esc(S.t), S.vi) + "".concat(sceneHTML2(bg, ac2), '<div class="stage" style="margin-top:12px"><div class="cap">').concat(t.split(" ").map((w) => '<span class="cw">'.concat(esc(w), "</span>")).join(" "), '</div>\n     <div class="row"><button class="big" id="pN">🔊 Nghe</button><button class="big lt" id="pS">🐢 Chậm</button><button class="big or" id="mic">🎤 Con đọc</button><button class="big lt" id="vv">🇻🇳 Nghĩa</button></div>\n     <div class="note" id="vt" hidden>').concat(vi, '</div><div class="score" id="score"></div><div id="heard" class="note"></div>').concat(cmpHTML(), '<div class="msg" id="msg"></div></div>\n     ').concat(Array.isArray(nx) ? '<div class="note" style="font-size:18px;margin:10px 0 0"><b>Con chọn thế nào?</b></div><div class="opts">'.concat(nx.map((c, i) => '<button class="opt" data-c="'.concat(i, '">').concat(esc(c[0]), '<small style="display:block;font-weight:500">').concat(c[1], "</small></button>")).join(""), "</div>") : '<button class="next" id="nx">'.concat(isEnd ? "🏁 Hết truyện" : "Trang sau ➜", "</button>"));
       scrollTo(0, 0);
       $("quit").onclick = storiesPage2;
       $("pN").onclick = () => say2(t);
       $("pS").onclick = () => say2(t, true);
       $("vv").onclick = () => $("vt").hidden = !$("vt").hidden;
       app.querySelectorAll(".cw").forEach((e) => e.onclick = () => say2(e.textContent.replace(/[^A-Za-z']/g, "")));
+      bindCmp2(t);
       $("mic").onclick = () => talk2($("mic"), true, (a) => scoreSent2(t, a).score, (sc) => {
         record2(t, sc);
         if (sc >= 70) {
@@ -5297,6 +5394,349 @@ try{
       $("home").onclick = home2;
     };
     ask(0);
+  }, tidyBuf2 = function(b) {
+    const d = b.getChannelData(0), n = d.length, w = Math.round(b.sampleRate * 0.02);
+    let mx = 0;
+    for (let i = 0; i < n; i++) {
+      const v = Math.abs(d[i]);
+      if (v > mx) mx = v;
+    }
+    if (mx < 4e-3) return null;
+    const th = Math.max(0.012, mx * 0.12);
+    let a = 0, z = n;
+    for (let i = 0; i < n; i += w) {
+      let e = 0;
+      for (let j = i; j < Math.min(n, i + w); j++) e = Math.max(e, Math.abs(d[j]));
+      if (e > th) {
+        a = i;
+        break;
+      }
+    }
+    for (let i = n - w; i > 0; i -= w) {
+      let e = 0;
+      for (let j = i; j < i + w; j++) e = Math.max(e, Math.abs(d[j]));
+      if (e > th) {
+        z = i + w;
+        break;
+      }
+    }
+    a = Math.max(0, a - w * 4);
+    z = Math.min(n, z + w * 6);
+    if (z - a < b.sampleRate * 0.08) return null;
+    const o = ac.createBuffer(1, z - a, b.sampleRate), q = o.getChannelData(0), g = Math.min(12, 0.9 / mx);
+    for (let i = a; i < z; i++) q[i - a] = d[i] * g;
+    return o;
+  }, wavSVG2 = function(b, col) {
+    const d = b.getChannelData(0), N = 64, s = Math.max(1, Math.floor(d.length / N));
+    let p = "";
+    const P = [];
+    let m = 0;
+    for (let i = 0; i < N; i++) {
+      let e = 0;
+      for (let j = i * s; j < (i + 1) * s && j < d.length; j++) e = Math.max(e, Math.abs(d[j]));
+      P.push(e);
+      m = Math.max(m, e);
+    }
+    P.forEach((e, i) => {
+      const h = Math.max(2, e / (m || 1) * 34);
+      p += '<rect x="'.concat(i * 5, '" y="').concat((38 - h) / 2, '" width="3.4" height="').concat(h.toFixed(1), '" rx="1.7"/>');
+    });
+    return '<svg viewBox="0 0 320 38" preserveAspectRatio="none" fill="'.concat(col, '">').concat(p, "</svg>");
+  }, playBuf2 = function(b, tok) {
+    return new Promise((z) => {
+      if (!b || tok !== spkTok) return z();
+      sess2("playback");
+      const s = ac.createBufferSource();
+      s.buffer = b;
+      s.connect(ac.destination);
+      curSrc = s;
+      const e = () => {
+        clearTimeout(w);
+        z();
+      }, w = setTimeout(e, b.duration * 1e3 + 800);
+      s.onended = e;
+      s.start();
+    });
+  }, bindCmp2 = function(text) {
+    const B = $("rec");
+    if (!B) return;
+    let mr = null, tm = null;
+    const long = text.split(" ").length > 2, reset = () => {
+      B.textContent = "🎙️ Thu lại";
+      B.classList.remove("recon");
+      B.onclick = go;
+    };
+    const go = async () => {
+      if (srLive) {
+        toast2("Máy đang nghe để chấm. Con đợi xong rồi thu nhé.");
+        return;
+      }
+      wakeAudio2();
+      spkTok++;
+      stopClip2();
+      try {
+        if (speechSynthesis.speaking) speechSynthesis.cancel();
+      } catch (e) {
+      }
+      B.textContent = "⏳ Chờ một chút…";
+      sess2("auto");
+      let st;
+      try {
+        st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      } catch (e) {
+        sess2("playback");
+        reset();
+        $("cmpo").innerHTML = '<p class="note">Chưa dùng được micro. Bố mẹ bấm “Cho phép” khi Safari hỏi nhé.</p>';
+        return;
+      }
+      const end = () => {
+        st.getTracks().forEach((t) => t.stop());
+        micOn = null;
+        micEnd = Date.now();
+        sess2("playback");
+      };
+      if (!document.body.contains(B)) {
+        end();
+        return;
+      }
+      const ch = [];
+      try {
+        mr = new MediaRecorder(st);
+      } catch (e) {
+        end();
+        reset();
+        return;
+      }
+      mr.ondataavailable = (e) => {
+        if (e.data && e.data.size) ch.push(e.data);
+      };
+      mr.onstop = async () => {
+        clearTimeout(tm);
+        end();
+        if (!document.body.contains(B)) return;
+        reset();
+        let mine = null;
+        try {
+          wakeAudio2();
+          mine = tidyBuf2(await decode(await new Blob(ch, { type: mr.mimeType || "audio/mp4" }).arrayBuffer()));
+        } catch (e) {
+        }
+        if (!$("cmpo")) return;
+        if (!mine) {
+          $("cmpo").innerHTML = '<p class="note">Chưa nghe rõ giọng con. Con nói to, gần iPad hơn rồi thu lại nhé.</p>';
+          return;
+        }
+        const mod = await clipBuf(text);
+        if (!$("cmpo")) return;
+        $("cmpo").innerHTML = (mod ? '<button class="wv" id="w1"><b>🔊 Mẫu</b>'.concat(wavSVG2(mod, "#2453e6"), "</button>") : '<button class="wv" id="w1"><b>🔊 Mẫu</b><span></span></button>') + '<button class="wv" id="w2"><b>🧒 Của con</b>'.concat(wavSVG2(mine, "#ff6b3d"), '</button><button class="big" id="w3">▶ Nghe mẫu rồi nghe con</button>') + (mod && !long && mine.duration < mod.duration * 0.55 ? '<p class="note">💡 Con đọc hơi nhanh, thử đọc chậm và rõ âm cuối nhé.</p>' : mod && mine.duration > mod.duration * 2.2 ? '<p class="note">💡 Con đọc chậm hơn mẫu khá nhiều, thử đọc liền hơi hơn nhé.</p>' : "");
+        const both = async () => {
+          stopClip2();
+          const k = ++spkTok;
+          await new Promise((z) => setTimeout(z, Math.max(0, 450 - (Date.now() - micEnd))));
+          if (k !== spkTok) return;
+          if (ac.state !== "running") await within(ac.resume(), 800).catch(() => {
+          });
+          if (mod) await playBuf2(mod, k);
+          await new Promise((z) => setTimeout(z, 250));
+          await playBuf2(mine, k);
+        };
+        $("w1").onclick = () => say2(text);
+        $("w2").onclick = () => {
+          stopClip2();
+          const k = ++spkTok;
+          wakeAudio2();
+          playBuf2(mine, k);
+        };
+        $("w3").onclick = () => {
+          wakeAudio2();
+          both();
+        };
+        both();
+      };
+      mr.start();
+      B.classList.add("recon");
+      B.textContent = "🔴 Con đọc đi! (chạm khi xong)";
+      const stop = () => {
+        try {
+          if (mr.state !== "inactive") mr.stop();
+        } catch (e) {
+        }
+      };
+      B.onclick = stop;
+      micOn = stop;
+      tm = setTimeout(stop, long ? 8e3 : 3500);
+    };
+    B.onclick = go;
+  }, mouthSVG2 = function(k) {
+    const T = { t: "M150 128 Q120 120 96 96 Q84 78 74 82 Q72 92 84 112 Q100 138 150 142 Z", k: "M150 122 Q146 72 122 66 Q104 72 96 100 Q88 118 76 122 Q80 134 100 138 L150 142 Z", s: "M150 126 Q118 116 98 100 Q86 90 77 94 Q74 102 84 116 Q100 138 150 142 Z", th: "M150 126 Q116 112 92 106 Q70 101 53 104 Q52 110 72 116 Q98 134 150 142 Z", sh: "M150 124 Q132 92 112 88 Q98 88 94 104 Q92 118 88 122 Q96 136 150 142 Z", ch: "M150 124 Q128 94 104 84 Q86 76 78 84 Q78 94 88 112 Q100 136 150 142 Z", r: "M150 126 Q134 116 118 112 Q104 104 104 86 Q110 80 113 92 Q100 124 86 124 Q96 138 150 142 Z", l: "M150 132 Q122 128 102 104 Q88 76 77 79 Q72 88 84 112 Q100 140 150 144 Z", v: "M150 124 Q118 118 96 116 Q84 114 80 118 Q86 134 104 140 L150 142 Z" }[k === "thv" ? "th" : k] || "", rd = /^(sh|ch|r)$/.test(k), v = /^(thv|v|r|l)$/.test(k), lo = k === "v", ux = rd ? 38 : 48, lx = rd ? 38 : lo ? 58 : 48;
+    return '<svg viewBox="0 0 220 200" class="mouth" role="img" aria-label="Hình vị trí lưỡi và môi"><defs><linearGradient id="mski" x1="0" x2="1"><stop offset="0" stop-color="#ffe3cf"/><stop offset="1" stop-color="#f6c3a6"/></linearGradient></defs>\n   <path d="M66 8 Q150 0 190 40 Q212 80 206 130 Q204 170 176 196 L104 196 Q92 176 74 172 Q56 170 58 152 Q56 140 60 134 L58 62 Q34 60 34 50 Q46 38 54 24 Q58 12 66 8 Z" fill="url(#mski)" stroke="#c98a72" stroke-width="2.5"/>\n   <path d="M62 78 Q84 58 120 56 Q152 56 160 86 Q168 116 162 150 L160 196 H138 Q142 160 128 148 Q96 150 74 138 L62 122 Z" fill="#8f2f45"/><path d="M62 78 Q84 58 120 56 Q152 56 160 86" fill="none" stroke="#e98a9a" stroke-width="7" stroke-linecap="round"/>\n   <path d="'.concat(T, '" fill="#ff7d92" stroke="#c94a63" stroke-width="2.2"/>\n   <path d="M62 74 L74 72 L72 92 Q67 96 63 91 Z" fill="#fff" stroke="#c9ccd8" stroke-width="1.5"/><path d="M').concat(lo ? 67 : 63, " 114 Q").concat(lo ? 71 : 67, " 109 ").concat(lo ? 76 : 72, " 114 L").concat(lo ? 78 : 74, " 130 L").concat(lo ? 68 : 64, ' 130 Z" fill="#fff" stroke="#c9ccd8" stroke-width="1.5"/>\n   <path d="M64 62 Q').concat(ux, " 66 ").concat(ux, " 80 Q").concat(ux + 3, ' 91 62 88 Z" fill="#e8607a" stroke="#b83e58" stroke-width="2"/><path d="M64 142 Q').concat(lx, " 140 ").concat(lx, " 124 Q").concat(lx + 3, " ").concat(lo ? 98 : 113, " ").concat(lo ? 66 : 62, " ").concat(lo ? 98 : 116, ' Z" fill="#e8607a" stroke="#b83e58" stroke-width="2"/>\n   <g class="air" fill="none" stroke="#2453e6" stroke-width="4" stroke-linecap="round"><path d="M30 ').concat(lo ? 92 : 98, " H6 M13 ").concat(lo ? 85 : 91, " L6 ").concat(lo ? 92 : 98, " L13 ").concat(lo ? 99 : 105, '"/></g>').concat(v ? '<g class="vib" stroke="#ff6b3d" stroke-width="4" fill="none" stroke-linecap="round"><path d="M172 150 q7 6 0 12 q-7 6 0 12 M186 146 q7 7 0 14 q-7 7 0 14"/></g>' : "", "</svg>");
+  }, soundsPage2 = function() {
+    freeMode2("Luyện âm khó");
+    sndI = null;
+    app.innerHTML = topBar("👄 Phòng luyện âm khó", "12 âm người Việt hay đọc sai") + '<div class="say">'.concat(MASCOT, '<div class="bub"><span>Chọn một âm. Mo chỉ con cách đặt lưỡi, luyện tai nghe, rồi luyện nói nhé!</span></div></div>\n   <div class="sndg">').concat(SOUNDS.map((s, i) => {
+      const b = store.get("bhsd" + i);
+      return '<button class="sndb" data-sd="'.concat(i, '"><b class="ipa">/').concat(s[0], "/</b><span>").concat(sndWord(s[5].split(" ")[0]).e, " ").concat(s[5].split(" ")[0].split("|")[0], "</span><small>").concat(b ? "⭐".repeat(b) : "Mới", "</small></button>");
+    }).join(""), "</div>");
+    $("quit").onclick = home2;
+    app.querySelectorAll("[data-sd]").forEach((b) => b.onclick = () => startSound2(+b.dataset.sd));
+    scrollTo(0, 0);
+  }, startSound2 = function(i) {
+    const S = SOUNDS[i], ws = shuf(S[5].split(" ").map(sndWord)).slice(0, 5);
+    freeMode2("Âm /" + S[0] + "/");
+    sndI = i;
+    sndHit = sndTot = 0;
+    UI = -6;
+    U = { name: S[1], lv: 5, words: ws };
+    steps = [["sndHow"], ["sndEar"]].concat(ws.map((w) => ["sndSay", w]), [["sndSent"]]);
+    stars = 0;
+    firstOk = 0;
+    firstTotal = 0;
+    t0 = Date.now();
+    markDay2();
+    preload2(ws.map((w) => w.w).concat(S[6].flat()));
+    show2();
+  }, sndHow2 = function() {
+    const S = SOUNDS[sndI];
+    frame2("Âm /".concat(S[0], "/: nhìn hình rồi bắt chước"), "".concat(mouthSVG2(S[4]), '<div class="howt"><p>👅 ').concat(S[2], "</p><p>⚠️ ").concat(S[3], '</p></div><div class="note">Chạm từng từ để nghe:</div><div class="opts">').concat(U.words.map((w, i) => '<button class="opt" data-i="'.concat(i, '">').concat(w.e, " ").concat(esc(w.w), "</button>")).join(""), "</div>"));
+    const h = /* @__PURE__ */ new Set();
+    say2(U.words[0].w);
+    $("spk").onclick = () => say2(U.words[0].w);
+    app.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
+      say2(U.words[b.dataset.i].w);
+      b.classList.add("ok");
+      h.add(b.dataset.i);
+      if (h.size >= 3) done2("Tai con đã quen âm này rồi!");
+    });
+  }, sndEar2 = function() {
+    const S = SOUNDS[sndI], Q = shuf(S[6].concat(S[6])).map((p) => [p, Math.random() < 0.5 ? 0 : 1]);
+    let i = 0, first = true, ok = 0;
+    frame2("👂 Mo đọc từ nào? Nghe thật kỹ nhé", '<div class="note" id="sn"></div><div class="opts" id="eo"></div><div class="row" style="margin-top:12px"><button class="big" id="pN">🔊 Nghe lại</button><button class="big lt" id="pS">🐢 Chậm</button></div>');
+    const nx = () => {
+      if (!$("eo")) return;
+      if (i >= Q.length) {
+        grade2(ok >= 4);
+        return done2("Con nghe đúng ".concat(ok, "/").concat(Q.length, " lần ngay từ đầu!"));
+      }
+      const [p, k] = Q[i], w = p[k];
+      first = true;
+      let lock = false;
+      $("sn").textContent = "Lượt ".concat(i + 1, "/").concat(Q.length);
+      $("eo").innerHTML = p.map((x, j) => '<button class="opt" data-j="'.concat(j, '">').concat(x, "</button>")).join("");
+      say2(w);
+      $("pN").onclick = $("spk").onclick = () => say2(w);
+      $("pS").onclick = () => say2(w, true);
+      $("eo").querySelectorAll(".opt").forEach((b) => b.onclick = () => {
+        if (lock) return;
+        if (+b.dataset.j === k) {
+          lock = true;
+          b.classList.add("ok");
+          sfx2("ok");
+          if (first) ok++;
+          i++;
+          setTimeout(nx, 850);
+        } else {
+          first = false;
+          b.classList.add("bad");
+          oops2("Nghe lại nhé, hai từ này rất giống nhau");
+          say2(w, true);
+        }
+      });
+    };
+    nx();
+  }, sndHeard2 = function(S, alts) {
+    return alts.some((a) => cands2(norm(a.t)).some((h) => S[8].test(g22(h.replace(/'/g, "")))));
+  }, sndSay2 = function(w) {
+    const S = SOUNDS[sndI];
+    tries = 0;
+    frame2("Đọc to, chú ý âm /".concat(S[0], "/"), '<div class="hero">'.concat(w.e, '</div><div class="word">').concat(esc(w.w), "</div>").concat(w.ipa ? '<div class="ipa-l">'.concat(w.ipa, "</div>") : "", '<div class="minih">👅 ').concat(S[2], "</div>").concat(playBtns, '<div class="row"><button class="big or" id="mic">🎤 Con nói</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>').concat(cmpHTML()));
+    bindPlay2(w.w);
+    bindCmp2(w.w);
+    say2(w.w);
+    let n = 0, hit = false;
+    $("mic").onclick = () => talk2($("mic"), false, (al) => {
+      hit = sndHeard2(S, al);
+      return scoreWord2(w.w, al).score;
+    }, (sc) => {
+      n++;
+      record2(w.w, sc);
+      sndTot++;
+      if (hit) sndHit++;
+      if (sc >= 70 && hit) {
+        grade2(n === 1);
+        done2("Rõ âm rồi, giỏi lắm! 🌟");
+      } else if (sc >= 70) {
+        $("heard").innerHTML = 'Từ thì đúng, nhưng máy chưa nghe rõ âm <b class="ipa">/'.concat(S[0], "/</b>. ").concat(S[2]);
+        if (n >= 2) {
+          grade2(false);
+          done2("Tạm được! Con thu giọng rồi so với mẫu nhé");
+        } else say2(w.w, true);
+      } else if (n >= 4) {
+        done2("Mình học tiếp, lát luyện lại từ này nhé", true);
+      } else {
+        oops2("Nghe chậm rồi thử lại nhé");
+        say2(w.w, true);
+      }
+    });
+  }, sndSent2 = function() {
+    const S = SOUNDS[sndI], s = S[7];
+    let n = 0;
+    frame2("Câu thử thách với âm /".concat(S[0], "/"), '<div class="sent" id="sent" style="font-size:24px">'.concat(esc(s), "</div>").concat(playBtns.replace("Nghe mẫu", "Nghe câu"), '<div class="row"><button class="big or" id="mic">🎤 Con đọc</button></div><div class="score" id="score"></div><div id="heard" class="note"></div>').concat(cmpHTML()));
+    bindPlay2(s);
+    bindCmp2(s);
+    say2(s);
+    $("mic").onclick = () => talk2($("mic"), true, (al) => {
+      const r = scoreSent2(s, al);
+      $("sent").innerHTML = s.split(" ").map((x) => r.miss.includes(norm(x)[0]) ? "<u>".concat(esc(x), "</u>") : esc(x)).join(" ");
+      return r.score;
+    }, (sc) => {
+      n++;
+      record2(s, sc);
+      if (sc >= 65) {
+        grade2(n === 1);
+        done2("Đọc cả câu rất hay! 🎉");
+      } else if (n >= 3) done2("Khá rồi! Mai con luyện lại câu này nhé", true);
+      else {
+        oops2("Nghe chậm từng từ rồi đọc lại nhé");
+        say2(s, true);
+      }
+    });
+  }, sndFinish2 = function() {
+    const i = sndI;
+    sndI = null;
+    const s3 = Math.max(1, Math.min(3, Math.round(stars / Math.max(1, steps.length) * 3)));
+    if (s3 > store.get("bhsd" + i)) store.set("bhsd" + i, s3);
+    store.set("bhfood", store.get("bhfood") + 2);
+    questAdd2("lesson");
+    app.innerHTML = '<div class="stage" style="text-align:center;margin-top:20px">'.concat(avatarSVG2(170, 1), '<div style="font-size:50px">').concat("⭐".repeat(s3)).concat("☆".repeat(3 - s3), '</div><h2 style="font-size:28px;margin:4px 0">Xong âm <span class="ipa">/').concat(SOUNDS[i][0], "/</span></h2><p>").concat(sndTot ? "Máy nghe rõ âm này ".concat(sndHit, "/").concat(sndTot, " lần · ") : "", '<b style="color:var(--org)">+').concat(gained, ' XP</b> · +2 🍎</p><button class="next" id="sb">👄 Luyện âm khác</button><button class="big lt" id="home" style="margin-top:10px">Về trang chủ</button></div>');
+    confetti2();
+    sfx2("win");
+    $("sb").onclick = soundsPage2;
+    $("home").onclick = home2;
+  }, setTab2 = function(t, keep) {
+    homeTab = t;
+    app.querySelectorAll(".tabp").forEach((p) => p.hidden = p.dataset.t !== t);
+    document.querySelectorAll("#tabs button").forEach((b) => {
+      b.classList.toggle("on", b.dataset.t === t);
+      b.setAttribute("aria-current", b.dataset.t === t ? "page" : "false");
+    });
+    if (!keep) scrollTo(0, 0);
+  }, openShop2 = function() {
+    setTab2("me", 1);
+    const d = $("shopd");
+    d.open = true;
+    setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
+  }, todayPlan2 = function(nDue) {
+    if (nDue >= 5) return { k: "rv", t: "Ôn " + Math.min(8, nDue) + " từ sắp quên", s: "Khoảng 5 phút · nhớ lâu hơn hẳn", go: () => startReview2() };
+    const dn = jDone(), d = JDAYS.findIndex((_, i) => !dn.includes(i + 1)) + 1;
+    if (d) {
+      const I = jInfo2(d);
+      return { k: "j", t: "Bài ".concat(d, ": ").concat(I.t), s: "".concat(I.e, " ").concat(I.k, " · Hành trình 30 bài"), go: () => startDay2(d) };
+    }
+    const u = UNITS.findIndex((x, i) => !store.get("bhta" + i));
+    return u >= 0 ? { k: "u", t: UNITS[u].name, s: "Bài mới", go: () => start2(u) } : { k: "s", t: "Luyện âm khó", s: "Phòng luyện âm", go: soundsPage2 };
+  }, heroHTML2 = function(nDue) {
+    const P = todayPlan2(nDue), pt = getPet2(), k = seasonKey2(), bg = { xmas: "snow", tet: "tet", moon: "night", ny: "night", boo: "night" }[k] || "park";
+    return '<section class="hero2">'.concat(bgSVG2(bg), '<div class="h2a">').concat(avatarSVG2(178, 1), '</div><button class="h2p" id="hpet" aria-label="Thú cưng">').concat(pt ? petPic(pt, 112) : petSVG2(0, 0, { sz: 92 }), "<small>").concat(pt ? pt.full < 40 ? "Đói rồi! 🍖" : pt.hap < 40 ? "Chơi với mình đi!" : "💖" : "Nhận trứng", '</small></button></section>\n   <button class="today" id="go"><span><small>Học hôm nay</small><b>').concat(esc(P.t), "</b><em>").concat(esc(P.s), "</em></span><i>▶</i></button>");
   }, qAdd2 = function(type, o) {
     const q = lsJ("bhsq", []);
     q.push(Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), at: (/* @__PURE__ */ new Date()).toISOString(), type, ver: VER }, o));
@@ -5451,7 +5891,7 @@ try{
     if (!t || /_{2,}|[À-ỹ]/.test(t) || !/[A-Za-z]{2}/.test(t)) return "";
     return t;
   };
-  var sess = sess2, enVoices = enVoices2, loadClips = loadClips2, getPack = getPack2, preload = preload2, stopClip = stopClip2, speakAll = speakAll2, speakDev = speakDev2, soundFail = soundFail2, soundHelp = soundHelp2, wakeAudio = wakeAudio2, unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, g2 = g22, pdist = pdist2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, grabDict = grabDict2, hear = hear2, hear0 = hear02, micUI = micUI2, noHear = noHear2, record = record2, showScore = showScore2, noMicHTML = noMicHTML2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, wrongSents = wrongSents2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2, seasonKey = seasonKey2, applySeason = applySeason2, seasonCard = seasonCard2, bindSeason = bindSeason2, startSeason = startSeason2, WIDX = WIDX2, seedSRS = seedSRS2, missWord = missWord2, missW = missW2, reviewOk = reviewOk2, learnDone = learnDone2, srsList = srsList2, dueWords = dueWords2, startReview = startReview2, reviewEnd = reviewEnd2, log = log2, logPron = logPron2, weekSum = weekSum2, advice = advice2, reportPage = reportPage2, hubHTML = hubHTML2, bindHub = bindHub2, netBadge = netBadge2, bgSVG = bgSVG2, sceneHTML = sceneHTML2, freeMode = freeMode2, storiesPage = storiesPage2, playStory = playStory2, examsPage = examsPage2, runExam = runExam2, qAdd = qAdd2, actStart = actStart2, actStep = actStep2, actEnd = actEnd2, sendSync = sendSync2, askSync = askSync2, bindSync = bindSync2, bindVoicePack = bindVoicePack2, lineText = lineText2;
+  var sess = sess2, enVoices = enVoices2, loadClips = loadClips2, getPack = getPack2, preload = preload2, stopClip = stopClip2, speakAll = speakAll2, speakDev = speakDev2, soundFail = soundFail2, soundHelp = soundHelp2, wakeAudio = wakeAudio2, unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, g2 = g22, pdist = pdist2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, grabDict = grabDict2, hear = hear2, hear0 = hear02, micUI = micUI2, noHear = noHear2, record = record2, showScore = showScore2, noMicHTML = noMicHTML2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, wrongSents = wrongSents2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, hairSVG = hairSVG2, avatarSVG = avatarSVG2, petSVG = petSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2, seasonKey = seasonKey2, applySeason = applySeason2, seasonCard = seasonCard2, bindSeason = bindSeason2, startSeason = startSeason2, WIDX = WIDX2, seedSRS = seedSRS2, missWord = missWord2, missW = missW2, reviewOk = reviewOk2, learnDone = learnDone2, srsList = srsList2, dueWords = dueWords2, startReview = startReview2, reviewEnd = reviewEnd2, log = log2, logPron = logPron2, weekSum = weekSum2, advice = advice2, reportPage = reportPage2, bindHub = bindHub2, netBadge = netBadge2, bgSVG = bgSVG2, sceneHTML = sceneHTML2, freeMode = freeMode2, storiesPage = storiesPage2, playStory = playStory2, examsPage = examsPage2, runExam = runExam2, tidyBuf = tidyBuf2, wavSVG = wavSVG2, playBuf = playBuf2, bindCmp = bindCmp2, mouthSVG = mouthSVG2, soundsPage = soundsPage2, startSound = startSound2, sndHow = sndHow2, sndEar = sndEar2, sndHeard = sndHeard2, sndSay = sndSay2, sndSent = sndSent2, sndFinish = sndFinish2, setTab = setTab2, openShop = openShop2, todayPlan = todayPlan2, heroHTML = heroHTML2, qAdd = qAdd2, actStart = actStart2, actStep = actStep2, actEnd = actEnd2, sendSync = sendSync2, askSync = askSync2, bindSync = bindSync2, bindVoicePack = bindVoicePack2, lineText = lineText2;
   const RAW = [
     { lv: 0, name: "Đồ chơi của bé", d: ["ball|⚽|bɔːl|quả bóng|ball|0|I can kick the ball.", "bike|🚲|baɪk|xe đạp|bike|0|I ride my bike to school.", "book|📖|bʊk|quyển sách|book|0|This is my book.", "kite|🪁|kaɪt|con diều|kite|0|I fly a kite in the park."] },
     { lv: 0, name: "Con vật", d: ["cat|🐱|kæt|con mèo|cat|0|The cat is sleeping.", "dog|🐶|dɔːɡ|con chó|dog|0|My dog can run fast.", "fish|🐟|fɪʃ|con cá|fish|0|The fish can swim.", "duck|🦆|dʌk|con vịt|duck|0|The duck is in the pond."] },
@@ -5512,7 +5952,7 @@ try{
     const [w, e, ipa, vi, sy, st, ex] = s.split("|");
     return { w, e, ipa: "/" + ipa + "/", vi, sy: sy.split("-"), st: +st, ex };
   }) }));
-  const MASCOT = '<svg viewBox="0 0 60 60" width="58" height="58" aria-hidden="true"><ellipse cx="30" cy="56" rx="18" ry="3" fill="#0002"/><path d="M12 18 L16 4 L24 14 Z M48 18 L44 4 L36 14 Z" fill="#8f7cf0" stroke="#13254d" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="31" r="21" fill="#a796ff" stroke="#13254d" stroke-width="2.5"/><ellipse cx="30" cy="38" rx="12" ry="9" fill="#fff"/><circle cx="22" cy="28" r="6" fill="#fff" stroke="#13254d" stroke-width="2"/><circle cx="38" cy="28" r="6" fill="#fff" stroke="#13254d" stroke-width="2"/><circle cx="23" cy="29" r="3" fill="#13254d"/><circle cx="39" cy="29" r="3" fill="#13254d"/><path d="M27 36 Q30 39 33 36" stroke="#13254d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  const MASCOT = '<svg viewBox="0 0 60 60" width="58" height="58" aria-hidden="true"><defs><radialGradient id="mo1" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#d6ccff"/><stop offset=".55" stop-color="#a796ff"/><stop offset="1" stop-color="#7a66e0"/></radialGradient><radialGradient id="mo2" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#3f9a6a"/><stop offset="1" stop-color="#15182e"/></radialGradient></defs><ellipse cx="30" cy="56.4" rx="17" ry="2.6" fill="#0002"/><path d="M10.6 22 Q10 6 14.4 4.4 Q19 5 26 13 Z M49.4 22 Q50 6 45.6 4.4 Q41 5 34 13 Z" fill="url(#mo1)" stroke="#4a3aa0" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.6 17 Q13.4 9.6 15.2 8.8 Q18 9.6 21.6 13.6 Z M46.4 17 Q46.6 9.6 44.8 8.8 Q42 9.6 38.4 13.6 Z" fill="#ffb3d1"/><path d="M30 10 Q52 10 52 32 Q51 53 30 53 Q9 53 8 32 Q8 10 30 10 Z" fill="url(#mo1)" stroke="#4a3aa0" stroke-width="1.5"/><path d="M15 20 Q19 14 26 13.2" stroke="#fff" stroke-width="2.6" stroke-opacity=".6" fill="none" stroke-linecap="round"/><path d="M26.6 11 L27.6 16 M30 10.6 V16.6 M33.4 11 L32.4 16" stroke="#6a55d0" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="30" cy="42" rx="11.4" ry="8.4" fill="#fff"/><ellipse cx="20.6" cy="30.6" rx="5.2" ry="6" fill="url(#mo2)"/><ellipse cx="39.4" cy="30.6" rx="5.2" ry="6" fill="url(#mo2)"/><circle cx="22.4" cy="28.2" r="2.1" fill="#fff"/><circle cx="41.2" cy="28.2" r="2.1" fill="#fff"/><circle cx="19" cy="33.4" r="1" fill="#fff"/><circle cx="37.8" cy="33.4" r="1" fill="#fff"/><ellipse cx="14.6" cy="38" rx="3.4" ry="2" fill="#ff8fb5" opacity=".6"/><ellipse cx="45.4" cy="38" rx="3.4" ry="2" fill="#ff8fb5" opacity=".6"/><path d="M27.8 37.2 Q30 36 32.2 37.2 Q31.4 39.4 30 39.4 Q28.6 39.4 27.8 37.2 Z" fill="#ff6f97"/><path d="M25.4 41 Q30 42.6 34.6 41 Q33.6 47 30 47 Q26.4 47 25.4 41 Z" fill="#9c3346"/><path d="M27.6 45.6 Q30 43.6 32.4 45.6 Q31.4 47 30 47 Q28.6 47 27.6 45.6 Z" fill="#ff8fa0"/><path d="M11 40.6 L3.6 39.4 M11.4 43.4 L4.4 45 M49 40.6 L56.4 39.4 M48.6 43.4 L55.6 45" stroke="#6a55d0" stroke-width="1" stroke-linecap="round"/></svg>';
   const app = document.getElementById("app"), $ = (id) => document.getElementById(id);
   const shuf = (a) => {
     a = [...a];
@@ -5579,7 +6019,7 @@ try{
     let i = 0;
     try {
       for (; i < items.length; i++) {
-        const it = items[i], c = clipIdx.t[ckey(it.t)], slow = it.rate <= 0.6 && c[3];
+        const it = items[i], c = clipIdx.t[ckey(it.t)], slow = it.rate <= 0.6 && c[4];
         const pk = await within(getPack2(c[0]), 2500);
         if (tok !== spkTok) return -1;
         const b = await within(decode(slow ? pk.slice(c[3], c[3] + c[4]) : pk.slice(c[1], c[1] + c[2])), 2e3);
@@ -5593,7 +6033,7 @@ try{
         await new Promise((z) => {
           const s = ac.createBufferSource();
           s.buffer = b;
-          s.playbackRate.value = (it.pitch > 1 ? 1.12 : 1) * (slow ? 1 : it.rate <= 0.6 ? 0.82 : it.rate < 0.75 ? 0.9 : 1);
+          s.playbackRate.value = (it.pitch > 1 && !c[5] ? 1.12 : 1) * (slow ? 1 : it.rate <= 0.6 ? 0.82 : it.rate < 0.75 ? 0.9 : 1);
           s.connect(ac.destination);
           curSrc = s;
           const e = () => {
@@ -5709,7 +6149,7 @@ try{
   const BUDDY_API = "";
   const STAGES = [["📖", "Học từ"], ["🗣️", "Phát âm"], ["👂", "Luyện nghe"], ["🤖", "Nói với Mo"], ["🎮", "Trò chơi"], ["👾", "Thử thách"]];
   const STAGE_OF = { grIntro: 0, grSpeak: 1, memory: 2, chant: 1, bingo: 2, learn: 0, speak: 1, speakS: 1, stress: 1, pairs: 2, story: 2, dialog: 2, tale: 2, spellListen: 2, listen: 2, buddy: 3, boss: 5, speed: 5 };
-  const stageOf = (k) => k in STAGE_OF ? STAGE_OF[k] : 4;
+  const stageOf = (k) => k === "sndHow" ? 0 : /^snd(Say|Sent)$/.test(k) ? 1 : k === "sndEar" ? 2 : k in STAGE_OF ? STAGE_OF[k] : 4;
   const cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
   const lsJ = (k, d) => {
     try {
@@ -5985,8 +6425,16 @@ try{
   ];
   const ONEP = ["dpr", "dfl", "dtu"];
   const itemOf = (e) => ITEMS.find((x) => x[0] === e);
-  const AV_HS = ["Hai bím", "Búi tóc", "Tóc dài"], AV_HC = ["#3b2a20", "#7a4a2a", "#d9a441", "#e86aa6"], AV_DC = ["#ff6fae", "#8f7cf0", "#4fb3e8", "#ffc933", "#18a36b"];
+  const AV_HS = ["Hai bím", "Búi tóc", "Tóc dài", "Tóc ngắn", "Đuôi ngựa", "Tóc xoăn", "Tết lệch"], AV_HC = ["#3b2a20", "#7a4a2a", "#d9a441", "#e86aa6"], AV_DC = ["#ff6fae", "#8f7cf0", "#4fb3e8", "#ffc933", "#18a36b"];
   const K = "#13254d", PK = "#ff5fa2";
+  let _gid = 0;
+  const tone = (h, k) => {
+    const n = parseInt(h.slice(1), 16), f = (c) => Math.max(0, Math.min(255, Math.round(k > 0 ? c + (255 - c) * k : c * (1 + k))));
+    return "#" + [n >> 16, n >> 8 & 255, n & 255].map((c) => f(c).toString(16).padStart(2, "0")).join("");
+  };
+  const soften = (s) => s.replace(/stroke="#13254d" stroke-width="([\d.]+)"/g, (m, w) => 'stroke="#5d3d3a" stroke-width="'.concat((+w * 0.55).toFixed(2), '"'));
+  const PSP = [["#6fd49a", "#2f9e66", "#fff3c2"], ["#ffbe73", "#e2842a", "#fff4e3"], ["#fffafc", "#d8bccb", "#ffe6ef"], ["#ffe570", "#eeb12b", "#fff8d2"], ["#5679ad", "#2a426b", "#ffffff"], ["#ff9a5e", "#d4581f", "#ffffff"], ["#ffffff", "#34343f", "#ffffff"], ["#7cc6f7", "#3a86c8", "#eef9ff"], ["#86d8ca", "#369685", "#fff5cf"]];
+  const petPic = (p, sz) => petSVG2(p.t, pStage(p), { sz, acc: lsGet("bhpacc"), mood: p.full < 40 ? "hungry" : p.hap < 40 ? "sad" : "ok" });
   let lastZone = null;
   const TWISTERS = [["A big black bug bit a big black bear.", "Một con bọ đen to cắn một con gấu đen to."], ["Red lorry, yellow lorry.", "Xe tải đỏ, xe tải vàng."], ["Kitty caught the kitten in the kitchen.", "Kitty bắt được mèo con trong bếp."], ["Six sleek swans swam swiftly.", "Sáu con thiên nga bơi thật nhanh."], ["Fresh fish for Fred's fish shop.", "Cá tươi cho cửa hàng cá của Fred."], ["I scream, you scream, we all scream for ice cream!", "Tớ hét, cậu hét, tất cả cùng hét đòi kem!"], ["Peter's purple pen is in the pink pencil case.", "Cây bút tím của Peter nằm trong hộp bút hồng."], ["She sees the sea and the seashells.", "Cô ấy nhìn thấy biển và vỏ sò."]];
   const ZONES = {
@@ -6319,7 +6767,10 @@ try{
   const PCAT = [["food", "🍎 Thức ăn"], ["toy", "⚽ Đồ chơi (dùng ngay)"], ["acc", "🎀 Phụ kiện cho thú"], ["bg", "🏡 Phông nền nhà"], ["pet", "🥚 Nhận nuôi thêm"]];
   const pOwn = () => lsJ("bhpown", []);
   const ownedPets = (p) => [...new Set([p.t].concat(pOwn().filter((x) => /^p\d/.test(x)).map((x) => +x.slice(1))))];
-  new MutationObserver(dress2).observe(app, { childList: true, subtree: true });
+  new MutationObserver(() => {
+    dress2();
+    document.body.classList.toggle("homew", !!document.getElementById("tabs"));
+  }).observe(app, { childList: true, subtree: true });
   Object.assign(GQ, {
     "Trái cây 2": ["Which fruit do you like best?", "Con thích loại quả nào nhất?", "I like mangoes best.", /^i like /, (a) => "Yummy! You like ".concat(a, ".")],
     "Phép thuật": ["If you had magic, what would you do?", "Nếu có phép thuật, con sẽ làm gì?", "I would fly to the moon.", /^i (would|will|'d) /, (a) => "Wow! You would ".concat(a, ". How magical!")],
@@ -6702,6 +7153,41 @@ try{
   ];
   const shields = (p) => p >= 0.9 ? 5 : p >= 0.75 ? 4 : p >= 0.55 ? 3 : p >= 0.35 ? 2 : 1;
   const cln = (s) => String(s).toLowerCase().replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim();
+  const canRec = () => !inFrame && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  const cmpHTML = () => canRec() ? '<div class="cmpb"><button class="big lt" id="rec">🎙️ Thu giọng con để so</button><div id="cmpo"></div></div>' : "";
+  async function clipBuf(text) {
+    const c = clipIdx && clipIdx.t[ckey(text)];
+    if (!c || !ac) return null;
+    try {
+      const pk = await within(getPack2(c[0]), 3e3);
+      return await decode(pk.slice(c[1], c[1] + c[2]));
+    } catch (e) {
+      return null;
+    }
+  }
+  const SOUNDS = [
+    ["t", "Âm cuối /t/", "Đầu lưỡi chạm lợi trên, ngay sau răng cửa, rồi bật nhẹ hơi ra.", "Hay bị nuốt mất: “kite” đọc thành “kai”.", "t", "cat boat kite foot heart jacket rocket robot", [["bye", "bite"], ["tie", "tight"], ["see", "seat"]], "My cat sat on the white boat.", /t$/],
+    ["k", "Âm cuối /k/", "Cuống lưỡi nâng lên chạm vòm họng, rồi bật hơi.", "Hay bị nuốt mất: “bike” đọc thành “bai”.", "k", "book duck snake shark truck clock bike", [["bye", "bike"], ["see", "seek"], ["lay", "lake"]], "The duck likes the black book.", /k$/],
+    ["s", "Âm cuối /s/", "Hai hàm răng gần khép, lưỡi ở sau răng, thổi hơi “xxx” dài.", "Hay bỏ quên âm “s” cuối từ.", "s", "bus juice horse mouse|🐭 dress house|🏠 rice|🍚 glass|🥛", [["eye", "ice"], ["pea", "peace"], ["lay", "lace"]], "The mouse is in the glass house.", /s$/],
+    ["θ", "Âm /θ/ (th không rung)", "Đặt đầu lưỡi giữa hai hàm răng, thổi hơi nhẹ, cổ họng không rung.", "Hay đọc thành “t” hoặc “th” tiếng Việt.", "th", "three|3️⃣ mouth month birthday toothbrush theater thumb|👍", [["three", "tree"], ["thin", "tin"], ["mouth", "mouse"]], "I have three teeth in my mouth.", /T/],
+    ["ð", "Âm /ð/ (th rung)", "Giống /θ/ nhưng cổ họng rung. Con đặt tay lên cổ sẽ thấy rung.", "Hay đọc thành “d” hoặc “z”.", "thv", "brother mother|👩 father|👨 weather|🌦️ feather|🪶", [["they", "day"], ["then", "den"], ["those", "doze"]], "My mother and father like this weather.", /T/],
+    ["ʃ", "Âm /ʃ/ (sh)", "Chu môi tròn ra trước, lưỡi lùi lại, thổi hơi như khi bảo “suỵt”.", "Hay đọc thành “s”.", "sh", "ship|🚢 sheep|🐑 shark fish|🐟 shirt shopping shoes|👟 shell|🐚", [["ship", "sip"], ["shoe", "sue"], ["sheep", "seep"]], "She sees a sheep on the ship.", /S/],
+    ["tʃ", "Âm /tʃ/ (ch)", "Chu môi, đầu lưỡi chạm lợi trên rồi bật mạnh ra “ch”.", "Hay lẫn với “sh”.", "ch", "chicken cherry peach beach chess chair|🪑 cheese|🧀 watch|⌚", [["chair", "share"], ["chip", "ship"], ["watch", "wash"]], "The chicken eats cheese on the beach.", /C/],
+    ["r", "Âm /r/", "Cong lưỡi về sau, không chạm vòm miệng, môi hơi tròn.", "Hay rung lưỡi hoặc đọc thành “z”.", "r", "rabbit rain|🌧️ robot rocket ruler river rainbow", [["right", "light"], ["rain", "lane"], ["rice", "lice"]], "The red rabbit runs in the rain.", /r/],
+    ["l", "Âm /l/", "Đầu lưỡi chạm lợi trên và giữ, hơi thoát hai bên lưỡi.", "Hay lẫn với “n”.", "l", "lemon leaf ladder leg light lamb lion|🦁 lamp|💡", [["light", "night"], ["low", "no"], ["lead", "need"]], "The little lion likes yellow lemons.", /l/],
+    ["z", "Âm /z/", "Giống /s/ nhưng cổ họng rung, như tiếng ong kêu “zzz”.", "Hay đọc thành “s” hoặc “d”.", "s", "zoo nose puzzle zombie music zebra|🦓 cheese|🧀", [["zoo", "sue"], ["zip", "sip"], ["eyes", "ice"]], "The zebra at the zoo has a big nose.", /s/],
+    ["v", "Âm /v/", "Răng trên chạm nhẹ môi dưới, thổi hơi và rung cổ họng.", "Hay đọc thành “b” hoặc “d”.", "v", "violin volcano vampire vitamin river volleyball van|🚐 seven|7️⃣", [["van", "ban"], ["vet", "wet"], ["very", "berry"]], "Seven vans drive to the volcano.", /v/],
+    ["dʒ", "Âm /dʒ/ (j)", "Giống “ch” nhưng cổ họng rung và bật nhẹ hơn.", "Hay đọc thành “ch” hoặc “d”.", "ch", "juice jacket jeans giraffe orange bridge genie jump|🤸", [["jeep", "cheap"], ["jet", "yet"], ["joke", "choke"]], "The giraffe drinks orange juice on the bridge.", /J/]
+  ];
+  const sndWord = (x) => {
+    const [w, e] = x.split("|"), u = WIDX2()[w];
+    const o = u != null && UNITS[u].words.find((z) => z.w.toLowerCase() === w);
+    return o || { w, e: e || "🔤", ipa: "", vi: "", sy: [w], st: 0, ex: "", x: 1 };
+  };
+  let sndI = null, sndHit = 0, sndTot = 0;
+  let homeTab = "hoc";
+  const TABS = [["hoc", "📖", "Học"], ["choi", "🎮", "Chơi"], ["on", "🔁", "Ôn luyện"], ["me", "👧", "Của con"]];
+  const tile = (id, e, n, s, c) => '<button class="ht '.concat(c || "", '" id="').concat(id, '"><span>').concat(e, "</span><b>").concat(n, "</b><small>").concat(s, "</small></button>");
   let act = null, _ex = null;
   const syncURL = () => lsGet("bhsync") || "";
   const knownText = (l) => {
@@ -6738,7 +7224,19 @@ try{
     say2(t);
   });
   loadClips2();
-  window.__data = () => ({ UNITS, SEASONS, STORIES, EXAMS, GRAM, DIALOGS, TALES, SITU, BUDDY, RIDDLES, CHANTS, TWISTERS, PAIRS, GQ });
+  window.__pets = () => {
+    app.innerHTML = '<div style="display:grid;grid-template-columns:repeat(9,1fr);gap:4px">' + [0, 1, 2, 3].map((st) => [0, 1, 2, 3, 4, 5, 6, 7, 8].map((t) => "<div>" + petSVG2(t, st, { sz: 150, acc: st === 2 ? ["a1", "a2", "a3", "a4", "a5"][t % 5] : "", mood: st === 1 && t % 3 === 1 ? "sad" : st === 1 && t % 3 === 2 ? "hungry" : "ok" }) + "</div>").join("")).join("") + "</div>";
+  };
+  window.__avs = (L) => {
+    window.__own = 1;
+    app.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:26px;padding:30px">' + L.map(([hs, hc, w]) => {
+      localStorage.setItem("bhav", JSON.stringify({ hs, hc, dc: hs % 5 }));
+      localStorage.setItem("bhwear", JSON.stringify(w));
+      return "<div>" + avatarSVG2(300, 1) + avatarSVG2(90) + "</div>";
+    }).join("") + "</div>";
+  };
+  window.__g2 = (x) => g22(x);
+  window.__data = () => ({ UNITS, SEASONS, STORIES, EXAMS, SOUNDS, GRAM, DIALOGS, TALES, SITU, BUDDY, RIDDLES, CHANTS, TWISTERS, PAIRS, GQ });
   window.__sc = () => {
     app.innerHTML = '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:1900px">'.concat(STORIES.flatMap((S) => Object.keys(S.n).map((k) => "<div>".concat(sceneHTML2(S.n[k][0], S.n[k][1]), "<small>").concat(S.n[k][2], "</small></div>"))).join(""), "</div>");
   };
