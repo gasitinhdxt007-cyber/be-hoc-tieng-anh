@@ -226,6 +226,7 @@ svg[data-av]:not([data-full]){clip-path:inset(-20% -30% 0 -30%)}
 body[class*="se-"] .top .bar{background:#fff;border-radius:14px;padding:5px 10px}
 .me svg[data-av]{width:90px;height:150px}.act>.me{zoom:.8}.book .act>.me{zoom:.28}@media(max-width:480px){.act>.me{zoom:.6}.book .act>.me{zoom:.26}}
 #mic.rec{animation:pulse 1.1s infinite;background:var(--ok);box-shadow:0 5px 0 #0c6b45}.kl,.sent,.cm,.word{cursor:pointer}.rd1{animation:rd1 .6s}@keyframes rd1{30%{background:#fff0a8}}
+.dlg{position:fixed;inset:0;z-index:60;background:#0b1430b3;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.dlg>div{background:#fff;color:#13254d;border-radius:24px;border:3px solid #13254d;padding:20px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}.dlg>div>b{font-size:22px}
 .note{font-size:15px;opacity:.8;text-align:center;margin-top:8px}
 .lvl{font-size:24px;margin:22px 0 4px;text-align:left}
 .unit{display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 10px;padding:10px 16px}
@@ -5354,7 +5355,49 @@ try{
       syncing = false;
       say1 && say1("Chưa gửi được. Anh kiểm tra link, và mục “Ai có quyền truy cập” phải chọn “Bất kỳ ai”. (" + (e && e.message || e) + ")");
     });
+  }, askSync2 = function(id) {
+    const u = "https://script.google.com/macros/s/" + id + "/exec";
+    if ($("sya")) return;
+    const clr = () => {
+      try {
+        history.replaceState(null, "", location.pathname + location.search);
+      } catch (e) {
+      }
+    };
+    if (syncURL() === u) {
+      clr();
+      toast2("Máy này đã bật gửi số liệu rồi.");
+      return;
+    }
+    const b = document.createElement("div");
+    b.id = "sya";
+    b.className = "dlg";
+    b.setAttribute("role", "dialog");
+    b.innerHTML = '<div><b>📡 Bật gửi số liệu cho bố mẹ?</b><p style="margin:0">App sẽ gửi kết quả học trên máy này vào Google Sheet của người gửi link. Chỉ đồng ý nếu link này do bố mẹ tự tạo.</p><p style="margin:0">Không gửi âm giọng, tên hay câu trò chuyện của bé.</p><button class="big gr" id="syy">✓ Đồng ý</button><button class="big lt" id="syn">Không</button><div class="note" id="sys"></div></div>';
+    document.body.appendChild(b);
+    $("syn").onclick = () => {
+      clr();
+      b.remove();
+    };
+    $("syy").onclick = () => {
+      try {
+        localStorage.setItem("bhsync", u);
+      } catch (e) {
+        $("sys").textContent = "Máy này không cho lưu (có thể đang mở tab ẩn danh).";
+        return;
+      }
+      clr();
+      $("sys").textContent = "Đang gửi thử…";
+      qAdd2("bai", { kind: "Gửi thử", name: "Kiểm tra kết nối", st: "Xong", min: 0, step: "", ok: 0, tot: 0, pron: "", nh: 0, snd: 0, miss: "", mic: "" });
+      sendSync2((m) => {
+        if ($("sys")) $("sys").textContent = m;
+        $("syy") && $("syy").remove();
+        if ($("syn")) $("syn").textContent = "Đóng";
+      });
+    };
   }, bindSync2 = function() {
+    const hs = (location.hash || "").match(/^#s=([\w-]{40,120})$/);
+    if (hs) askSync2(hs[1]);
     if (!$("syb")) return;
     $("syb").onclick = () => {
       const u = $("syu").value.trim();
@@ -5408,7 +5451,7 @@ try{
     if (!t || /_{2,}|[À-ỹ]/.test(t) || !/[A-Za-z]{2}/.test(t)) return "";
     return t;
   };
-  var sess = sess2, enVoices = enVoices2, loadClips = loadClips2, getPack = getPack2, preload = preload2, stopClip = stopClip2, speakAll = speakAll2, speakDev = speakDev2, soundFail = soundFail2, soundHelp = soundHelp2, wakeAudio = wakeAudio2, unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, g2 = g22, pdist = pdist2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, grabDict = grabDict2, hear = hear2, hear0 = hear02, micUI = micUI2, noHear = noHear2, record = record2, showScore = showScore2, noMicHTML = noMicHTML2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, wrongSents = wrongSents2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2, seasonKey = seasonKey2, applySeason = applySeason2, seasonCard = seasonCard2, bindSeason = bindSeason2, startSeason = startSeason2, WIDX = WIDX2, seedSRS = seedSRS2, missWord = missWord2, missW = missW2, reviewOk = reviewOk2, learnDone = learnDone2, srsList = srsList2, dueWords = dueWords2, startReview = startReview2, reviewEnd = reviewEnd2, log = log2, logPron = logPron2, weekSum = weekSum2, advice = advice2, reportPage = reportPage2, hubHTML = hubHTML2, bindHub = bindHub2, netBadge = netBadge2, bgSVG = bgSVG2, sceneHTML = sceneHTML2, freeMode = freeMode2, storiesPage = storiesPage2, playStory = playStory2, examsPage = examsPage2, runExam = runExam2, qAdd = qAdd2, actStart = actStart2, actStep = actStep2, actEnd = actEnd2, sendSync = sendSync2, bindSync = bindSync2, bindVoicePack = bindVoicePack2, lineText = lineText2;
+  var sess = sess2, enVoices = enVoices2, loadClips = loadClips2, getPack = getPack2, preload = preload2, stopClip = stopClip2, speakAll = speakAll2, speakDev = speakDev2, soundFail = soundFail2, soundHelp = soundHelp2, wakeAudio = wakeAudio2, unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, g2 = g22, pdist = pdist2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, grabDict = grabDict2, hear = hear2, hear0 = hear02, micUI = micUI2, noHear = noHear2, record = record2, showScore = showScore2, noMicHTML = noMicHTML2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, wrongSents = wrongSents2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, avatarSVG = avatarSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2, seasonKey = seasonKey2, applySeason = applySeason2, seasonCard = seasonCard2, bindSeason = bindSeason2, startSeason = startSeason2, WIDX = WIDX2, seedSRS = seedSRS2, missWord = missWord2, missW = missW2, reviewOk = reviewOk2, learnDone = learnDone2, srsList = srsList2, dueWords = dueWords2, startReview = startReview2, reviewEnd = reviewEnd2, log = log2, logPron = logPron2, weekSum = weekSum2, advice = advice2, reportPage = reportPage2, hubHTML = hubHTML2, bindHub = bindHub2, netBadge = netBadge2, bgSVG = bgSVG2, sceneHTML = sceneHTML2, freeMode = freeMode2, storiesPage = storiesPage2, playStory = playStory2, examsPage = examsPage2, runExam = runExam2, qAdd = qAdd2, actStart = actStart2, actStep = actStep2, actEnd = actEnd2, sendSync = sendSync2, askSync = askSync2, bindSync = bindSync2, bindVoicePack = bindVoicePack2, lineText = lineText2;
   const RAW = [
     { lv: 0, name: "Đồ chơi của bé", d: ["ball|⚽|bɔːl|quả bóng|ball|0|I can kick the ball.", "bike|🚲|baɪk|xe đạp|bike|0|I ride my bike to school.", "book|📖|bʊk|quyển sách|book|0|This is my book.", "kite|🪁|kaɪt|con diều|kite|0|I fly a kite in the park."] },
     { lv: 0, name: "Con vật", d: ["cat|🐱|kæt|con mèo|cat|0|The cat is sleeping.", "dog|🐶|dɔːɡ|con chó|dog|0|My dog can run fast.", "fish|🐟|fɪʃ|con cá|fish|0|The fish can swim.", "duck|🦆|dʌk|con vịt|duck|0|The duck is in the pond."] },
