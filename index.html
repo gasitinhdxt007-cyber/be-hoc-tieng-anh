@@ -249,6 +249,7 @@ body[class*="se-"] .top .bar{background:#fff;border-radius:14px;padding:5px 10px
 @media(max-width:480px){.hero2{aspect-ratio:16/10}.h2a{left:30%}.h2p{right:8%}.today b{font-size:20px}}
 .big.lt{box-shadow:0 5px 0 var(--edge)}.ch,.dot{border-width:2px!important}
 .ht.hot,.secard{color:#13254d}.ht.hot small,.secard small{color:#3a4a75;opacity:1}#snh2{margin-top:16px}
+/*x24*/.x{padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;flex:none}.top .avt>.mw{clip-path:inset(-60% -40% 0 -40%)}
 .note{font-size:15px;opacity:.8;text-align:center;margin-top:8px}
 .lvl{font-size:24px;margin:22px 0 4px;text-align:left}
 .unit{display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 10px;padding:10px 16px}
@@ -401,10 +402,9 @@ try{
           const u = new SpeechSynthesisUtterance(it.t);
           u.lang = "en-US";
           u.volume = 1;
-          u.rate = it.rate;
-          let v = vs[Math.min(it.vi || 0, vs.length - 1)];
-          if (v && ODD.test(v.name)) v = vs[0];
-          if (it.pitch) u.pitch = it.vi && v !== vs[0] ? 1 : Math.min(it.pitch, 1.25);
+          u.rate = devRate(it);
+          const v2 = it.vi && vs.length ? voiceB(vs) : null, v = v2 || vs[0];
+          u.pitch = it.vi && !v2 ? 1.15 : 1;
           if (v) {
             u.voice = v;
             u.lang = v.lang;
@@ -5333,7 +5333,7 @@ try{
         const lines = k === "pic" ? d[0].map((l) => ({ who: l[0], t: l[1] })) : null, pl = () => {
           if (left <= 0) return;
           left--;
-          lines ? sayLines2(lines) : say2(d[0], true);
+          lines ? sayLines2(lines) : say2(d[0]);
           upd();
         }, upd = () => {
           const b = $("pl");
@@ -6084,6 +6084,8 @@ try{
     return i;
   }
   let devBad = 0;
+  const devRate = (it) => it.rate <= 0.6 ? 0.75 : it.rate < 0.75 ? 0.85 : /\b[A-Z], [A-Z]\b/.test(it.t) ? 0.85 : / /.test(it.t.trim()) ? 0.97 : 0.9;
+  const voiceB = (vs) => vs.find((v) => v !== vs[0] && /^en[-_](us|gb)/i.test(v.lang) && !ODD.test(v.name) && BEST.some((b) => v.name.toLowerCase().includes(b)) && v.name.split(" ")[0] !== vs[0].name.split(" ")[0]);
   window.addEventListener("click", unlock2);
   window.addEventListener("keydown", unlock2);
   try {
