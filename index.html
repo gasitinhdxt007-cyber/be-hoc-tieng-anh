@@ -273,7 +273,7 @@ try{
     }
     const rank = (v) => {
       const n = (v.name || "").toLowerCase(), k = BEST.findIndex((b) => n.includes(b));
-      return (ODD.test(n) ? 1e3 : 0) + (k < 0 ? 50 : k) + (/^en[-_]us/i.test(v.lang) ? 0 : 20);
+      return (ODD.test(n) ? 1e3 : 0) + (k < 0 ? 50 : k) + (/^en[-_]us/i.test(v.lang) ? 0 : 20) - (/enhanced|premium|siri/i.test(n) ? 0.5 : 0);
     };
     return Array.from(vs).filter((v) => /^en/i.test(v.lang)).sort((a, b) => rank(a) - rank(b));
   }, loadClips2 = function() {
@@ -312,6 +312,17 @@ try{
       } catch (e) {
       }
     }
+  }, devFirst2 = function() {
+    if (voice === "clip" || devBad > 1 || typeof SpeechSynthesisUtterance === "undefined") return false;
+    let n = 0;
+    try {
+      n = (speechSynthesis.getVoices() || []).length;
+    } catch (e) {
+      return false;
+    }
+    if (!n) return true;
+    const v = enVoices2()[0];
+    return !!v && !ODD.test(v.name);
   }, speakAll2 = function(items, cb) {
     const tok = ++spkTok;
     let fired = false;
@@ -340,6 +351,17 @@ try{
     if (since < 450) wait = Math.max(wait, 450 - since);
     const run = () => {
       if (tok !== spkTok) return;
+      if (devFirst2()) {
+        speakDev2(items, tok, fin, () => {
+          devBad++;
+          clips();
+        });
+        return;
+      }
+      clips();
+    };
+    const clips = () => {
+      if (tok !== spkTok) return;
       if (items.every((i) => hasClip(i.t))) {
         wakeAudio2();
         if (ac) {
@@ -354,13 +376,13 @@ try{
     };
     if (wait) setTimeout(run, wait);
     else run();
-  }, speakDev2 = function(items, tok, fin) {
+  }, speakDev2 = function(items, tok, fin, alt) {
     let s;
     try {
       s = window.speechSynthesis;
       if (!s || typeof SpeechSynthesisUtterance === "undefined") throw 0;
     } catch (e) {
-      soundFail2(items, fin);
+      alt ? alt() : soundFail2(items, fin);
       return;
     }
     let round = 0;
@@ -380,8 +402,9 @@ try{
           u.lang = "en-US";
           u.volume = 1;
           u.rate = it.rate;
-          if (it.pitch) u.pitch = it.pitch;
-          const v = vs[Math.min(it.vi || 0, vs.length - 1)];
+          let v = vs[Math.min(it.vi || 0, vs.length - 1)];
+          if (v && ODD.test(v.name)) v = vs[0];
+          if (it.pitch) u.pitch = it.vi && v !== vs[0] ? 1 : Math.min(it.pitch, 1.25);
           if (v) {
             u.voice = v;
             u.lang = v.lang;
@@ -389,6 +412,7 @@ try{
           }
           u.onstart = u.onboundary = () => {
             ok = true;
+            devBad = 0;
             sndLog = "đã phát" + (v ? " · " + v.name : "");
           };
           u.onerror = (e) => {
@@ -421,10 +445,14 @@ try{
           setTimeout(look, 1500);
           return;
         }
-        if (used) badVoice[used] = 1;
+        if (used && !alt) badVoice[used] = 1;
         try {
           s.cancel();
         } catch (e) {
+        }
+        if (alt) {
+          setTimeout(alt, 120);
+          return;
         }
         if (round++ < 1) setTimeout(go, 180);
         else soundFail2(items, fin);
@@ -652,10 +680,12 @@ try{
         out.textContent = t ? "✓ Micro hoạt động tốt! Máy nghe được: “" + t + "”" : "Micro đã bật nhưng chưa nghe thấy giọng" + (lastErr ? " (" + lastErr + ")" : "") + ". Con nói to, gần máy hơn rồi thử lại.";
       });
     };
-    const lab = () => $("vc").textContent = voice === "claude" ? "🎙 Giọng: Claude" : "🎙 Giọng: của máy";
+    const VM = ["device", "clip"].concat(tts ? ["claude"] : []), lab = () => $("vc").textContent = "🎙 Giọng đọc: " + ({ clip: "thu sẵn", claude: "Claude" }[voice] || "của máy");
     lab();
+    $("vc").style.display = "";
     $("vc").onclick = () => {
-      voice = voice === "claude" ? "device" : "claude";
+      voice = VM[(VM.indexOf(voice) + 1) % VM.length];
+      devBad = 0;
       try {
         localStorage.setItem("bhta-voice", voice);
       } catch (e) {
@@ -2390,9 +2420,9 @@ try{
   }, situation2 = function() {
     let S = SITU[U.name];
     if (!S) {
-      const [a, b] = pick(U.words, 2);
+      const [a, b, b2] = pick(U.words, 3), lq = likeQ(a.w), lw = lq && lq.slice(12, -1);
       S = [
-        { c: "Con muốn hỏi bạn có thích “".concat(a.vi, "” không. Con nói:"), o: ["Do you like ".concat(a.w, "?"), "You like ".concat(a.w, " do?"), "".concat(cap(a.w), " like you?")], a: 0 },
+        lq ? { c: "Con muốn hỏi bạn có thích “".concat(a.vi, "” không. Con nói:"), o: [lq, "You like ".concat(lw, " do?"), "".concat(cap(lw), " like you?")], a: 0 } : { c: "Câu nào nói đúng?", o: [(b2 || a).ex, ...wrongSents2((b2 || a).ex, 2)], a: 0 },
         { c: "Câu nào nói đúng?", o: [b.ex, ...wrongSents2(b.ex, 2)], a: 0 }
       ];
       S.forEach((s) => {
@@ -2901,7 +2931,7 @@ try{
       $("dr").textContent = d.join(" ");
       sfx2("ok");
       emote2("🔓");
-      say2("Correct! It is " + R[i].w.w + ".");
+      say2("Correct! The answer is " + R[i].w.w + ".");
       i++;
       setTimeout(ask, 1500);
     };
@@ -4760,7 +4790,7 @@ try{
         grade2(first);
         return done2("Mắt tinh, tai thính! Con tìm được hết rồi! 🔍");
       }
-      const w = targets[r], line = "I spy ".concat(/^[aeiou]/i.test(w.w) ? "an" : "a", " ").concat(w.w, ". Can you find it?");
+      const w = targets[r], line = spyLine(w.w);
       miss = 0;
       $("sn").textContent = "Lượt ".concat(r + 1, "/").concat(R);
       say2(line);
@@ -5892,7 +5922,7 @@ try{
     if (!t || /_{2,}|[À-ỹ]/.test(t) || !/[A-Za-z]{2}/.test(t)) return "";
     return t;
   };
-  var sess = sess2, enVoices = enVoices2, loadClips = loadClips2, getPack = getPack2, preload = preload2, stopClip = stopClip2, speakAll = speakAll2, speakDev = speakDev2, soundFail = soundFail2, soundHelp = soundHelp2, wakeAudio = wakeAudio2, unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, g2 = g22, pdist = pdist2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, grabDict = grabDict2, hear = hear2, hear0 = hear02, micUI = micUI2, noHear = noHear2, record = record2, showScore = showScore2, noMicHTML = noMicHTML2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, wrongSents = wrongSents2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, hairSVG = hairSVG2, avatarSVG = avatarSVG2, petSVG = petSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2, seasonKey = seasonKey2, applySeason = applySeason2, seasonCard = seasonCard2, bindSeason = bindSeason2, startSeason = startSeason2, WIDX = WIDX2, seedSRS = seedSRS2, missWord = missWord2, missW = missW2, reviewOk = reviewOk2, learnDone = learnDone2, srsList = srsList2, dueWords = dueWords2, startReview = startReview2, reviewEnd = reviewEnd2, log = log2, logPron = logPron2, weekSum = weekSum2, advice = advice2, reportPage = reportPage2, bindHub = bindHub2, netBadge = netBadge2, bgSVG = bgSVG2, sceneHTML = sceneHTML2, freeMode = freeMode2, storiesPage = storiesPage2, playStory = playStory2, examsPage = examsPage2, runExam = runExam2, tidyBuf = tidyBuf2, wavSVG = wavSVG2, playBuf = playBuf2, bindCmp = bindCmp2, mouthSVG = mouthSVG2, soundsPage = soundsPage2, startSound = startSound2, sndHow = sndHow2, sndEar = sndEar2, sndHeard = sndHeard2, sndSay = sndSay2, sndSent = sndSent2, sndFinish = sndFinish2, setTab = setTab2, openShop = openShop2, todayPlan = todayPlan2, heroHTML = heroHTML2, qAdd = qAdd2, actStart = actStart2, actStep = actStep2, actEnd = actEnd2, sendSync = sendSync2, askSync = askSync2, bindSync = bindSync2, bindVoicePack = bindVoicePack2, lineText = lineText2;
+  var sess = sess2, enVoices = enVoices2, loadClips = loadClips2, getPack = getPack2, preload = preload2, stopClip = stopClip2, devFirst = devFirst2, speakAll = speakAll2, speakDev = speakDev2, soundFail = soundFail2, soundHelp = soundHelp2, wakeAudio = wakeAudio2, unlock = unlock2, toast = toast2, say = say2, bsay = bsay2, streak = streak2, markDay = markDay2, isOpen = isOpen2, home = home2, start = start2, frame = frame2, done = done2, oops = oops2, shake = shake2, addXP = addXP2, grade = grade2, show = show2, bindPlay = bindPlay2, learn = learn2, listen = listen2, match = match2, drag = drag2, missing = missing2, arrange = arrange2, spell = spell2, stress = stress2, sentence = sentence2, search = search2, lev = lev2, g2 = g22, pdist = pdist2, cands = cands2, wordMatch = wordMatch2, scoreWord = scoreWord2, scoreSent = scoreSent2, addOverride = addOverride2, grabDict = grabDict2, hear = hear2, hear0 = hear02, micUI = micUI2, noHear = noHear2, record = record2, showScore = showScore2, noMicHTML = noMicHTML2, parentMode = parentMode2, mic = mic2, speak = speak2, speakS = speakS2, balloon = balloon2, misspell = misspell2, trap = trap2, tf = tf2, build = build2, speed = speed2, sfx = sfx2, mood = mood2, confetti = confetti2, parentBtns = parentBtns2, talk = talk2, pairs = pairs2, spellListen = spellListen2, story = story2, race = race2, sayIt = sayIt2, interview = interview2, emote = emote2, quest = quest2, questAdd = questAdd2, sayLines = sayLines2, bLines = bLines2, buddyScript = buddyScript2, toYou = toYou2, grammarFix = grammarFix2, dialog = dialog2, tale = tale2, buddy = buddy2, wrongSents = wrongSents2, situation = situation2, boss = boss2, placement = placement2, sayCb = sayCb2, chant = chant2, bingo = bingo2, whack = whack2, rescue = rescue2, riddle = riddle2, quiz = quiz2, board = board2, startPlay = startPlay2, wearing = wearing2, setWearing = setWearing2, putOn = putOn2, itemSVG = itemSVG2, bodySVG = bodySVG2, hairSVG = hairSVG2, avatarSVG = avatarSVG2, petSVG = petSVG2, dress = dress2, shopHTML = shopHTML2, reopenShop = reopenShop2, bindShop = bindShop2, zone = zone2, chain = chain2, shadow = shadow2, minpair = minpair2, twister = twister2, qa = qa2, simon = simon2, numbers = numbers2, dictation = dictation2, getPet = getPet2, petGain = petGain2, petPage = petPage2, wheelPage = wheelPage2, puzzle = puzzle2, memory = memory2, backupCode = backupCode2, readCode = readCode2, shortCode = shortCode2, cleanCode = cleanCode2, readShort = readShort2, readAny = readAny2, backupHTML = backupHTML2, askRestore = askRestore2, bindBackup = bindBackup2, jStart = jStart2, jInfo = jInfo2, journeyHomeCard = journeyHomeCard2, journeyPage = journeyPage2, startDay = startDay2, markJourney = markJourney2, certificate = certificate2, grIntro = grIntro2, grQuiz = grQuiz2, grBuild = grBuild2, grSpeak = grSpeak2, petDecor = petDecor2, petShop = petShop2, finish = finish2, grammarPage = grammarPage2, startGrammar = startGrammar2, ispy = ispy2, cooking = cooking2, seasonKey = seasonKey2, applySeason = applySeason2, seasonCard = seasonCard2, bindSeason = bindSeason2, startSeason = startSeason2, WIDX = WIDX2, seedSRS = seedSRS2, missWord = missWord2, missW = missW2, reviewOk = reviewOk2, learnDone = learnDone2, srsList = srsList2, dueWords = dueWords2, startReview = startReview2, reviewEnd = reviewEnd2, log = log2, logPron = logPron2, weekSum = weekSum2, advice = advice2, reportPage = reportPage2, bindHub = bindHub2, netBadge = netBadge2, bgSVG = bgSVG2, sceneHTML = sceneHTML2, freeMode = freeMode2, storiesPage = storiesPage2, playStory = playStory2, examsPage = examsPage2, runExam = runExam2, tidyBuf = tidyBuf2, wavSVG = wavSVG2, playBuf = playBuf2, bindCmp = bindCmp2, mouthSVG = mouthSVG2, soundsPage = soundsPage2, startSound = startSound2, sndHow = sndHow2, sndEar = sndEar2, sndHeard = sndHeard2, sndSay = sndSay2, sndSent = sndSent2, sndFinish = sndFinish2, setTab = setTab2, openShop = openShop2, todayPlan = todayPlan2, heroHTML = heroHTML2, qAdd = qAdd2, actStart = actStart2, actStep = actStep2, actEnd = actEnd2, sendSync = sendSync2, askSync = askSync2, bindSync = bindSync2, bindVoicePack = bindVoicePack2, lineText = lineText2;
   const RAW = [
     { lv: 0, name: "Đồ chơi của bé", d: ["ball|⚽|bɔːl|quả bóng|ball|0|I can kick the ball.", "bike|🚲|baɪk|xe đạp|bike|0|I ride my bike to school.", "book|📖|bʊk|quyển sách|book|0|This is my book.", "kite|🪁|kaɪt|con diều|kite|0|I fly a kite in the park."] },
     { lv: 0, name: "Con vật", d: ["cat|🐱|kæt|con mèo|cat|0|The cat is sleeping.", "dog|🐶|dɔːɡ|con chó|dog|0|My dog can run fast.", "fish|🐟|fɪʃ|con cá|fish|0|The fish can swim.", "duck|🦆|dʌk|con vịt|duck|0|The duck is in the pond."] },
@@ -6053,6 +6083,7 @@ try{
     }
     return i;
   }
+  let devBad = 0;
   window.addEventListener("click", unlock2);
   window.addEventListener("keydown", unlock2);
   try {
@@ -6074,6 +6105,25 @@ try{
       }
     }
   });
+  const KIND = {};
+  [
+    ["-", "sunny rainy cloudy windy snowy stormy foggy happy excited nervous surprised worried bored angry sleepy climb whisper shout clap hug wave laugh write hot cold fast slow heavy light old young brave kind shy funny clever lazy friendly polite tomorrow noon midnight sneeze exercise question answer hour minute week month morning bedtime weekend afternoon headache toothache fever lesson price grandfather grandmother parents brother sister uncle aunt cousin"],
+    ["g", "swimming skating painting cooking reading dancing cycling fishing camping hiking skiing boxing golf bowling archery rowing shopping karate chess tennis badminton basketball volleyball"],
+    ["m", "science music art history geography english breakfast lunch dinner homework medicine chocolate juice soda popcorn candy bread soap garlic cabbage money treasure magic thunder pudding spring summer autumn winter vietnam japan korea china america england france australia christmas halloween shampoo"],
+    ["p", "noodles vegetables jeans sneakers socks gloves scissors chopsticks blocks dice"],
+    ["t", "internet moon ocean"]
+  ].forEach(([k, l]) => l.split(" ").forEach((x) => KIND[x] = k));
+  const IRR = { fish: "fish", squid: "squid", leaf: "leaves", scarf: "scarves", knife: "knives", elf: "elves", foot: "feet", mouse: "mice", policeman: "policemen", postman: "postmen", snowman: "snowmen", potato: "potatoes", tomato: "tomatoes", mango: "mangoes", volcano: "volcanoes", mosquito: "mosquitoes", superhero: "superheroes", photo: "photos" };
+  const plural = (w) => IRR[w] || (/(s|sh|ch|x|z)$/.test(w) ? w + "es" : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + "ies" : w + "s");
+  const anA = (w) => (/^(hour|[aeio]|u(?!nif|nic|ni))/i.test(w) ? "an " : "a ") + w;
+  const spyLine = (w) => {
+    const k = KIND[w.toLowerCase()];
+    return k === "p" ? "I spy some ".concat(w, ". Can you find them?") : k === "t" ? "I spy the ".concat(w, ". Can you find it?") : k ? "Listen: ".concat(w, ". Can you find it?") : "I spy ".concat(anA(w), ". Can you find it?");
+  };
+  const likeQ = (w) => {
+    const k = KIND[w.toLowerCase()];
+    return k === "-" ? null : "Do you like ".concat(k === "t" ? "the " + w : k ? w : plural(w), "?");
+  };
   const sylHTML = (w) => w.sy.map((s, i) => i === w.st && w.sy.length > 1 ? "<b>".concat(s.toUpperCase(), "</b>") : s).join(" · ");
   const dstr = (d) => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
   const lsGet = (k) => {
@@ -7237,6 +7287,9 @@ try{
     }).join("") + "</div>";
   };
   window.__g2 = (x) => g22(x);
+  window.__line = { spyLine: (x) => spyLine(x), likeQ: (x) => likeQ(x) };
+  window.__say = (t, c) => speakAll2([{ t, rate: 0.85 }], c);
+  window.__dev = () => ({ devBad, sndLog, voice });
   window.__data = () => ({ UNITS, SEASONS, STORIES, EXAMS, SOUNDS, GRAM, DIALOGS, TALES, SITU, BUDDY, RIDDLES, CHANTS, TWISTERS, PAIRS, GQ });
   window.__sc = () => {
     app.innerHTML = '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:1900px">'.concat(STORIES.flatMap((S) => Object.keys(S.n).map((k) => "<div>".concat(sceneHTML2(S.n[k][0], S.n[k][1]), "<small>").concat(S.n[k][2], "</small></div>"))).join(""), "</div>");
